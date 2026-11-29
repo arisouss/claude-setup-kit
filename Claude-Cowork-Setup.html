@@ -199,6 +199,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .top .links,.top-in>a{display:none!important}
 @media print{.sitenav{display:none}}
 </style>
+<meta name="description" content="Set up Claude once so it knows who you are and how you work. A free step-by-step guide for beginners: one folder, a working profile, memory and rules.">
+<link rel="canonical" href="https://arisouss.github.io/claude-setup-kit/Claude-Cowork-Setup.html">
 <style id="look">
 /* the look: warm paper, white cards, one red accent used very little */
 html[data-look]{--acc:#e5262b;--acc-ink:#b3151a;--tint:#fbeceb;--wash:#f8e9da;--accbd:#f1cdc8;
@@ -341,8 +343,8 @@ html[data-look] #heroWin .seq.q9{animation:sq9 16s ease infinite both}
 </div>
 
 <div class="mq" aria-hidden="true">
-  <div class="mq-row" style="--c:var(--p2)"><span>Sum up a 40 page PDF</span><span>Draft a LinkedIn post, on brand</span><span>Turn meeting notes into actions</span><span>Build a deck from a brief</span><span>Tidy a messy folder</span><span>Turn a spreadsheet into a report</span><span>Rewrite an email in plain words</span><span>Plan a webinar</span><span>Sum up a 40 page PDF</span><span>Draft a LinkedIn post, on brand</span><span>Turn meeting notes into actions</span><span>Build a deck from a brief</span><span>Tidy a messy folder</span><span>Turn a spreadsheet into a report</span><span>Rewrite an email in plain words</span><span>Plan a webinar</span></div>
-  <div class="mq-row r" style="--c:var(--p3)"><span>Check a draft against the brand guide</span><span>Compare two documents</span><span>Write a campaign brief</span><span>Turn a white paper into five posts</span><span>Prepare for a meeting</span><span>Clean up a contact list</span><span>Find the key numbers in a report</span><span>Write a first draft, fast</span><span>Check a draft against the brand guide</span><span>Compare two documents</span><span>Write a campaign brief</span><span>Turn a white paper into five posts</span><span>Prepare for a meeting</span><span>Clean up a contact list</span><span>Find the key numbers in a report</span><span>Write a first draft, fast</span></div>
+  <div class="mq-row" style="--c:var(--p2)"><span>Sum up a 40 page PDF</span><span>Draft a LinkedIn post, on brand</span><span>Turn meeting notes into actions</span><span>Build a deck from a brief</span><span>Tidy a messy folder</span><span>Turn a spreadsheet into a report</span><span>Rewrite an email in plain words</span><span>Plan a webinar</span><span aria-hidden="true">Sum up a 40 page PDF</span><span aria-hidden="true">Draft a LinkedIn post, on brand</span><span aria-hidden="true">Turn meeting notes into actions</span><span aria-hidden="true">Build a deck from a brief</span><span aria-hidden="true">Tidy a messy folder</span><span aria-hidden="true">Turn a spreadsheet into a report</span><span aria-hidden="true">Rewrite an email in plain words</span><span aria-hidden="true">Plan a webinar</span></div>
+  <div class="mq-row r" style="--c:var(--p3)"><span>Check a draft against the brand guide</span><span>Compare two documents</span><span>Write a campaign brief</span><span>Turn a white paper into five posts</span><span>Prepare for a meeting</span><span>Clean up a contact list</span><span>Find the key numbers in a report</span><span>Write a first draft, fast</span><span aria-hidden="true">Check a draft against the brand guide</span><span aria-hidden="true">Compare two documents</span><span aria-hidden="true">Write a campaign brief</span><span aria-hidden="true">Turn a white paper into five posts</span><span aria-hidden="true">Prepare for a meeting</span><span aria-hidden="true">Clean up a contact list</span><span aria-hidden="true">Find the key numbers in a report</span><span aria-hidden="true">Write a first draft, fast</span></div>
 </div>
 
 <div class="wrap">
@@ -539,7 +541,8 @@ If no date is known, use [unknown] instead.
 
     <div class="step rv" data-id="4b"><div class="step-top"><span class="tag">4B</span><h3>Paste the starter line as your first message</h3><label class="check"><input type="checkbox" aria-label="Done"><span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></label></div>
       <div class="copy short"><div class="copy-bar"><span>Starter line for every new project</span><button data-copy="t_start">Copy</button></div><pre id="t_start">Before you do anything in this project, read CLAUDE.md, working-profile.md and MEMORY.md in my Claude folder and follow them. First ask me for a short name for this project. Keep its files in a subfolder of 01_Projects with that name, and create it if it does not exist. Then ask me, one question at a time, what this project is for, who it is for, and what a good result looks like.</pre></div>
-      <p class="see"><span><b>You should see:</b> Claude says it read your files, then asks for a short project name.</span></p></div>
+      <p class="see"><span><b>You should see:</b> Claude says it read your files, then asks for a short project name.</span></p>
+      <p class="see"><span><b>Good to know:</b> In a normal chat or project, Claude reads CLAUDE.md only when you ask. That is what this line is for. In the Code tab, Claude reads CLAUDE.md on its own.</span></p></div>
 
     <div class="step rv" data-id="4c"><div class="step-top"><span class="tag">4C</span><h3>Give Claude the files for this work</h3><label class="check"><input type="checkbox" aria-label="Done"><span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></label></div>
       <p>Two ways. Both are fine.</p>
