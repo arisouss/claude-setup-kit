@@ -580,72 +580,226 @@ html[dir=rtl] .ls-tab{direction:ltr;text-align:right}
 <link rel="alternate" hreflang="x-default" href="https://arisouss.github.io/claude-setup-kit/AI-Bootcamp-Advanced.html">
 <script type="application/ld+json" id="kit-data">{"@context": "https://schema.org", "name": "סקילים וסוכנים: תנו ל-Claude לעשות יותר.", "description": "שיעורים קצרים וחינמיים על סקילים וסוכנים ב-Claude: מה הם, איך בודקים סקיל לפני שמתקינים ואיך כותבים תדריך לסוכן.", "url": "https://arisouss.github.io/claude-setup-kit/he/AI-Bootcamp-Advanced.html", "inLanguage": "he", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Ari", "url": "https://arisouss.github.io/"}, "publisher": {"@type": "Person", "name": "Ari", "url": "https://arisouss.github.io/"}, "isPartOf": {"@type": "WebSite", "name": "ערכת ההתקנה של Claude", "url": "https://arisouss.github.io/claude-setup-kit/he/Claude-Cowork-Setup.html"}, "translationOfWork": {"@id": "https://arisouss.github.io/claude-setup-kit/AI-Bootcamp-Advanced.html"}, "@type": "LearningResource", "learningResourceType": "lesson", "educationalLevel": "beginner", "hasPart": [{"@type": "LearningResource", "name": "מה זה סקיל"}, {"@type": "LearningResource", "name": "סקילים מהאינטרנט"}, {"@type": "LearningResource", "name": "מאיפה מגיעים סקילים טובים"}, {"@type": "LearningResource", "name": "יוצרים סקיל משלכם"}, {"@type": "LearningResource", "name": "משפרים סקיל עם הזמן"}, {"@type": "LearningResource", "name": "מה זה סוכן"}, {"@type": "LearningResource", "name": "בונים את הסוכן הראשון"}]}</script>
 <style id="look">
-/* the look: warm paper, white cards, one red accent used very little */
-html[data-look]{--acc:#e5262b;--acc-ink:#b3151a;--tint:#fbeceb;--wash:#f8e9da;--accbd:#f1cdc8;
-  --paper:#f4f1ea;--card:#ffffff;--bd:#e8e2d5;--ink:#2e2b25;--text:#4a463e;--mut:#8c8576;--code:#f1ede4;
-  --lift:0 1px 2px rgba(40,30,10,.05),0 10px 24px rgba(40,30,10,.07)}
-html[data-look] body{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32  0 0 0 0 .27  0 0 0 0 .2  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,var(--wash) 0,var(--paper) 100%);
-  background-repeat:repeat,no-repeat;background-size:180px 180px,100% 640px}
+/* ===== NEW LOOK (3 Dec 2026): ink canvas, bone for reading, crimson only for stakes ===== */
+html[data-look]{--paper:#F5F2EB;--card:#FBF9F4;--bd:#D9D2C3;--ink:#141416;--text:#2B2925;--mut:#5C584F;--code:#EAE5DA;
+  --tint:#EAE5DA;--accbd:#D9D2C3;--acc:#D9261C;--acc-ink:#D9261C;--wash:#F5F2EB;--lift:none;
+  --p1:#141416;--p2:#141416;--p3:#141416;--p4:#141416;--sk:#141416;
+  --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --disp:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;
+  --k:#0D0D0F;--k2:#17171B;--kl:#2B2B31;--onk:#F5F2EB;--onkm:#A19C92;--crim:#E11D2E;--verm:#D9261C;background:#0D0D0F}
+html[data-look]:lang(he){--font:"IBM Plex Sans Hebrew","IBM Plex Sans",system-ui,Arial,sans-serif;--disp:"IBM Plex Sans Hebrew","Bricolage Grotesque",system-ui,sans-serif}
+html[data-look] body{background:var(--paper);background-image:none;color:var(--text);font-family:var(--font)}
+html[data-look]:lang(he) body{font-size:18.5px;line-height:1.7}
+html[data-look] h1,html[data-look] h2,html[data-look] h3,html[data-look] .sec-title{font-family:var(--disp);font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+html[data-look]:lang(he) h1,html[data-look]:lang(he) h2,html[data-look]:lang(he) h3,html[data-look]:lang(he) .sec-title{font-weight:700;letter-spacing:-.01em}
+html[data-look] h1 em,html[data-look] .page-head h1 em{background:none;color:var(--verm);font-style:normal}
+html[data-look] code,html[data-look] kbd,html[data-look] pre{font-family:var(--mono)}
+html[data-look] a{color:inherit}
+html[data-look] :focus-visible{outline:3px solid var(--crim);outline-offset:3px}
+.nw{white-space:nowrap}
 
-/* top bars: light */
-html[data-look] .sitenav{background:transparent;color:var(--ink)}
-html[data-look] .sitenav .brand{color:var(--ink)}
-html[data-look] .sitenav .brand span{color:var(--acc-ink)}
-html[data-look] .sitenav a.tabl{color:var(--mut)}
-html[data-look] .sitenav a.tabl:hover{color:var(--ink)}
-html[data-look] .sitenav a.tabl.cur{color:var(--ink);border-bottom-color:var(--acc)}
-html[data-look] .sitenav a.homel{color:var(--ink);padding-left:0;margin-right:6px}
-html[data-look] .sitenav a.dlall{color:var(--ink);border:1px solid #cfc8b8;border-radius:999px;padding:7px 16px;margin:8px 0 8px auto;background:rgba(255,255,255,.6)}
-html[data-look] .top{background:rgba(255,255,255,.78);border-bottom-color:var(--bd)}
-html[data-look] .tabs{background:rgba(255,255,255,.7)}
-html[data-look] .seg{background:#e3ddcf}
+/* top bars on ink */
+html[data-look] .sitenav{background:var(--k);color:var(--onk);border-bottom:1px solid var(--kl)}
+html[data-look] .sitenav .brand{color:var(--onkm);font:500 .72rem/1 var(--mono);letter-spacing:0;display:inline-flex;align-items:baseline;gap:10px;padding:18px 0;margin-inline-end:14px}
+html[data-look] .sitenav .brand .wm{font:800 1.12rem/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;color:var(--onk)}
+html[data-look] .sitenav .brand span{display:none}
+@media (max-width:760px){html[data-look] .sitenav .brand{font-size:0;gap:0}}
+html[data-look]:lang(he) .sitenav .brand,html[data-look]:lang(he) .lesson .state,html[data-look]:lang(he) .badge,html[data-look]:lang(he) .tag,html[data-look]:lang(he) .part-head .time,html[data-look]:lang(he) .top .prog{font-family:var(--font)}
+html[data-look] .sitenav a.tabl{color:var(--onkm);font-family:var(--font);border-bottom:2px solid transparent}
+html[data-look] .sitenav a.tabl:hover{color:var(--onk)}
+html[data-look] .sitenav a.tabl.cur{color:var(--onk);border-bottom-color:var(--onk);font-weight:700}
+html[data-look] .sitenav a.homel{color:var(--onk)}
+html[data-look] .sitenav a.dlall{color:var(--onk);border:1px solid var(--kl);border-radius:6px;background:transparent}
+html[data-look] .sitenav a.dlall:hover{border-color:var(--onk)}
+html[data-look] .top{background:rgba(13,13,15,.95);border-bottom:1px solid var(--kl);color:var(--onk)}
+html[data-look] .top .logo{color:var(--onk);font-family:var(--disp);font-weight:800;letter-spacing:-.02em}
+html[data-look] .top .logo i{display:none}
+html[data-look] .top a{color:var(--onkm);border-color:var(--kl);border-radius:6px}
+html[data-look] .top a:hover{color:var(--onk);border-color:var(--onk)}
+html[data-look] .top .prog{color:var(--onkm);font-family:var(--mono);font-size:.82rem}
+html[data-look] .tabs{background:var(--k2);border:1px solid var(--kl);border-radius:6px}
+html[data-look] .tabs button{color:var(--onkm);border-radius:4px;font-family:var(--font)}
+html[data-look] .tabs button:hover{color:var(--onk)}
+html[data-look] .tabs button[aria-selected=true]{background:var(--onk);color:var(--k)}
+html[data-look] .pg-btn{border-radius:6px;background:var(--k2);color:var(--onk);border-color:var(--kl)}
+html[data-look] .pg-panel{border-radius:6px;background:var(--card);color:var(--ink);border:2px solid var(--ink);box-shadow:none}
+html[data-look] .seg{background:var(--bd)} html[data-look] .seg b{background:var(--ink)}
 
-/* headline and the one red button */
-html[data-look] .kicker{color:var(--mut)}
-html[data-look] h1 em{background:none;color:var(--acc)}
-html[data-look] .hero .btn{background:var(--acc);box-shadow:0 3px 0 var(--acc-ink);border-radius:14px;padding:15px 26px}
-html[data-look] .hero .btn:hover{background:var(--acc-ink)}
-html[data-look] .btn:hover{background:#1d1b17}
+/* language switch: EN | עברית, the current one underlined */
+html[data-look] .langsw{border:0;border-radius:0;background:var(--k);box-shadow:28px 0 0 0 var(--k),0 0 0 8px var(--k);padding:0;gap:4px;align-items:center}
+html[data-look] .langsw a,html[data-look] .langsw span{font:600 .9rem/1 var(--font);color:var(--onkm);background:transparent;border-radius:0;padding:6px 4px;border-bottom:2px solid transparent}
+html[data-look][dir=rtl] .langsw{box-shadow:-28px 0 0 0 var(--k),0 0 0 8px var(--k)}
+html[data-look] .langsw [lang=he]{font-family:"IBM Plex Sans Hebrew",sans-serif}
+html[data-look] .langsw a:hover{background:transparent;color:var(--onk)}
+html[data-look] .langsw [aria-current]{background:transparent;color:var(--onk);border-bottom-color:var(--onk)}
+html[data-look] .langsw>:first-child::after{content:"";display:inline-block;width:1px;height:.9em;background:var(--kl);margin-inline-start:10px;vertical-align:-1px}
+html[data-look] .langsw>:first-child{border-bottom:0}
+html[data-look] .langsw>:first-child[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
 
-/* cards: white, thin warm line, soft shadow underneath */
-html[data-look] .step,html[data-look] .card,html[data-look] .idea div,html[data-look] .three div,html[data-look] .fix div,html[data-look] .lesson,html[data-look] .tip{border-radius:20px;box-shadow:var(--lift)}
-html[data-look] .idea .n,html[data-look] .three .n{background:#f1ede4;color:var(--ink);box-shadow:none;border-radius:50%;padding:0}
-html[data-look] .lesson .n{background:var(--tint);color:var(--acc-ink)}
-html[data-look] .lesson.soon .n{background:var(--code);color:var(--mut)}
-html[data-look] .part-head{background:#fff;border-color:var(--bd)!important;box-shadow:var(--lift);border-radius:24px}
-html[data-look] .part-head .num{background:var(--tint);color:var(--acc-ink)}
-html[data-look] .eyebrow{color:var(--mut)}
-html[data-look] .why{border-left-color:var(--accbd)}
-html[data-look] .dl{background:#fff;border-color:var(--bd)!important;box-shadow:var(--lift);border-radius:20px}
-html[data-look] .dl .ico{background:var(--tint)}
-html[data-look] .dl .ico svg{stroke:var(--acc-ink)}
-html[data-look] .bl,html[data-look] .get,html[data-look] .finish{border-color:var(--accbd)!important}
-html[data-look] .field.hl{box-shadow:0 0 0 3px var(--tint)}
-html[data-look] .copy{background:#faf8f3;border-color:var(--bd)}
-html[data-look] .copy-bar{background:#f3efe6;border-bottom-color:var(--bd)}
-html[data-look] .win-bar{background:#f7f4ee}
-html[data-look] .bub.ai{background:#f1ede4}
-html[data-look] .tree{background:#faf8f3}
+/* the page opener: on ink, full width */
+html[data-look] .hero{background:var(--k);color:var(--onk);box-shadow:0 0 0 100vmax var(--k);clip-path:inset(0 -100vmax);padding:72px 0 96px;position:relative}
+html[data-look] .hero h1{color:var(--onk);font-size:clamp(2.8rem,7vw,5.4rem);line-height:.94;letter-spacing:-.045em;max-width:12ch}
+html[data-look]:lang(he) .hero h1{font-size:clamp(2.6rem,6.4vw,4.8rem);line-height:1.08;letter-spacing:-.012em;max-width:13ch}
+html[data-look] .hero h1 em{color:var(--crim)}
+html[data-look] .hero .kicker{color:var(--onkm);font:600 .78rem/1.4 var(--font);letter-spacing:.14em;text-transform:uppercase;margin-bottom:24px}
+html[data-look]:lang(he) .hero .kicker{letter-spacing:0;text-transform:none;font-size:.9rem;font-weight:500}
+html[data-look] .hero .kicker i{display:none}
+html[data-look] .hero .lede{color:#DCD8CF;font-size:clamp(1.12rem,1.6vw,1.3rem);line-height:1.55;max-width:34em;margin-top:28px}
+html[data-look] .hero .meta{color:var(--onkm)}
+html[data-look] .hero .cta .btn{display:none}
+html[data-look] .hero-in{max-width:980px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+html[data-look] .hero-in>div{min-width:0}
+html[data-look] .hero-in>div:last-child{display:block!important}
+html[data-look] .hero-in h1{font-size:clamp(2.6rem,5.6vw,4.4rem)}
+html[data-look]:lang(he) .hero-in h1{font-size:clamp(2.4rem,5vw,3.9rem)}
+html[data-look] .hero-in~.opn{max-width:980px;margin:64px auto 0;padding:0 24px}
+@media (max-width:900px){html[data-look] .hero-in{grid-template-columns:1fr;gap:40px}}
+html[data-look] #heroWin{background:var(--card);border:0;border-radius:6px;box-shadow:none;color:var(--ink)}
+html[data-look] #heroWin .win-bar{background:var(--code);border-bottom-color:var(--bd)}
 
-/* fixes 2 (3 Dec 2026): the top bar fits on laptop screens, so "Download the kit" and the language toggle are not cut off */
-@media (max-width:1200px){
-  html[data-look] .sitenav .brand span{display:none}
-  html[data-look] .sitenav .brand{margin-right:6px}
-  html[data-look] .sitenav a.tabl{padding-left:7px;padding-right:7px;font-size:.84rem}
-  html[data-look] .sitenav a.dlall{padding:7px 12px}
+.opn{margin-top:64px}
+.opn-label{display:flex;align-items:center;gap:14px;font:600 .78rem/1.4 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--onkm);margin:0 0 22px}
+.opn-label::after{content:"";flex:1;height:1px;background:var(--kl)}
+:lang(he) .opn-label{letter-spacing:0;text-transform:none;font-size:.9rem;font-weight:500}
+.opn-hook{font-size:clamp(1.15rem,1.8vw,1.38rem);line-height:1.55;max-width:34em;color:#DCD8CF;margin:0}
+.opn-hook b{color:var(--onk);font-weight:600}
+.opn-sign{display:flex;align-items:center;gap:12px;font:700 .95rem var(--font);color:var(--onk);margin:16px 0 0}
+.opn-sign::before{content:"";width:32px;height:2px;background:var(--onk)}
+.opn-ba{display:grid;grid-template-columns:1fr 56px 1fr;margin-top:44px}
+.opn-pane{padding:clamp(22px,3vw,34px);border-radius:6px}
+.opn-before{background:var(--k2);border:1px solid var(--kl)}
+.opn-after{background:var(--paper);color:var(--ink)}
+.opn-lab{font:600 .78rem/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--onkm);margin:0}
+:lang(he) .opn-lab{letter-spacing:0;text-transform:none;font-size:.9rem;font-weight:500}
+.opn-lab .hot{color:var(--crim)}
+.opn-after .opn-lab{color:var(--mut)}
+.opn-h{font:800 clamp(1.4rem,2.4vw,1.9rem)/1.1 var(--disp);letter-spacing:-.025em;margin:14px 0 12px}
+:lang(he) .opn-h{font-weight:700;letter-spacing:-.005em;line-height:1.25}
+.opn-before .opn-h{color:var(--onkm);text-decoration:line-through;text-decoration-color:var(--crim);text-decoration-thickness:2px}
+.opn-after .opn-h{color:var(--ink)}
+.opn-pane p:last-child{font-size:1.02rem;line-height:1.6;margin:0}
+.opn-before p:last-child{color:#C9C5BC}
+.opn-arrow{display:grid;place-items:center;color:var(--crim);font:800 2.4rem/1 "Bricolage Grotesque",sans-serif}
+.opn-move{margin-top:20px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;border:1px solid var(--crim);border-radius:6px;padding:clamp(22px,3vw,32px)}
+.opn-move .opn-lab{color:var(--crim)}
+.opn-move .opn-do{font:700 clamp(1.2rem,2.2vw,1.6rem)/1.25 var(--disp);letter-spacing:-.02em;color:var(--onk);margin:10px 0 0}
+:lang(he) .opn-move .opn-do{letter-spacing:0;line-height:1.4}
+.opn-btn{display:inline-flex;align-items:center;gap:14px;font:700 1.05rem/1 var(--font);text-decoration:none;white-space:nowrap;
+  background:var(--onk);color:var(--k);padding:20px 26px;border-radius:6px;border:0;cursor:pointer;transition:background .15s}
+.opn-btn .ar{font:800 1.25rem/1 "Bricolage Grotesque",sans-serif;transition:transform .15s}
+.opn-btn:hover{background:#fff}
+html[data-look] .opn-btn,html[data-look] .opn-btn:hover{color:var(--k)}
+.opn-btn:hover .ar{transform:translateX(4px)}
+:lang(he) .opn-btn:hover .ar{transform:translateX(-4px)}
+.opn-note{margin-top:20px;display:flex;gap:20px;align-items:flex-start;background:var(--k2);border:1px solid var(--kl);border-radius:6px;padding:18px 24px}
+.opn-note .who{font:700 .78rem/1.7 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--onkm);white-space:nowrap}
+:lang(he) .opn-note .who{letter-spacing:0;text-transform:none;font-size:.92rem}
+.opn-note p{margin:0;font-size:.98rem;line-height:1.6;color:#D3CFC6}
+.opn-note a{color:var(--onk);font-weight:600}
+.ltr{direction:ltr;unicode-bidi:isolate}
+@media (max-width:760px){
+  .opn-ba{grid-template-columns:1fr}
+  .opn-arrow{transform:rotate(90deg);padding:10px 0}
+  :lang(he) .opn-arrow{transform:rotate(-90deg)}
+  .opn-move{grid-template-columns:1fr}
+  .opn-btn{justify-content:space-between}
+  .opn-note{flex-direction:column;gap:6px;padding:16px 18px}
 }
-/* the "learning in public" note, first line of every footer */
-.kit-note{flex-basis:100%;margin:0 0 6px;font-size:.9rem;line-height:1.55;color:var(--mut)}
-.kit-note b{color:var(--ink)}
-.kit-note a{color:var(--acc-ink,#b3151a);font-weight:600}
 
-/* Hebrew: the light top bar and the maker's picture, mirrored */
-html[data-look][dir=rtl] .sitenav a.homel{padding-left:12px;padding-right:0;margin-right:0;margin-left:6px}
-html[data-look][dir=rtl] .sitenav a.dlall{margin:8px auto 8px 0}
-html[data-look][dir=rtl] .why{border-right-color:var(--accbd)}
-html[data-look][dir=rtl] .maker{right:auto;left:-14px}
-html[data-look][dir=rtl] .maker::after{right:auto;left:9px}
-@media (max-width:900px){html[data-look][dir=rtl] .maker{right:auto;left:10px}}
+/* reading area: bone, cards with a 2 px ink frame, 6 px corners, no shadows */
+html[data-look] .lesson,html[data-look] .tip,html[data-look] .step,html[data-look] .card,html[data-look] .part-head,html[data-look] .dl,html[data-look] .u2-note,html[data-look] .u2-path,html[data-look] .idea div,html[data-look] .three div{border-radius:6px;box-shadow:none}
+html[data-look] .lesson,html[data-look] .tip{background:var(--card);border:2px solid var(--ink)}
+html[data-look] .lesson.soon{border-color:var(--bd);background:transparent}
+html[data-look] .lesson .n{background:var(--ink);color:var(--paper);border-radius:6px;font:800 1.15rem/1 var(--disp)}
+html[data-look] .lesson.done .n{background:var(--code);color:var(--ink)}
+html[data-look] .lesson h2{font-size:1.45rem;letter-spacing:-.025em}
+html[data-look] .lesson .state,html[data-look] .badge,html[data-look] .tag{border-radius:6px;font-family:var(--mono);letter-spacing:0;text-transform:none;font-weight:500}
+html[data-look] .tip h3{font-size:1.4rem;letter-spacing:-.025em}
+html[data-look] .label{color:var(--mut);font:600 .78rem/1.3 var(--font);letter-spacing:.14em;text-transform:uppercase}
+html[data-look]:lang(he) .label{letter-spacing:0;text-transform:none;font-size:.9rem}
+html[data-look] .bl{background:var(--card);border:2px solid var(--ink)!important;border-radius:6px}
+html[data-look] .game{background:var(--code);border:0;border-radius:6px}
+html[data-look] .game .q{font-family:var(--disp);letter-spacing:-.02em}
+html[data-look] .opts button{border-radius:6px;border-color:var(--bd);background:var(--card)}
+html[data-look] .opts button:hover{border-color:var(--ink)}
+html[data-look] .opts button.pick{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+html[data-look] .copy{background:var(--card);border:1px solid var(--bd);border-radius:6px}
+html[data-look] .copy-bar{background:var(--code);border-bottom-color:var(--bd)}
+html[data-look] .copy button{border-radius:6px;background:var(--ink)}
+html[data-look] .btn{border-radius:6px;background:var(--ink);color:var(--paper);box-shadow:none;font-family:var(--font)}
+html[data-look] .btn:hover{background:#000}
+html[data-look] .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+html[data-look] .why,html[data-look] .gtk{border-color:var(--ink)!important}
+html[data-look] .get{background:var(--code);border-color:transparent!important;border-radius:6px}
+html[data-look] .chips button{border-radius:6px}
+html[data-look] .chips button[aria-pressed=true],html[data-look] .u2-chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+html[data-look] .u2-chips button{border-radius:6px}
+html[data-look] .part-head{background:var(--card);border:2px solid var(--ink)!important}
+html[data-look] .part-head .num,html[data-look] .idea .n,html[data-look] .three .n,html[data-look] .u2-recipe .n,html[data-look] .u2-path h4 i{background:var(--ink);color:var(--paper);border-radius:6px;font-family:var(--disp)}
+html[data-look] .part-head .time{font-family:var(--mono);font-size:.85rem}
+html[data-look] .step{background:var(--card);border:2px solid var(--bd)}
+html[data-look] .step:not(.done):not(.wait){border-color:var(--ink)}
+html[data-look] .step.done,html[data-look] .step.wait{background:transparent}
+html[data-look] .card,html[data-look] .idea div:not(.n),html[data-look] .three div:not(.n){background:var(--card);border:2px solid var(--ink)}
+html[data-look] .dl{background:var(--card);border:2px solid var(--ink)!important}
+html[data-look] .dl .ico{background:var(--ink);border-radius:6px}
+html[data-look] .dl .ico svg{stroke:var(--paper)}
+html[data-look] .dl a.btn{border-radius:6px;background:var(--ink);color:var(--paper)}
+html[data-look] .u2-note{background:var(--card);border:2px solid var(--ink);border-inline-start-width:6px}
+html[data-look] .u2-path{border-radius:6px}
+html[data-look] .u2-path.first{border:2px solid var(--ink)}
+html[data-look] .u2-path h4 small{border-radius:4px}
+html[data-look] .mx-pt b,html[data-look] .mx-val,html[data-look] .mw-tag{background:var(--verm);color:#fff;border-radius:6px}
+html[data-look] .mw-hl{box-shadow:0 0 0 3px var(--verm)}
+html[data-look] .mx-chip.hl{background:var(--code);box-shadow:0 0 0 3px var(--verm)}
+html[data-look] .win{border-radius:6px;box-shadow:none}
+html[data-look] .tree{background:var(--code);border-radius:6px}
+html[data-look] .bub{border-radius:6px}
+html[data-look] .sx-open,html[data-look] .pg-go{border-radius:6px}
+html[data-look] .toast{border-radius:6px;background:var(--k)}
+html[data-look] .page-head h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1;letter-spacing:-.035em}
+html[data-look]:lang(he) .page-head h1{line-height:1.12}
+html[data-look] .kicker{color:var(--mut)}
+html[data-look] .eyebrow{color:var(--mut);font-family:var(--font)}
+html[data-look] .tree .n{color:var(--ink);font-weight:700}
+html[data-look] .see{background:var(--code);border:0;border-inline-start:4px solid var(--ink);border-radius:6px}
+html[data-look] .see b{color:var(--ink)}
+html[data-look] .badge.now{background:var(--code);color:var(--ink)}
+html[data-look] .rule{background:var(--card);border:2px solid var(--verm);border-radius:6px}
+html[data-look] .rule svg{stroke:var(--verm)}
+html[data-look] .kicker i{display:none}
+html[data-look] .sec-title{font-size:clamp(1.7rem,3.4vw,2.4rem)}
+
+/* the lesson films: flat ink stage, crimson only on the "aha", bone buttons */
+html[data-look] .ls{--acc:var(--crim)}
+html[data-look] .film{border-radius:6px;overflow:hidden}
+html[data-look] .ls .stage{background:var(--k)}
+html[data-look] .ls .poster,html[data-look] .ls .endcard{background:rgba(13,13,15,.92)}
+html[data-look] .ls .playbig,html[data-look] .ls .ctrl .pp{background:var(--onk)!important;color:var(--k)!important;border-color:var(--onk)!important}
+html[data-look] .ls .playbig{border-radius:6px;font-family:var(--font)}
+html[data-look] .ls .playbig::before{border-left-color:var(--k)}
+html[data-look] .ls .ctrl{background:var(--k);border-top:1px solid var(--kl)}
+html[data-look] .ls .ctrl button{background:var(--k2);color:var(--onk);border-color:var(--kl);border-radius:6px;font-family:var(--font)}
+html[data-look] .ls .ctrl button:hover{border-color:var(--onk)}
+html[data-look] .ls .segs i{background:var(--kl)}
+html[data-look] .ls .segs i b{background:var(--onk)}
+html[data-look] .ls-k{color:var(--onkm)}
+html[data-look] .ls-h{font-family:"Bricolage Grotesque",var(--font);text-transform:none;letter-spacing:-.035em}
+html[data-look]:lang(he) .ls-h{font-family:var(--disp);font-weight:700;letter-spacing:-.01em}
+html[data-look] .ls-tile.hl,html[data-look] .ls-node.hl,html[data-look] .ls-col.hl{box-shadow:0 0 0 .2cqw var(--acc)}
+html[data-look] .ls-sz.hl i,html[data-look] .ls-pill.in,html[data-look] .ls-many i.in{box-shadow:none}
+html[data-look] .ls-ov .l{background:rgba(225,29,46,.22)}
+html[data-look][dir=rtl] .ls-ov .l{justify-content:flex-end}
+html[data-look][dir=rtl] .ls-ov .r{justify-content:flex-start}
+
+/* footer on ink */
+html[data-look] footer{background:var(--k);color:var(--onkm);border-top:0;box-shadow:0 0 0 100vmax var(--k);clip-path:inset(0 -100vmax -100vmax);margin:120px 0 0;padding:56px 0 72px}
+html[data-look] footer a,html[data-look] footer b{color:var(--onk)}
+html[data-look] footer .btn.ghost{color:var(--onk);border:1px solid var(--kl);background:transparent}
+html[data-look] footer .btn.ghost:hover{border-color:var(--onk)}
+html[data-look] .kit-note{color:#C9C5BC;font-size:.98rem;max-width:44em;margin-bottom:12px}
+html[data-look] .kit-note b{color:var(--onk)}
+html[data-look] .kit-note a{color:var(--onk);text-decoration:underline;text-underline-offset:3px}
 </style>
 <style id="lang-css">
 /* language toggle: one pill, the current language in black, the other plain */
@@ -658,8 +812,9 @@ html[data-look][dir=rtl] .maker::after{right:auto;left:9px}
 @media (min-width:900px){.sitenav-in{max-width:1180px}.sitenav a.tabl{padding-left:10px;padding-right:10px}}
 .langsw a:focus-visible{outline:2px solid var(--acc,#e5262b);outline-offset:1px}
 </style>
+<!--v2-fonts--><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><!--/v2-fonts-->
 </head><body>
-<nav class="sitenav" aria-label="עמודי הערכה"><div class="sitenav-in"><a class="tabl homel" href="https://arisouss.github.io/">&rarr; דף הבית</a><a class="brand" href="Claude-Cowork-Setup.html">ערכת Claude <span><bdi>@itsarisouss</bdi></span></a><a class="tabl" href="Claude-Cowork-Setup.html">1 הגדרה</a><a class="tabl" href="AI-Bootcamp.html">2 היסודות</a><a class="tabl" href="Tips-and-Tricks.html">3 טיפים</a><a class="tabl cur" href="AI-Bootcamp-Advanced.html">4 סקילים וסוכנים</a><a class="tabl" href="Claude-Code.html">5 Claude Code</a><a class="tabl dlall" href="../claude-setup-kit.zip" download title="הקבצים בערכה באנגלית">הורדת הערכה</a><div class="langsw" role="group" aria-label="שפה"><a href="../AI-Bootcamp-Advanced.html" hreflang="en" lang="en" title="English">EN</a><span aria-current="true" lang="he">עברית</span></div></div></nav>
+<nav class="sitenav" aria-label="עמודי הערכה"><div class="sitenav-in"><a class="tabl homel" href="https://arisouss.github.io/">&rarr; דף הבית</a><a class="brand" href="Claude-Cowork-Setup.html"><b class="wm" dir="ltr">Ari Soussan</b> ערכת Claude <span><bdi>@itsarisouss</bdi></span></a><a class="tabl" href="Claude-Cowork-Setup.html">1 הגדרה</a><a class="tabl" href="AI-Bootcamp.html">2 היסודות</a><a class="tabl" href="Tips-and-Tricks.html">3 טיפים</a><a class="tabl cur" href="AI-Bootcamp-Advanced.html">4 סקילים וסוכנים</a><a class="tabl" href="Claude-Code.html">5 Claude Code</a><a class="tabl dlall" href="../claude-setup-kit.zip" download title="הקבצים בערכה באנגלית">הורדת הערכה</a><div class="langsw" role="group" aria-label="שפה"><a href="../AI-Bootcamp-Advanced.html" hreflang="en" lang="en" title="English">EN</a><span aria-current="true" lang="he">עברית</span></div></div></nav>
 <script id="lang-js">/* language toggle: keep the reader on the same part, lesson or tip, and remember the choice */
 (function(){var KEEP=/^#(p[1-4]|l[0-9]+|c[0-9]+|tip[0-9]+|setup|prompts|skills|help)$/,arrive=location.hash;
 /* the part, lesson or tip the reader is in: the last one whose top has passed the top bar, else the first one on screen */
@@ -689,6 +844,7 @@ if(KEEP.test(arrive)&&!/^#(setup|prompts|skills|help)$/.test(arrive)){var done=0
   <div class="kicker">ערכת ההתקנה של Claude · שלב 2</div>
   <h1>סקילים וסוכנים: <em>תנו ל-Claude לעשות יותר.</em></h1>
   <p class="lede">שבעה שיעורים קצרים, לשלב שבו היסודות כבר נראים קלים. מה זה סקיל, איך בודקים אחד, איך יוצרים ומשפרים סקיל משלכם, ואיך בונים את הסוכן הראשון שלכם.</p>
+<!--v2-opener--><div class="opn" id="kit-opener"><p class="opn-label"><span>מודול 4 מתוך 5 · סקילים וסוכנים · 7 שיעורים · סרטונים של 20 שניות</span></p><p class="opn-hook">ברגע שאתם חוזרים על אותו פרומפט שלוש פעמים, אתם עושים את העבודה של הרובוט. <b>סקיל כותב את העבודה פעם אחת. סוכן עושה אותה בשבילכם.</b></p><p class="opn-sign">ארי</p><div class="opn-ba"><div class="opn-pane opn-before"><p class="opn-lab"><span class="hot">לפני</span> · ככה עבדתי</p><p class="opn-h">להדביק שוב את אותו פרומפט ארוך.</p><p>אותן הוראות, אותן דוגמאות, אותם תיקונים, בכל פעם שהייתי צריך את העבודה.</p></div><div class="opn-arrow" aria-hidden="true">←</div><div class="opn-pane opn-after"><p class="opn-lab">אחרי · מה השתנה</p><p class="opn-h">מסבירים פעם אחת, משתמשים שוב.</p><p>העבודה יושבת בסקיל <span class="nw">ש-Claude</span> טוען כשהוא צריך. לעבודות גדולות יותר, סוכן מקבל תדריך ומחזיר דוח.</p></div></div><div class="opn-move"><div><p class="opn-lab">צעד אחד היום</p><p class="opn-do">צפו בשיעור 1: מה זה סקיל. זה סרטון של 20 שניות.</p></div><a class="opn-btn" href="#l1" data-open="l1">להתחיל את שיעור 1 <span class="ar" aria-hidden="true">←</span></a></div><div class="opn-note"><span class="who">הערה מארי</span><p>אני לא חוקר ב-Anthropic. אני לומד את זה יחד איתכם. אם משהו כאן לא מעודכן או שגוי, כתבו לי ל-<a href="mailto:itsarisouss@gmail.com"><bdi>itsarisouss@gmail.com</bdi></a> ואני אתקן.</p></div></div><!--/v2-opener-->
 </header>
 
 <section class="lesson" id="l1" data-id="l1" data-len="סרטון 20 שניות">
@@ -918,4 +1074,9 @@ $$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
 })});
 })();
 </script>
+<script id="v2-js">/* new look: the One move button opens the first lesson or tip, then scrolls to it */
+(function(){var b=document.querySelector('.opn-btn[data-open]');if(!b)return;b.addEventListener('click',function(ev){
+  var e=document.getElementById(b.dataset.open);if(!e)return;ev.preventDefault();
+  if(!e.classList.contains('open')){var t=e.querySelector('.lesson-top,.tip-top');if(t)t.click()}
+  e.scrollIntoView({block:'start',behavior:'smooth'});history.replaceState(null,'','#'+e.id)})})();</script>
 </body></html>
