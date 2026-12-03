@@ -888,7 +888,7 @@ $$('.game').forEach(Game);
 /* ---------- lessons, progress, copy ---------- */
 var KEY='kit-skills-agents-v2',saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
 var lessons=$$('.lesson[data-id]');
-function paint(){var c=0;lessons.forEach(function(l){var d=!!saved[l.dataset.id];if(d)c++;l.classList.toggle('done',d);$('.state',l).textContent=d?'בוצע':'דקה אחת';
+function paint(){var c=0;lessons.forEach(function(l){var d=!!saved[l.dataset.id];if(d)c++;l.classList.toggle('done',d);$('.state',l).textContent=d?'בוצע':l.dataset.len;
   var b=$('[data-done]',l);if(b)b.textContent=d?'בוצע. אפשר לצפות שוב מתי שרוצים':'הבנתי. סימון שיעור '+l.dataset.id.slice(1)+' כבוצע'});
   $('#prog').textContent=c+' מתוך '+lessons.length+' שיעורים'}
 function openOnly(l,scroll){lessons.forEach(function(x){x.classList.toggle('open',x===l)});if(l&&scroll)l.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
