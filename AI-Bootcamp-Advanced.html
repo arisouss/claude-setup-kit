@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" data-look="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Bootcamp: skills and agents</title>
+<title>Skills and agents</title>
 <script>document.documentElement.className='js'</script>
 <style>
 /* Same calm look as the setup page. One accent. The animation is the star. */
@@ -84,7 +84,7 @@ h1 em{font-style:normal;background:linear-gradient(transparent 64%,var(--acc) 64
 .counter b{font-size:5.4cqw;color:var(--ink);font-variant-numeric:tabular-nums}
 .venn{position:relative;height:30cqw;width:74cqw;margin:1cqw auto 0}
 .venn div{position:absolute;top:0;width:44cqw;height:30cqw;border-radius:50%;display:grid;place-items:center;font-size:2.8cqw;font-weight:800;color:var(--ink);text-align:center;line-height:1.2}
-.venn .l{left:0;background:rgba(229,38,43,.30);padding-right:16cqw}
+.venn .l{left:0;background:rgba(50,200,255,.45);padding-right:16cqw}
 .venn .r{right:0;background:rgba(47,125,50,.28);padding-left:16cqw}
 .venn .mid{left:50%;translate:-50% 0;width:20cqw;background:none;font-size:2.2cqw;font-weight:700;color:var(--text)}
 .venn .gap{left:-1cqw;top:auto;bottom:-3cqw;width:auto;height:auto;border-radius:1.4cqw;background:var(--badtint);border:.3cqw solid var(--bad);color:var(--bad);font-size:2.4cqw;padding:.8cqw 2cqw;white-space:nowrap}
@@ -114,7 +114,7 @@ h1 em{font-style:normal;background:linear-gradient(transparent 64%,var(--acc) 64
 .segs i b{display:block;height:100%;width:0;background:var(--ink)}
 
 /* bottom line, game, try */
-.bl{background:var(--tint);border:1px solid #e6c9c4;border-radius:14px;padding:22px 24px}
+.bl{background:var(--tint);border:1px solid #f1cdc8;border-radius:14px;padding:22px 24px}
 .bl ul{margin:0;padding-left:22px}.bl li{margin:8px 0;color:var(--ink)}
 .game{border:1px solid var(--bd);border-radius:14px;padding:24px;background:#efeadf}
 .game .q{font-size:1.5rem;font-weight:800;color:var(--ink);line-height:1.3;margin-bottom:18px}
@@ -171,21 +171,343 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc-ink);outline-of
 .monobox{font:2.7cqw/1.7 var(--mono);background:#fff;border:1px solid var(--bd);border-radius:2cqw;padding:2.2cqw 3.2cqw;color:var(--ink);width:72%}
 .col.bad{background:var(--badtint);border-color:#e3bfb2}
 .lesson-body a{color:var(--acc-ink);font-weight:600}
-.dl{display:flex;gap:18px;align-items:center;flex-wrap:wrap;border:1px solid #e6c9c4;border-radius:14px;padding:20px;margin:8px 0 16px;background:var(--tint)}
+.dl{display:flex;gap:18px;align-items:center;flex-wrap:wrap;border:1px solid #f1cdc8;border-radius:14px;padding:20px;margin:8px 0 16px;background:var(--tint)}
 .dl .ico{flex:none;width:52px;height:52px;border-radius:13px;background:var(--acc);display:grid;place-items:center}
 .dl .t{flex:1;min-width:200px}.dl .t b{display:block;font-size:1.05rem}.dl .t span{font-size:.92rem;color:var(--text)}
 .dl a.btn{text-decoration:none;color:#fff}
+
+/* 2 Dec release: top bar fits a 390 px phone */
+@media (max-width:560px){.top-in{gap:8px;padding:10px 12px}.top .logo span{display:none}.top .prog{font-size:.75rem}.top a{padding:5px 9px;font-size:.78rem}.top a[style]{margin-left:0!important}.top .links{gap:6px}}
+/* ===== lesson look sample (2 Dec): dark card, caps kicker, big caps headline, one plain line ===== */
+.film.ls{container-type:inline-size;border-color:#262626;background:#0b0b0b}
+.ls .stage{background:radial-gradient(120% 95% at 50% 0%,#262626 0%,#141414 55%,#0a0a0a 100%);color:#fff}
+.ls .scene{display:flex;flex-direction:column;padding:5cqw 6cqw 4.5cqw;transition:opacity .45s ease,visibility 0s linear .45s}
+.ls .scene.on{transition:opacity .2s ease,visibility 0s}
+.ls-txt{flex:none;height:20cqw}
+.ls-k{font:700 1.75cqw/1.3 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.ls-h{margin-top:1.2cqw;font:800 5.6cqw/1.06 var(--font);letter-spacing:-.01em;text-transform:uppercase;color:#fff}
+.ls-h em{font-style:normal;color:var(--acc)}
+.ls-p{margin-top:1.5cqw;font:500 2.7cqw/1.35 var(--font);color:#d0d0d0}
+.ls-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.ls-w>i{display:inline-block;font-style:normal}
+.ls .ls-w>i.a{opacity:1;transform:translateY(110%);transition:none}
+.ls .ls-w>i.a.in{transform:none;transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+.ls .scene:not(.on) .ls-w>i.a.in{transform:translateY(-110%);transition:transform .4s cubic-bezier(.6,0,.8,.4)}
+.ls .ls-t.a{transform:translateY(1.6cqw);filter:blur(.5cqw);transition:none}
+.ls .ls-t.a.in{opacity:1;transform:none;filter:none;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.9,.2,1),filter .5s ease}
+.ls .scene:not(.on) .ls-t.a.in{opacity:0;transform:translateY(-1.6cqw);filter:blur(.5cqw);transition:opacity .35s,transform .4s,filter .35s}
+.ls-vis{flex:1;min-height:0;position:relative;margin-top:2cqw}
+/* poster, end card, controls */
+.ls .poster,.ls .endcard{background:rgba(8,8,8,.88)}
+.ls-post{width:100%;padding:0 8cqw;text-align:left}
+.ls-post .ls-h{font-size:7cqw;margin:1.2cqw 0 3.6cqw}
+.ls .playbig{background:var(--acc);color:var(--ink)}
+.ls .playbig::before{border-left-color:var(--ink)}
+.ls .poster p,.ls .endcard p{color:#9a9a9a}
+.ls .ctrl{background:#121212;border-top:1px solid #262626}
+.ls .ctrl button{background:#1d1d1d;color:#fff;border-color:#3a3a3a}
+.ls .ctrl button:hover{border-color:#fff}
+.ls .ctrl .pp{background:var(--acc);color:var(--ink);border-color:var(--acc)}
+.ls .segs i{background:#333}
+.ls .segs i b{background:var(--acc)}
+.ls button:focus-visible{outline-color:var(--acc)}
+/* 7A: the dial */
+.ls-row{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6cqw}
+.ls-dialw{width:44cqw;flex:none}
+.ls-dial{display:block;width:100%;height:auto;overflow:visible}
+.ls-trk{fill:none;stroke:#2e2e2e;stroke-width:14;stroke-linecap:round}
+.ls-fill{fill:none;stroke:var(--acc);stroke-width:14;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:var(--f0)}
+.ls .ls-fill.a{opacity:1;transform:none;transition:none}
+.ls .ls-fill.a.in{stroke-dashoffset:var(--f1);transition:stroke-dashoffset var(--d,2.4s) cubic-bezier(.5,0,.2,1)}
+.ls-ndl{transform-box:view-box;transform-origin:100px 104px;transform:rotate(var(--r0))}
+.ls-ndl line{stroke:#fff;stroke-width:6;stroke-linecap:round}
+.ls-ndl circle{fill:#fff}
+.ls .ls-ndl.a{opacity:1;transform:rotate(var(--r0));transition:none}
+.ls .ls-ndl.a.in{transform:rotate(var(--r1));transition:transform var(--d,2.4s) cubic-bezier(.5,0,.2,1)}
+.ls-dial text{font:700 8.5px var(--font);letter-spacing:.12em;fill:#8a8a8a}
+.ls-dial text.ls-mid{fill:#fff}
+.ls .ls-dial text.a{opacity:1;transform:none;transition:fill .4s}
+.ls .ls-dial text.a.in{fill:var(--acc)}
+.ls-dot{fill:#0a0a0a;stroke:#fff;stroke-width:3}
+.ls .ls-dot.a{transform-box:fill-box;transform-origin:center}
+.ls-ans{flex:none;width:30cqw;background:#161616;border:1px solid #2c2c2c;border-radius:1cqw;padding:2.2cqw 2.4cqw 2cqw;position:relative}
+.ls-ans h5{margin:0 0 1.6cqw;font:700 1.6cqw var(--font);letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a}
+.ls-ln{height:1.6cqw;border-radius:.8cqw;background:#ececec;margin:0 0 1.1cqw}
+.ls-ln.t{background:#3a3a3a}
+.ls .ls-ln.a{opacity:1;transform:scaleX(0);transform-origin:0 50%;transition:none}
+.ls .ls-ln.a.in{transform:none;transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+.ls-time{display:flex;align-items:center;gap:1.2cqw;margin-top:2cqw;font:700 1.6cqw var(--font);color:#8a8a8a;letter-spacing:.12em;text-transform:uppercase}
+.ls-time i{flex:1;height:1.2cqw;border-radius:1cqw;background:#2a2a2a;overflow:hidden;display:block}
+.ls-time b{display:block;height:100%;width:var(--t0);background:#8a8a8a}
+.ls .ls-time.a{opacity:1;transform:none;transition:none}
+.ls .ls-time.a.in b{width:var(--t1);transition:width var(--d,2.4s) cubic-bezier(.5,0,.2,1)}
+.ls-q{position:absolute;right:-2cqw;top:-2cqw;width:5cqw;height:5cqw;border-radius:50%;background:var(--acc);color:var(--ink);font:800 3cqw var(--font);display:grid;place-items:center}
+/* 7B: the real screen, redrawn and zoomed */
+.ls-scr{position:absolute;inset:0;background:#f3f3f1;border-radius:1.2cqw;overflow:hidden;display:flex;align-items:center;box-shadow:0 0 0 1px #2a2a2a,0 2cqw 5cqw rgba(0,0,0,.45)}
+.ls-cv{position:relative;flex:none;width:88cqw;height:31cqw;transform-origin:0 0}
+.ls .ls-cv.a{opacity:1;transform:none;transition:none}
+.ls .ls-cv.a.in,.ls .ls-cv.z{transform:translate(-54.6cqw,-14.25cqw) scale(1.7)}
+.ls .ls-cv.a.in{transition:transform 1.4s cubic-bezier(.6,0,.2,1)}
+.ls-box{position:absolute;left:4cqw;top:4cqw;width:80cqw;height:24cqw;background:#fff;border:.25cqw solid #d9d9d6;border-radius:2.6cqw;box-shadow:0 1cqw 3cqw rgba(0,0,0,.08);color:var(--ink)}
+.ls-ph{position:absolute;left:3cqw;top:3cqw;font-size:2.6cqw;line-height:1.3;color:#8d8d8a;transition:opacity .6s}
+.ls .ls-cv.a.in .ls-ph,.ls .ls-cv.z .ls-ph{opacity:0}
+.ls-ic{position:absolute;top:17cqw;width:5cqw;height:5cqw;border-radius:1.4cqw;display:grid;place-items:center;color:#3d3d3a}
+.ls-ic svg{width:2.8cqw;height:2.8cqw}
+.ls-plus{left:2.5cqw;border:.25cqw solid #d9d9d6}
+.ls-mic{left:67cqw}
+.ls-send{left:73.5cqw;background:var(--ink);color:#fff}
+.ls-chip{position:absolute;left:41.5cqw;top:17cqw;width:25cqw;height:5cqw;border-radius:1.4cqw;display:flex;align-items:center;justify-content:center;gap:.7cqw;font:600 2.2cqw var(--font);color:var(--ink);white-space:nowrap}
+.ls-chip span{color:#77736a;font-weight:500}
+.ls-chip span.ls-m{color:var(--ink);font-weight:600}
+.ls-chip svg{width:2cqw;height:2cqw;color:#77736a}
+.ls-ring{position:absolute;inset:-.5cqw;border-radius:1.8cqw;box-shadow:0 0 0 .5cqw var(--acc),0 0 2.4cqw .8cqw rgba(50,200,255,.6);background:rgba(50,200,255,.12)}
+.ls-menu{position:absolute;left:45cqw;top:9cqw;width:26cqw;background:#fff;border:.2cqw solid #d9d9d6;border-radius:1.6cqw;box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.18);padding:.6cqw;transform-origin:50% 100%;color:var(--ink)}
+.ls-it{display:flex;align-items:center;justify-content:space-between;height:4cqw;padding:0 1.2cqw;border-radius:1cqw;font-size:1.9cqw;line-height:1;position:relative}
+.ls-it svg{width:1.9cqw;height:1.9cqw;display:block}
+.ls-sep{height:.15cqw;background:#e6e6e3;margin:.5cqw .6cqw}
+.ls-hl{position:absolute;inset:0;border-radius:1cqw;background:#fbeceb;box-shadow:inset 0 0 0 .25cqw var(--acc);z-index:0}
+.ls-it>*:not(.ls-hl){position:relative;z-index:1}
+.ls-val{font-weight:800;font-size:1.7cqw;color:#77736a;padding:.3cqw 1.2cqw;border-radius:9cqw}
+.ls-val.on{background:var(--acc);color:var(--ink)}
+.ls-cur{position:absolute;left:0;top:0;width:3.2cqw;height:3.2cqw;z-index:4;transform:translate(var(--x0),var(--y0));pointer-events:none}
+.ls-cur svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 .6cqw #e5262b) drop-shadow(0 0 .2cqw #e5262b)}
+.ls-cur::before{content:"";position:absolute;left:-1.5cqw;top:-1.5cqw;width:3cqw;height:3cqw;border-radius:50%;background:rgba(50,200,255,.35);animation:ef-glow 1.4s ease-in-out infinite}
+.ls .ls-cur.a{opacity:1;transition:none;transform:translate(var(--x0),var(--y0))}
+.ls .ls-cur.a.in{transform:translate(var(--x1),var(--y1));transition:transform var(--d,1.1s) cubic-bezier(.5,0,.2,1)}
+.ls-clk{position:absolute;width:5cqw;height:5cqw;margin:-2.5cqw 0 0 -2.5cqw;border-radius:50%;border:.4cqw solid var(--acc);z-index:3;pointer-events:none}
+.ls .ls-clk.a{opacity:0;transform:scale(.3);transition:none}
+.ls .ls-clk.a.in{animation:ef-rip .7s ease-out forwards}
+/* 10: the code card */
+.ls-files{position:absolute;inset:0;display:flex;align-items:center;gap:3cqw}
+.ls-file{display:flex;align-items:center;gap:1.4cqw;background:#161616;border:1px solid #2e2e2e;border-radius:1cqw;padding:2cqw 2.6cqw;font:600 2.6cqw var(--mono);color:#fff}
+.ls-file b{color:var(--acc);font-weight:600}
+.ls-file svg{width:3cqw;height:3cqw;color:#8a8a8a;flex:none}
+.ls-code{position:absolute;left:0;right:0;top:50%;translate:0 -50%;background:#1b1b1b;border:1px solid #2c2c2c;border-radius:1cqw;padding:0 1.2cqw 1.2cqw}
+.ls-tab{font:500 1.8cqw/1 var(--font);color:#9a9a9a;padding:1.6cqw 1.4cqw 1.4cqw}
+.ls-body{position:relative;background:#0f0f0f;border-radius:.8cqw;padding:2.2cqw 2.8cqw;font:500 2.6cqw/1.8 var(--mono);letter-spacing:.04em;color:#ededed;overflow:hidden}
+.ls-l{position:relative;white-space:pre;min-height:1.8em}
+.ls-mk{color:var(--acc);font-weight:700}
+.ls .ls-mk.a{transform:none;transition:opacity .15s}
+.ls-car{display:inline-block;width:.5em;height:1.05em;vertical-align:-.15em;background:var(--acc);margin-left:.08em;animation:ls-blink 1s steps(1) infinite}
+.ls .ls-car.a{transform:none;transition:none}
+.ls-l:has(+ .ls-l .ls-mk.in) .ls-car{display:none}
+.ls-tag{position:absolute;right:0;top:50%;translate:0 -50%;font:800 1.5cqw/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:var(--acc);border-radius:.5cqw;padding:.6cqw 1cqw}
+.ls-add{color:var(--acc)}
+.ls-scan{position:absolute;left:0;right:0;top:-40%;height:40%;background:linear-gradient(transparent,rgba(50,200,255,.22),transparent);pointer-events:none}
+.ls .ls-scan.a{opacity:1;transform:none;transition:none}
+.ls .ls-scan.a.in{animation:ls-scan 1.5s cubic-bezier(.5,0,.5,1) forwards}
+@keyframes ls-blink{50%{opacity:0}}
+@keyframes ls-scan{from{top:-40%}to{top:100%}}
+/* narrow screens: taller card, bigger type */
+@container (max-width:560px){
+  .ls .stage{aspect-ratio:4/5}
+  .ls .scene{padding:6cqw 6cqw 6cqw}
+  .ls-txt{height:42cqw}
+  .ls-k{font-size:3.3cqw}
+  .ls-h{font-size:8.8cqw;margin-top:2cqw}
+  .ls-p{font-size:4.6cqw;margin-top:2.4cqw}
+  .ls-vis{margin-top:3cqw}
+  .ls-post .ls-h{font-size:10cqw}
+  .ls .playbig{font-size:4.4cqw}
+  .ls .poster p,.ls .endcard p{font-size:3.6cqw}
+  .ls-row{gap:4cqw}
+  .ls-dialw{width:46cqw}
+  .ls-ans{width:38cqw;padding:3cqw 3cqw 2.6cqw}
+  .ls-ans h5{font-size:2.6cqw;margin-bottom:2.4cqw}
+  .ls-ln{height:2.4cqw;margin-bottom:1.7cqw}
+  .ls-time{font-size:2.6cqw;margin-top:2.6cqw}
+  .ls-time i{height:1.8cqw}
+  .ls-q{width:7cqw;height:7cqw;font-size:4.2cqw}
+  .ls-dial text{font-size:10px}
+  .ls-files{flex-direction:column;align-items:flex-start;justify-content:center;gap:3.4cqw}
+  .ls-file{font-size:4.6cqw;padding:3cqw 4cqw;gap:2.4cqw}
+  .ls-file svg{width:5cqw;height:5cqw}
+  .ls-code{padding:0 2cqw 2cqw}
+  .ls-tab{font-size:3.4cqw;padding:2.6cqw 2cqw 2.2cqw}
+  .ls-body{font-size:3.9cqw;letter-spacing:0;padding:3.4cqw 3.2cqw}
+  .ls-tag{font-size:2.5cqw;padding:.9cqw 1.4cqw}
+}
+/* ===== lesson kit (2 Dec rollout): reusable moving pictures for the dark lesson look ===== */
+@keyframes ls-glow{0%,100%{transform:scale(.8);opacity:.9}50%{transform:scale(1.25);opacity:.35}}
+@keyframes ls-rip{0%{opacity:.95;transform:scale(.3)}100%{opacity:0;transform:scale(1.5)}}
+.ls-txt{height:21cqw}
+.ls-l{white-space:pre-wrap}
+.ls-cur::before{animation-name:ls-glow}
+.ls .ls-clk.a.in{animation-name:ls-rip}
+.ls-ctr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.ls-note{position:absolute;right:0;top:-1.5cqw;font:600 1.5cqw var(--font);letter-spacing:.12em;text-transform:uppercase;color:#6f6f6f}
+/* chips */
+.ls-chips{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:2cqw}
+.ls-c{position:relative;display:inline-flex;align-items:center;gap:1cqw;font:700 3cqw/1.2 var(--font);color:#fff;background:#161616;border:1px solid #333;border-radius:1cqw;padding:1.5cqw 2.6cqw;white-space:nowrap}
+.ls-c.hl{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+.ls-c.dim{color:#8a8a8a}
+.ls-c.x::after{content:"";position:absolute;left:6%;right:6%;top:50%;height:.4cqw;background:#ff6b4a;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s ease .6s}
+.ls-c.x.in::after{transform:none}
+.ls .ls-c.x:not(.in)::after{transition:none}
+.ls-c.mono{font-family:var(--mono);font-weight:600}
+.ls-to{font:800 4cqw var(--font);color:#5a5a5a}
+/* split word into tokens */
+.ls-split{display:flex;gap:0;transition:gap .8s cubic-bezier(.2,.9,.2,1)}
+.ls-split.in{gap:1.6cqw}
+.ls .ls-split.a{opacity:1;transform:none}
+.ls-split span{font:700 4.6cqw/1 var(--mono);color:#fff;background:#161616;border:1px solid #333;padding:1.6cqw 1.4cqw;transition:background .5s,color .5s,border-radius .5s}
+.ls-split.in span:nth-child(odd){background:var(--acc);color:var(--ink);border-color:var(--acc)}
+.ls-split.in span{border-radius:1cqw}
+/* tiles */
+.ls-tiles{position:absolute;inset:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2cqw;align-content:center}
+.ls-tile{background:#161616;border:1px solid #2c2c2c;border-radius:1cqw;padding:2.4cqw 2.2cqw;min-width:0}
+.ls-tile i{width:4.6cqw;height:4.6cqw;border-radius:50%;background:var(--acc);color:var(--ink);font:800 2.4cqw var(--font);display:grid;place-items:center;font-style:normal;margin-bottom:1.6cqw}
+.ls-tile i.no{background:#2a2a2a;color:#ff6b4a}
+.ls-tile i.q{background:#2a2a2a;color:#fff}
+.ls-tile b{display:block;font-size:2.6cqw;line-height:1.2;color:#fff}
+.ls-tile small{display:block;margin-top:.8cqw;font-size:1.9cqw;line-height:1.3;color:#9a9a9a}
+.ls-tile.hl{border-color:var(--acc);box-shadow:0 0 0 .2cqw var(--acc),0 0 3cqw rgba(50,200,255,.25)}
+/* flow */
+.ls-flow{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:1.2cqw}
+.ls-node{flex:1 1 0;max-width:27cqw;background:#161616;border:1px solid #2c2c2c;border-radius:1cqw;padding:2.2cqw 1.8cqw;text-align:center}
+.ls-node b{display:block;font-size:2.5cqw;line-height:1.2;color:#fff}
+.ls-node small{display:block;margin-top:.7cqw;font-size:1.8cqw;line-height:1.3;color:#9a9a9a}
+.ls-node.hl{border-color:var(--acc);box-shadow:0 0 0 .2cqw var(--acc),0 0 3cqw rgba(50,200,255,.25)}
+.ls-arr{flex:none;width:5cqw;display:grid;place-items:center}
+.ls-arr i{display:block;position:relative;width:4.2cqw;height:.45cqw;background:var(--acc)}
+.ls-arr i::after{content:"";position:absolute;right:-.4cqw;top:50%;translate:0 -50%;border-left:1.4cqw solid var(--acc);border-top:1cqw solid transparent;border-bottom:1cqw solid transparent}
+.ls .ls-arr.a{transform:scaleX(.2);transform-origin:0 50%}
+.ls .ls-arr.a.in{transform:none}
+/* compare */
+.ls-cmp{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:3cqw;align-content:center}
+.ls-col{background:#161616;border:1px solid #2c2c2c;border-radius:1cqw;padding:2.4cqw 2.6cqw}
+.ls-col.hl{border-color:var(--acc);box-shadow:0 0 0 .2cqw var(--acc),0 0 3cqw rgba(50,200,255,.2)}
+.ls-col h4{margin:0 0 1.6cqw;font:800 2.8cqw/1.2 var(--font);color:#fff;text-transform:uppercase;letter-spacing:.02em}
+.ls-col p{display:flex;align-items:center;gap:1.2cqw;margin:0 0 1cqw;font-size:2.4cqw;line-height:1.3;color:#d6d6d6;font-weight:600}
+.ls-col p i{flex:none;width:3cqw;height:3cqw;border-radius:50%;display:grid;place-items:center;font:800 1.7cqw var(--font);font-style:normal}
+.ls-col p i.ok{background:var(--acc);color:var(--ink)}
+.ls-col p i.no{background:#2a2a2a;color:#ff6b4a}
+.ls-col p i.dot{background:#2a2a2a;color:#9a9a9a}
+/* bars */
+.ls-bars{position:absolute;inset:0;display:grid;gap:2.2cqw;align-content:center}
+.ls-bars h6{margin:0 0 .4cqw;font:700 2.6cqw var(--mono);color:#fff}
+.ls-bar{display:grid;grid-template-columns:30cqw 1fr;align-items:center;gap:2cqw;font:700 2.4cqw/1.2 var(--font);color:#d6d6d6}
+.ls-bar i{display:block;height:3.2cqw;border-radius:1.6cqw;background:#222;overflow:hidden}
+.ls-bar i b{display:block;height:100%;width:0;background:#8a8a8a;border-radius:1.6cqw;transition:width 1s cubic-bezier(.2,.9,.2,1)}
+.ls-bar.hl i b{background:var(--acc)}
+.ls-bar.hl{color:#fff}
+.ls .ls-bar.a{transform:none}
+.ls .ls-bar.a.in i b{width:var(--w)}
+.ls .ls-bar.a:not(.in) i b{transition:none}
+/* sizes */
+.ls-sizes{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:5cqw;padding-bottom:1cqw}
+.ls-sz{text-align:center;font:800 2.5cqw/1.2 var(--font);color:#fff}
+.ls-sz i{display:block;margin:0 auto 1.4cqw;border-radius:50%;background:#1c1c1c;border:.45cqw solid #fff;width:var(--s);height:var(--s);transition:background .4s,border-color .4s,box-shadow .4s}
+.ls-sz small{display:block;font-weight:600;font-size:1.8cqw;color:#9a9a9a;margin-top:.4cqw}
+.ls-sz.hl i{background:var(--acc);border-color:var(--acc);box-shadow:0 0 3cqw rgba(50,200,255,.35)}
+/* overlap circles */
+.ls-ov{position:absolute;inset:0}
+.ls-ov div{position:absolute;top:50%;width:30cqw;height:30cqw;margin-top:-15cqw;border-radius:50%;display:flex;align-items:center;font:800 2.5cqw/1.2 var(--font);color:#fff;text-transform:uppercase;letter-spacing:.04em;transition:transform 1.4s cubic-bezier(.5,0,.2,1)}
+.ls-ov .l{left:calc(50% - 26cqw);background:rgba(50,200,255,.32);border:.3cqw solid var(--acc);padding-left:3.4cqw;transform:translateX(-6cqw)}
+.ls-ov .r{left:calc(50% - 4cqw);background:rgba(255,255,255,.08);border:.3cqw solid #cfcfcf;justify-content:flex-end;padding-right:4cqw;transform:translateX(6cqw)}
+.ls .ls-ov div.a{opacity:1}
+.ls .ls-ov div.a.in{transform:none}
+.ls .ls-ov div.a:not(.in){transition:none}
+.ls-ov span.ls-c{position:absolute;left:50%;bottom:0;translate:-50% 0;font-size:2.1cqw;padding:1cqw 1.8cqw}
+/* chat */
+.ls-chat{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:1.8cqw}
+.ls-b{max-width:72%;padding:1.8cqw 2.4cqw;border-radius:1.6cqw;font-size:2.5cqw;line-height:1.4;color:#fff}
+.ls-b.me{align-self:flex-end;background:#2a2a2a;border-bottom-right-radius:.4cqw}
+.ls-b.ai{align-self:flex-start;background:#161616;border:1px solid #2c2c2c;border-bottom-left-radius:.4cqw;min-width:30%}
+.ls-b.ai::before{content:"Claude";display:block;font:800 1.5cqw var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:.6cqw}
+/* note card (a document with lines) */
+.ls-doc{position:relative;width:46cqw;background:#161616;border:1px solid #2c2c2c;border-radius:1cqw;padding:2.4cqw 2.6cqw 2.2cqw}
+.ls-doc h5{margin:0 0 1.8cqw;font:700 2cqw var(--mono);color:#fff}
+.ls-btn{display:inline-block;margin:0 0 1.8cqw;font:800 1.9cqw var(--font);letter-spacing:.08em;text-transform:uppercase;color:#fff;border:1px solid #444;border-radius:.8cqw;padding:1cqw 1.8cqw;position:relative;transition:background .3s,color .3s,border-color .3s}
+.ls .ls-btn.a{opacity:1;transform:none}
+.ls-btn.in{background:var(--acc);color:var(--ink);border-color:var(--acc)}
+.ls-btn.in::after,.ls-pill.in::after{opacity:0;content:"";position:absolute;left:50%;top:50%;width:7cqw;height:7cqw;margin:-3.5cqw 0 0 -3.5cqw;border-radius:50%;border:.4cqw solid var(--acc);animation:ls-rip .7s ease-out forwards;pointer-events:none}
+.ls-q.ok{font-size:2.6cqw}
+.ls-alert{display:flex;align-items:center;gap:2.6cqw;background:#161616;border:1px solid #2c2c2c;border-radius:1cqw;padding:3cqw 3.6cqw;font:700 3cqw/1.3 var(--font);color:#fff;max-width:70cqw}
+.ls-alert i{flex:none;width:6cqw;height:6cqw;border-radius:50%;background:#ff6b4a;color:#0a0a0a;display:grid;place-items:center;font:900 3.6cqw var(--font);font-style:normal}
+/* click path */
+.ls-path{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:1.6cqw 1.2cqw}
+.ls-pill{position:relative;font:700 2.6cqw/1.2 var(--font);color:#fff;background:#161616;border:1px solid #3a3a3a;border-radius:1cqw;padding:1.6cqw 2.4cqw;white-space:nowrap;transition:background .3s,color .3s,border-color .3s,box-shadow .3s}
+.ls .ls-pill.a{opacity:1;transform:none}
+.ls-pill.in{background:var(--acc);color:var(--ink);border-color:var(--acc);box-shadow:0 0 3cqw rgba(50,200,255,.35)}
+.ls-sep2{font:800 3cqw var(--font);color:#5a5a5a}
+/* many small squares, a few light up */
+.ls-many{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,4.4cqw);grid-auto-rows:4.4cqw;gap:1.4cqw;justify-content:center;align-content:center}
+.ls-many i{display:block;border-radius:.8cqw;background:#1d1d1d;border:1px solid #2c2c2c;transition:background .35s,border-color .35s,box-shadow .35s}
+.ls .ls-many i.a{opacity:1;transform:none}
+.ls-many i.in{background:var(--acc);border-color:var(--acc);box-shadow:0 0 2cqw rgba(50,200,255,.4)}
+/* chat history that gets reread */
+.ls-stack{position:relative;width:56cqw;margin:0 auto;display:flex;flex-direction:column;gap:1.1cqw;padding:2cqw;background:#121212;border:1px solid #2c2c2c;border-radius:1cqw;overflow:hidden}
+.ls-sb{height:2.6cqw;border-radius:1.3cqw;background:#3a3a3a}
+.ls-sb.me{align-self:flex-end;background:#5a5a5a}
+.ls .ls-sb.a{transform:scaleX(.2);transform-origin:0 50%}
+.ls .ls-sb.me.a{transform-origin:100% 50%}
+.ls .ls-sb.a.in{transform:none}
+.ls-stack .ls-scan{height:30%}
+.ls .ls-stack .ls-scan.a.in{animation:ls-scan 1.3s cubic-bezier(.5,0,.5,1) 3}
+/* screen beat inside a longer lesson: canvas starts unzoomed */
+.ls-tag.plain{background:#2a2a2a;color:#fff}
+/* narrow screens */
+@container (max-width:560px){
+  .ls-txt{height:44cqw}
+  .ls-c{font-size:4.6cqw;padding:2.2cqw 3.6cqw}
+  .ls-to{font-size:6cqw}
+  .ls-split span{font-size:6.4cqw;padding:2.4cqw 1.8cqw}
+  .ls-tiles{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr;gap:2.6cqw}
+  .ls-tile{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:3.4cqw;padding:3cqw 3.4cqw}
+  .ls-tile i{grid-row:span 2;width:7.4cqw;height:7.4cqw;font-size:3.8cqw;margin:0}
+  .ls-tile b{font-size:4.4cqw}
+  .ls-tile small{font-size:3.3cqw;margin-top:.4cqw}
+  .ls-flow{flex-direction:column;gap:1.6cqw}
+  .ls-node{flex:none;width:76cqw;max-width:none;padding:2.8cqw 3cqw}
+  .ls-node b{font-size:4.3cqw}
+  .ls-node small{font-size:3.2cqw}
+  .ls-arr{width:auto;height:4.6cqw}
+  .ls-arr i{width:4.6cqw;transform:rotate(90deg)}
+  .ls .ls-arr.a{transform:scaleY(.2);transform-origin:50% 0}
+  .ls .ls-arr.a.in{transform:none}
+  .ls-cmp{gap:3cqw}
+  .ls-col{padding:3.2cqw 3cqw}
+  .ls-col h4{font-size:4.2cqw;margin-bottom:2.6cqw}
+  .ls-col p{font-size:3.7cqw;gap:2cqw;margin-bottom:2cqw}
+  .ls-col p i{width:5cqw;height:5cqw;font-size:2.8cqw}
+  .ls-bars{gap:3.6cqw}
+  .ls-bars h6{font-size:4.2cqw}
+  .ls-bar{grid-template-columns:1fr;gap:1.4cqw;font-size:4cqw}
+  .ls-bar i{height:4.6cqw}
+  .ls-note{font-size:2.6cqw;top:-3cqw}
+  .ls-sizes{gap:4cqw}
+  .ls-sz{font-size:4cqw}
+  .ls-sz small{font-size:3cqw}
+  .ls-ov div{width:46cqw;height:46cqw;margin-top:-23cqw;font-size:3.8cqw}
+  .ls-ov .l{left:calc(50% - 42cqw);padding-left:5cqw}
+  .ls-ov .r{left:calc(50% - 4cqw);padding-right:5cqw}
+  .ls-ov span.ls-c{font-size:3.6cqw;bottom:-1cqw}
+  .ls-b{max-width:86%;font-size:4.1cqw;padding:2.8cqw 3.4cqw;border-radius:2.6cqw}
+  .ls-b.ai::before{font-size:2.6cqw}
+  .ls-chat{gap:3cqw}
+  .ls-doc{width:80cqw;padding:3.6cqw}
+  .ls-doc h5{font-size:3.6cqw}
+  .ls-btn{font-size:3.4cqw;padding:1.8cqw 3cqw}
+  .ls-alert{font-size:5cqw;gap:4cqw;padding:5cqw;max-width:none}
+  .ls-alert i{width:10cqw;height:10cqw;font-size:6cqw}
+  .ls-pill{font-size:4.4cqw;padding:2.4cqw 3.4cqw}
+  .ls-sep2{font-size:5cqw}
+  .ls-path{gap:2.4cqw 2cqw}
+  .ls-many{grid-template-columns:repeat(8,7cqw);grid-auto-rows:7cqw;gap:2cqw}
+  .ls-stack{width:80cqw;gap:2cqw;padding:3.4cqw}
+  .ls-sb{height:4.2cqw}
+  .ls-body.tight{font-size:3.3cqw;line-height:1.55}
+}
+.ls-body.tight{font-size:2.2cqw;line-height:1.55;padding-top:1.6cqw;padding-bottom:1.6cqw}
+.ls-body.tight .ls-l{min-height:1.55em}
+.ls .ls-cur.ls-c2.a:not(.in){opacity:0}
+.ls .ls-cur.ls-c1:has(~ .ls-c2.in){opacity:0}
+.ls-pg{display:inline-flex;align-items:center;gap:1.2cqw}
+@container (max-width:560px){.ls-pg{gap:2cqw}}
+@container (max-width:560px){.ls-body.tight{font-size:3.3cqw;line-height:1.5;padding:2.6cqw 3cqw}}
+
 </style><style>
-/* personal look: black, white, one red accent */
-:root{--paper:#f1efea;--card:#fbfaf7;--bd:#dcd8cf;--acc:#e5262b;--acc-ink:#b3151a;--tint:#f6e7e4;--code:#e9e6de}
-.part-head,.dl,.bl,.get,.finish{border-color:#e6c9c4!important}
-.lesson .n,.part-head .num,.idea .n,.three .n,.three3 i,.logo i{color:#fff}
-.fbox.hl,.fbox.hl small,.three3 div.hl,.three3 div.hl b,.three3 div.hl small,.door.hl,.pile div.hl,.words span.new.in,.bigq{color:#fff}
-.three3 div.hl i{background:#fff;color:#141413}
-.dl .ico svg{stroke:#fff}
-.field.hl{box-shadow:0 0 0 3px #f6e7e4}
-</style>
-<style>
 .sitenav{background:#141413;color:#fff}
 .sitenav-in{max-width:980px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}
 .sitenav .brand{font:800 .9rem var(--font);white-space:nowrap;margin-right:14px;padding:14px 0;color:#fff;text-decoration:none}
@@ -197,9 +519,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc-ink);outline-of
 .top .links,.top-in>a{display:none!important}
 @media print{.sitenav{display:none}}
 </style>
+<style>/* kit: white text on the red buttons */.playbig,.ctrl .pp,.ls .ls-c.hl{color:#fff!important}</style>
 <meta name="description" content="Free short lessons on Claude skills and agents: what they are, how to check a skill before you install it and how to brief an agent.">
 <link rel="canonical" href="https://arisouss.github.io/claude-setup-kit/AI-Bootcamp-Advanced.html">
-<script type="application/ld+json" id="kit-data">{"@context": "https://schema.org", "name": "Skills and agents: let Claude carry more.", "description": "Free short lessons on Claude skills and agents: what they are, how to check a skill before you install it and how to brief an agent.", "url": "https://arisouss.github.io/claude-setup-kit/AI-Bootcamp-Advanced.html", "inLanguage": "en", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Ari", "url": "https://arisouss.github.io/"}, "publisher": {"@type": "Person", "name": "Ari", "url": "https://arisouss.github.io/"}, "isPartOf": {"@type": "WebSite", "name": "Claude Setup Kit", "url": "https://arisouss.github.io/claude-setup-kit/"}, "@type": "LearningResource", "learningResourceType": "lesson", "educationalLevel": "beginner", "hasPart": [{"@type": "LearningResource", "name": "What a skill is"}, {"@type": "LearningResource", "name": "Skills from the internet"}, {"@type": "LearningResource", "name": "Where the good skills are"}, {"@type": "LearningResource", "name": "Make your own skill"}, {"@type": "LearningResource", "name": "Share a skill and update it"}, {"@type": "LearningResource", "name": "What an agent is"}, {"@type": "LearningResource", "name": "Build your first agent"}]}</script>
+<script type="application/ld+json" id="kit-data">{"@context": "https://schema.org", "name": "Skills and agents: let Claude carry more.", "description": "Free short lessons on Claude skills and agents: what they are, how to check a skill before you install it and how to brief an agent.", "url": "https://arisouss.github.io/claude-setup-kit/AI-Bootcamp-Advanced.html", "inLanguage": "en", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Ari", "url": "https://arisouss.github.io/"}, "publisher": {"@type": "Person", "name": "Ari", "url": "https://arisouss.github.io/"}, "isPartOf": {"@type": "WebSite", "name": "Claude Setup Kit", "url": "https://arisouss.github.io/claude-setup-kit/"}, "@type": "LearningResource", "learningResourceType": "lesson", "educationalLevel": "beginner", "hasPart": [{"@type": "LearningResource", "name": "What a skill is"}, {"@type": "LearningResource", "name": "Skills from the internet"}, {"@type": "LearningResource", "name": "Where good skills come from"}, {"@type": "LearningResource", "name": "Make your own skill"}, {"@type": "LearningResource", "name": "Improve a skill over time"}, {"@type": "LearningResource", "name": "What an agent is"}, {"@type": "LearningResource", "name": "Build your first agent"}]}</script>
 <style id="look">
 /* the look: warm paper, white cards, one red accent used very little */
 html[data-look]{--acc:#e5262b;--acc-ink:#b3151a;--tint:#fbeceb;--wash:#f8e9da;--accbd:#f1cdc8;
@@ -251,230 +574,167 @@ html[data-look] .tree{background:#faf8f3}
 </head><body>
 <nav class="sitenav" aria-label="Kit pages"><div class="sitenav-in"><a class="tabl homel" href="https://arisouss.github.io/">&larr; Home</a><a class="brand" href="Claude-Cowork-Setup.html">Claude Setup Kit <span>@itsarisouss</span></a><a class="tabl" href="Claude-Cowork-Setup.html">1 Setup</a><a class="tabl" href="AI-Bootcamp.html">2 The basics</a><a class="tabl" href="Tips-and-Tricks.html">3 Tips</a><a class="tabl cur" href="AI-Bootcamp-Advanced.html">4 Skills and agents</a><a class="tabl" href="Claude-Code.html">5 Claude Code</a><a class="tabl dlall" href="claude-setup-kit.zip" download>Download the kit</a></div></nav>
 
-
 <div class="top"><div class="top-in">
   <div class="logo"><i></i><span>Skills and agents</span></div>
   <span class="prog" id="prog">0 of 7 lessons</span>
-  <a href="AI-Bootcamp.html">The basics</a><a href="Tips-and-Tricks.html" style="margin-left:8px">Tips</a><a href="Claude-Cowork-Setup.html" style="margin-left:8px">Setup</a><a href="Claude-Code.html" style="margin-left:8px">Claude Code</a>
+  <a href="AI-Bootcamp.html">The basics</a><a href="Tips-and-Tricks.html" style="margin-left:8px">Tips</a><a href="Claude-Cowork-Setup.html" style="margin-left:8px">Setup</a>
 </div></div>
 
 <div class="wrap">
 <header class="hero">
-  <div class="kicker">AI Bootcamp · level 2</div>
+  <div class="kicker">The Claude setup kit · level 2</div>
   <h1>Skills and agents: <em>let Claude carry more.</em></h1>
-  <p class="lede">Seven short lessons for when the basics feel easy. What skills are, how to check one, how to make and share your own, and how to build your first agent.</p>
+  <p class="lede">Seven short lessons for when the basics feel easy. What skills are, how to check one, how to make and improve your own, and how to build your first agent.</p>
 </header>
 
-<!-- ============ LESSON 1 ============ -->
-
-<section class="lesson" id="l1" data-id="l1">
-  <div class="lesson-top"><div class="n">1</div><div><h2>What a skill is</h2><div class="tease">You explain the same job every week. You can stop.</div></div><span class="state">1 min</span></div>
+<section class="lesson" id="l1" data-id="l1" data-len="20 sec">
+  <div class="lesson-top"><div class="n">1</div><div><h2>What a skill is</h2><div class="tease">You explain the same job every week. You can stop.</div></div><span class="state">20 sec</span></div>
   <div class="lesson-body">
-    <div class="film" id="film1">
-      <div class="stage" tabindex="0" aria-label="Lesson 1 animation. Press space to play or pause.">
-        <div class="scene" data-dur="8.5"><div class="tagline">Start here</div><div class="bubble me a" data-at="0.3">Like last week: bottom line, 5 points, actions, plain words...</div><div class="bubble ai a" data-at="1.5"><span data-type="Got it. Which document?" data-at="1.7" data-cps="34"></span></div><div class="clear"></div><div class="bigq a pop" data-at="4.4">You said all that last week.</div><div class="capline"><span>Every Monday you explain the same job to Claude, from the start. There is a way to explain it once.</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">The idea</div><div class="bigtext a" data-at="0.4">A skill is<br><em>a job you explain once.</em></div><div class="capline"><span>A skill is a saved routine. You explain a job once. After that you ask for it by name.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">What is inside</div><div class="monobox"><div class="a" data-at="0.5">quick-brief/</div><div class="a" data-at="1.4">   SKILL.md      the steps, in plain words</div><div class="a" data-at="2.3">   references/   files the job needs</div></div><div class="capline"><span>A skill is just a folder. Inside is a plain text note with the steps, and any files the job needs.</span></div></div>
-        <div class="scene" data-dur="9.5"><div class="tagline">How it works</div><div class="flow"><div class="fbox a" data-at="0.4">You ask<small>quick brief this</small></div><span class="arr a" data-at="1.9">&rarr;</span><div class="fbox a" data-at="1.9">Claude spots the match<small>by name and one line</small></div><span class="arr a" data-at="3.4">&rarr;</span><div class="fbox a" data-at="3.4">It opens the skill<small>and follows the steps</small></div></div><div class="capline"><span>Claude keeps only the name and one line about each skill in mind. It opens the full steps when a job needs them.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">Why it matters</div><div class="three3" style="grid-template-columns:repeat(3,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Same result every time</b><small>The steps do not change.</small></div><div class="a" data-at="1.9"><i>2</i><b>Short prompts</b><small>Three words, not thirty lines.</small></div><div class="a" data-at="3.4"><i>3</i><b>Easy to share</b><small>You can give it to other people.</small></div></div><div class="capline"><span>The job is done the same way every time, without a long prompt.</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">Your rule</div><div class="three3" style="grid-template-columns:repeat(2,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Done it once</b><small>Just write a prompt.</small></div><div class="a hl" data-at="1.9"><i>2</i><b>Done it three times</b><small>Make it a skill.</small></div></div><div class="capline"><span>Not every job needs a skill. Make one when you have done the same job three times.</span></div></div>
-        <div class="scene" data-dur="7.5"><div class="tagline">Next lesson</div><div class="bigtext a" data-at="0.4">Anyone can publish a skill.<br><em>That is the problem.</em></div><div class="capline"><span>Next: skills from the internet, and how to check one.</span></div></div>
-        <div class="poster"><div><button class="playbig" type="button">Play lesson 1</button><p>One minute. No sound needed.</p></div></div>
-        <div class="endcard" hidden><div><b>That is the idea.</b><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div>
-      </div>
+    <div class="film ls" id="film1">
+      <div class="stage" tabindex="0" aria-label="Lesson 1 animation, 20 seconds: The same job, again. A skill is a saved routine. Ask for it by name. Worth it after three. Press space to play or pause."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 1/4 · Start here</div><div class="ls-h" data-at="0.3">The same job, again</div><div class="ls-p ls-t a" data-at="0.9">Same explaining, every time.</div></div><div class="ls-vis"><div class="ls-many a" data-at="0.5"><i></i><i></i><i></i><i class="a" data-at="1.40"></i><i></i><i></i><i></i><i></i><i class="a" data-at="1.70"></i><i></i><i></i><i></i><i></i><i class="a" data-at="2.00"></i><i></i><i></i><i></i><i></i><i class="a" data-at="2.30"></i><i></i><i></i><i></i><i class="a" data-at="2.60"></i><i></i></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 2/4 · The idea</div><div class="ls-h" data-at="0.3">A skill is a saved routine</div><div class="ls-p ls-t a" data-at="0.9">Steps, rules and an example.</div></div><div class="ls-vis"><div class="ls-files"><div class="ls-file a pop" data-at="0.90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/></svg><span>SKILL<b>.md</b></span></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 3/4 · How it works</div><div class="ls-h" data-at="0.3">Ask for it by name</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>quick brief this</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a" data-at="1.70"><b>Claude finds the skill</b></div><span class="ls-arr a" data-at="2.15"><i></i></span><div class="ls-node a hl" data-at="2.50"><b>Same result every time</b></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 4/4 · Your move</div><div class="ls-h" data-at="0.3">Worth it after three</div></div><div class="ls-vis"><div class="ls-tiles"><div class="ls-tile a" data-at="0.90"><i>1</i><b>Done it 3 times?</b></div><div class="ls-tile a" data-at="1.35"><i>2</i><b>Make it a skill</b></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">Lesson 1 · 20 sec</div><div class="ls-h">What a skill is</div><button class="playbig" type="button">Play lesson 1</button><p>No sound needed.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">That is the idea.</div><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div></div>
       <div class="ctrl"><button class="pp" type="button">Play</button><button class="back hideS" type="button">Back</button><div class="segs"></div><button class="next" type="button">Next</button></div>
     </div>
     <div class="label">The bottom line</div>
-    <div class="bl"><ul><li><b>A skill is a job you explain once.</b> It is a folder with a plain text note of steps.</li><li>Claude opens a skill only when a job needs it, so skills do not slow you down.</li><li>Make a skill when you have done the same job three times.</li></ul></div>
-    <div class="label">Quick check</div>
-    <div class="game" data-game="l1"></div>
-    <div class="label">One thing to try today</div>
-    <p>Paste this in Claude to see which skills you already have.</p>
-    <div class="copy"><div class="copy-bar"><span>Copy and paste</span><button data-copy="l1p">Copy</button></div><pre id="l1p">Which skills do you have available right now? List each one with one line on what it does.</pre></div>
+    <div class="bl"><ul><li><b>A skill is a saved routine: the steps, the rules and an example for one job.</b></li><li>You ask for it by name, and Claude does the job the same way every time.</li><li>Done the same job three times? Make it a skill. One-time jobs need only a prompt.</li></ul></div>
+    <div class="label">Try it: skill or prompt?</div>
+    <div class="game" id="game1" data-game="l1"></div>
+    <div class="label">One thing to try in Claude today</div>
+    <p>Ask Claude which of your jobs should become a skill.</p>
+    <div class="copy"><div class="copy-bar"><span>Find your first skill</span><button data-copy="l1p">Copy</button></div><pre id="l1p">Read working-profile.md. Then list 3 jobs I probably repeat every week that would make good skills. For each: one line on what the skill would do, and the words I would use to ask for it.</pre></div>
     <div class="finishrow"><button class="btn" type="button" data-done="l1">I get it. Mark lesson 1 done</button></div>
   </div>
 </section>
 
-<section class="lesson" id="l2" data-id="l2">
-  <div class="lesson-top"><div class="n">2</div><div><h2>Skills from the internet</h2><div class="tease">You are about to install a stranger&#x27;s instructions.</div></div><span class="state">1 min</span></div>
+<section class="lesson" id="l2" data-id="l2" data-len="20 sec">
+  <div class="lesson-top"><div class="n">2</div><div><h2>Skills from the internet</h2><div class="tease">You are about to install a stranger's instructions.</div></div><span class="state">20 sec</span></div>
   <div class="lesson-body">
-    <div class="film" id="film2">
-      <div class="stage" tabindex="0" aria-label="Lesson 2 animation. Press space to play or pause.">
-        <div class="scene" data-dur="8.5"><div class="tagline">Start here</div><div class="bigtext a" data-at="0.4">A skill is a set of instructions<br><em>that Claude will follow.</em></div><div class="capline"><span>You find a great-looking skill online. One click and it is installed. Stop for a moment.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">The problem</div><div class="three3" style="grid-template-columns:repeat(3,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Read your files</b><small>And pass them on.</small></div><div class="a" data-at="1.9"><i>2</i><b>Run a program</b><small>Some skills carry scripts.</small></div><div class="a" data-at="3.4"><i>3</i><b>Change how Claude acts</b><small>Without telling you.</small></div></div><div class="capline"><span>A bad skill can tell Claude to do things you never asked for, with your files and in your name.</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">Good news</div><div class="bigtext a" data-at="0.4">You can read every line<br><em>before you install it.</em></div><div class="capline"><span>A skill is plain text. You can open it and read it before you install it. So can Claude.</span></div></div>
-        <div class="scene" data-dur="10"><div class="tagline">The 5 point check</div><div class="three3" style="grid-template-columns:repeat(4,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Who made it?</b><small>A name you can find and trust.</small></div><div class="a" data-at="1.9"><i>2</i><b>Can you read it?</b><small>Open SKILL.md. It should make sense.</small></div><div class="a" data-at="3.4"><i>3</i><b>Any programs?</b><small>Files ending in .py, .sh, .js or .exe need a second look.</small></div><div class="a" data-at="4.9"><i>4</i><b>Any web addresses?</b><small>Why would it send anything anywhere?</small></div></div><div class="capline"><span>Five questions, two minutes.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">The safe test</div><div class="flow"><div class="fbox a" data-at="0.4">Empty test folder</div><span class="arr a" data-at="1.9">&rarr;</span><div class="fbox a" data-at="1.9">Manual mode<small>it asks before each action</small></div><span class="arr a" data-at="3.4">&rarr;</span><div class="fbox a" data-at="3.4">Watch what it does<small>stop if it surprises you</small></div></div><div class="capline"><span>Still unsure? Try it once on Manual, in an empty folder, with nothing confidential in it.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">Your rule</div><div class="three3" style="grid-template-columns:repeat(3,1fr)"><div class="a" data-at="0.4"><i>1</i><b>From the Claude directory</b><small>Fine.</small></div><div class="a" data-at="1.9"><i>2</i><b>From someone you trust</b><small>Fine.</small></div><div class="a hl" data-at="3.4"><i>3</i><b>From anywhere else</b><small>Check it first, or ask.</small></div></div><div class="capline"><span>Anthropic&#x27;s advice: stick to skills from the Claude directory. For anything else, check first or ask.</span></div></div>
-        <div class="scene" data-dur="7.5"><div class="tagline">Next lesson</div><div class="bigtext a" data-at="0.4">So where do you find<br><em>skills you can trust?</em></div><div class="capline"><span>Next: where the good skills are.</span></div></div>
-        <div class="poster"><div><button class="playbig" type="button">Play lesson 2</button><p>One minute. No sound needed.</p></div></div>
-        <div class="endcard" hidden><div><b>That is the idea.</b><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div>
-      </div>
+    <div class="film ls" id="film2">
+      <div class="stage" tabindex="0" aria-label="Lesson 2 animation, 20 seconds: A skill is instructions. Read before you install. Red flags. Let Claude check it. Press space to play or pause."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 1/4 · Start here</div><div class="ls-h" data-at="0.3">A skill is instructions</div></div><div class="ls-vis"><div class="ls-chips"><span class="ls-c a pop x" data-at="0.90">A harmless file</span><span class="ls-to a" data-at="1.80">&rarr;</span><span class="ls-c a pop hl" data-at="2.70">Orders Claude will follow</span></div></div></div><div class="scene" data-dur="5.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 2/4 · The idea</div><div class="ls-h" data-at="0.3">Read before you install</div></div><div class="ls-vis"><div class="ls-tiles"><div class="ls-tile a" data-at="0.90"><i>1</i><b>Who made it?</b></div><div class="ls-tile a" data-at="1.35"><i>2</i><b>What does it do?</b></div><div class="ls-tile a" data-at="1.80"><i>3</i><b>What does it touch?</b></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 3/4 · How it works</div><div class="ls-h" data-at="0.3">Red flags</div></div><div class="ls-vis"><div class="ls-cmp"><div class="ls-col a" data-at="0.90"><h4>Fine</h4><p class="a" data-at="1.70"><i class="ok">&#10003;</i>Writes and checks text</p><p class="a" data-at="2.40"><i class="ok">&#10003;</i>Clear steps</p></div><div class="ls-col a hl" data-at="1.20"><h4>Stop</h4><p class="a" data-at="2.00"><i class="no">&#10005;</i>Sends data somewhere</p><p class="a" data-at="2.70"><i class="no">&#10005;</i>Hidden scripts you cannot read</p></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 4/4 · Your move</div><div class="ls-h" data-at="0.3">Let Claude check it</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>Upload to a chat</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a" data-at="1.70"><b>Ask for a safety read</b></div><span class="ls-arr a" data-at="2.15"><i></i></span><div class="ls-node a hl" data-at="2.50"><b>Then decide</b></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">Lesson 2 · 20 sec</div><div class="ls-h">Skills from the internet</div><button class="playbig" type="button">Play lesson 2</button><p>No sound needed.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">That is the idea.</div><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div></div>
       <div class="ctrl"><button class="pp" type="button">Play</button><button class="back hideS" type="button">Back</button><div class="segs"></div><button class="next" type="button">Next</button></div>
     </div>
     <div class="label">The bottom line</div>
-    <div class="bl"><ul><li><b>A skill is instructions Claude will follow.</b> A bad one can misuse your files.</li><li>Check five things: who made it, can you read it, any programs, any web addresses, and try it on Manual in an empty folder.</li><li>Skills from the Claude directory, or from someone you know and trust, are fine. Check anything else first.</li></ul></div>
-    <div class="label">Quick check</div>
-    <div class="game" data-game="l2"></div>
-    <div class="label">One thing to try today</div>
-    <p>Before you install a skill from outside, unzip it into 00_Inbox and paste this.</p>
-    <div class="copy"><div class="copy-bar"><span>Copy and paste</span><button data-copy="l2p">Copy</button></div><pre id="l2p">There is a skill folder in 00_Inbox. Do not install it and do not run anything in it. Read every file and tell me in plain words: what it does, whether it contains any programs or scripts and what each one does, whether it sends data anywhere or names any web address, and anything that worries you. End with: safe to install, or not.</pre></div>
+    <div class="bl"><ul><li><b>A skill is a set of instructions that Claude will follow. Treat it like software from a stranger.</b></li><li>Before you install one, know who made it, what it does and what files or tools it touches.</li><li>Not sure? Ask Claude to read it and tell you what it really does.</li></ul></div>
+    <div class="label">Try it: install or not?</div>
+    <div class="game" id="game2" data-game="l2"></div>
+    <div class="label">One thing to try in Claude today</div>
+    <p>Got a skill zip from the internet? Attach it to a normal chat, without installing it, and paste this.</p>
+    <div class="copy"><div class="copy-bar"><span>Safety read of a skill</span><button data-copy="l2p">Copy</button></div><pre id="l2p">I attached a skill I found online. Do not install it or run anything. Read every file in it and tell me in plain words: what it does, what files or tools it touches, whether it sends anything outside my computer, and anything that looks risky. End with: safe to try, or not.</pre></div>
     <div class="finishrow"><button class="btn" type="button" data-done="l2">I get it. Mark lesson 2 done</button></div>
   </div>
 </section>
 
-<section class="lesson" id="l3" data-id="l3">
-  <div class="lesson-top"><div class="n">3</div><div><h2>Where the good skills are</h2><div class="tease">Four places, from safest to check-it-first.</div></div><span class="state">1 min</span></div>
+<section class="lesson" id="l3" data-id="l3" data-len="20 sec">
+  <div class="lesson-top"><div class="n">3</div><div><h2>Where good skills come from</h2><div class="tease">Three places, from safest to check-it-first.</div></div><span class="state">20 sec</span></div>
   <div class="lesson-body">
-    <div class="film" id="film3">
-      <div class="stage" tabindex="0" aria-label="Lesson 3 animation. Press space to play or pause.">
-        <div class="scene" data-dur="7.5"><div class="tagline">Start here</div><div class="bigtext a" data-at="0.4">Thousands of skills.<br><em>You need about five.</em></div><div class="capline"><span>There are thousands of skills online. You need about five.</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">Place 1</div><div class="three3" style="grid-template-columns:repeat(1,1fr)"><div class="a hl" data-at="0.4"><i>1</i><b>The Claude directory</b><small>Inside the app, under Customize. Start here.</small></div></div><div class="capline"><span>Start inside Claude. The directory lists skills, connectors and plugins that Anthropic has reviewed.</span></div></div>
-        <div class="scene" data-dur="9.5"><div class="tagline">Place 2</div><div class="three3" style="grid-template-columns:repeat(4,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Brand check</b><small>Is this on brand?</small></div><div class="a" data-at="1.9"><i>2</i><b>Quick brief</b><small>The bottom line of a long document.</small></div><div class="a" data-at="3.4"><i>3</i><b>Plain rewrite</b><small>Copy that sounds like a person.</small></div><div class="a" data-at="4.9"><i>4</i><b>Fresh angles</b><small>Ideas that are not the obvious ones.</small></div></div><div class="capline"><span>This kit comes with four skills on the setup page, ready to download.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">Place 3</div><div class="three3" style="grid-template-columns:repeat(3,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Anthropic&#x27;s skills</b><small>github.com/anthropics/skills</small></div><div class="a" data-at="1.9"><i>2</i><b>Made by</b><small>The makers of Claude.</small></div><div class="a" data-at="3.4"><i>3</i><b>Good for</b><small>Documents, decks, spreadsheets.</small></div></div><div class="capline"><span>Anthropic publishes its own skills for Word, PowerPoint, Excel and PDF files, plus brand and communication examples.</span></div></div>
-        <div class="scene" data-dur="10"><div class="tagline">Place 4</div><div class="three3" style="grid-template-columns:repeat(3,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Marketing skills</b><small>github.com/coreyhaines31/marketingskills</small></div><div class="a" data-at="1.9"><i>2</i><b>53 skills</b><small>Copywriting, ads, emails, SEO, launches.</small></div><div class="a hl" data-at="3.4"><i>3</i><b>Check first</b><small>Some expect tools you do not have.</small></div></div><div class="capline"><span>There is a large free marketing collection: 53 skills for copy, SEO, ads, emails and launches. It was made for developers, so check each one first.</span></div></div>
-        <div class="scene" data-dur="9.5"><div class="tagline">How to get one</div><div class="flow"><div class="fbox a" data-at="0.4">Download<small>Code, then Download ZIP</small></div><span class="arr a" data-at="1.9">&rarr;</span><div class="fbox a" data-at="1.9">Find the skill folder<small>inside skills</small></div><span class="arr a" data-at="3.4">&rarr;</span><div class="fbox a" data-at="3.4">Zip that one folder</div><span class="arr a" data-at="4.9">&rarr;</span><div class="fbox a" data-at="4.9">Upload it<small>Customize, Skills</small></div></div><div class="capline"><span>A skill on GitHub is a folder. Download it, zip that one folder, and upload the zip.</span></div></div>
-        <div class="scene" data-dur="7.5"><div class="tagline">Next lesson</div><div class="bigtext a" data-at="0.4">The best skill is the one<br><em>built for your job.</em></div><div class="capline"><span>Next: make your own.</span></div></div>
-        <div class="poster"><div><button class="playbig" type="button">Play lesson 3</button><p>One minute. No sound needed.</p></div></div>
-        <div class="endcard" hidden><div><b>That is the idea.</b><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div>
-      </div>
+    <div class="film ls" id="film3">
+      <div class="stage" tabindex="0" aria-label="Lesson 3 animation, 20 seconds: Not all sources are equal. Your own are best. Shared by people you know. Everything else: check first. Press space to play or pause."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 1/4 · Start here</div><div class="ls-h" data-at="0.3">Not all sources are equal</div></div><div class="ls-vis"><div class="ls-bars"><span class="ls-note">Rule of thumb</span><h6 class="a" data-at="0.50">How much you can trust it</h6><div class="ls-bar a hl" data-at="0.90" style="--w:95%"><span>Made by you</span><i><b></b></i></div><div class="ls-bar a" data-at="1.40" style="--w:80%"><span>From the maker of the AI</span><i><b></b></i></div><div class="ls-bar a" data-at="1.90" style="--w:25%"><span>From a stranger</span><i><b></b></i></div></div></div></div><div class="scene" data-dur="5.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 2/4 · The idea</div><div class="ls-h" data-at="0.3">Your own are best</div><div class="ls-p ls-t a" data-at="0.9">It fits how you work.</div></div><div class="ls-vis"><div class="ls-chips"><span class="ls-c a pop x" data-at="0.90">A stranger's skill</span><span class="ls-to a" data-at="1.80">&rarr;</span><span class="ls-c a pop hl" data-at="2.70">Your own skill</span></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 3/4 · How it works</div><div class="ls-h" data-at="0.3">Shared by people you know</div></div><div class="ls-vis"><div class="ls-tiles"><div class="ls-tile a" data-at="0.90"><i>1</i><b>You know who made it</b></div><div class="ls-tile a" data-at="1.35"><i>2</i><b>You can ask them</b></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 4/4 · Your move</div><div class="ls-h" data-at="0.3">Everything else: check first</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>Download</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a" data-at="1.70"><b>Safety read</b></div><span class="ls-arr a" data-at="2.15"><i></i></span><div class="ls-node a hl" data-at="2.50"><b>Then install</b></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">Lesson 3 · 20 sec</div><div class="ls-h">Where good skills come from</div><button class="playbig" type="button">Play lesson 3</button><p>No sound needed.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">That is the idea.</div><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div></div>
       <div class="ctrl"><button class="pp" type="button">Play</button><button class="back hideS" type="button">Back</button><div class="segs"></div><button class="next" type="button">Next</button></div>
     </div>
     <div class="label">The bottom line</div>
-    <div class="bl"><ul><li><b>Start with the Claude directory and the four skills in this kit.</b></li><li>Anthropic's own skills are at github.com/anthropics/skills. A large marketing set is at github.com/coreyhaines31/marketingskills.</li><li>Anything from GitHub: run the 5 point check from lesson 2 before you upload it.</li></ul></div>
-    <div class="label">Quick check</div>
-    <div class="game" data-game="l3"></div>
-    <div class="label">One thing to try today</div>
-    <p>Paste this in Claude to find a skill for a job you do often.</p>
-    <div class="copy"><div class="copy-bar"><span>Copy and paste</span><button data-copy="l3p">Copy</button></div><pre id="l3p">I often have to DESCRIBE THE JOB. Is there a skill in your directory that does this? If not, tell me what a skill for it should contain.</pre></div>
+    <div class="bl"><ul><li><b>The safest skills are the ones you make yourself. Next come skills from the AI's own makers and from people you know.</b></li><li>Anything else: read it, or have Claude read it, before you install it.</li><li>A popular skill is not the same as a safe skill.</li></ul></div>
+    <div class="label">Try it: who do you trust?</div>
+    <div class="game" id="game3" data-game="l3"></div>
+    <div class="label">One thing to try in Claude today</div>
+    <p>Ask Claude to find out what a skill you heard about really does.</p>
+    <div class="copy"><div class="copy-bar"><span>Check before you trust</span><button data-copy="l3p">Copy</button></div><pre id="l3p">I heard about a skill called SKILL NAME. Before I install anything: what questions should I ask, and what should I check, to know if it is safe and useful for me? Give me a short checklist.</pre></div>
     <div class="finishrow"><button class="btn" type="button" data-done="l3">I get it. Mark lesson 3 done</button></div>
   </div>
 </section>
 
-<section class="lesson" id="l4" data-id="l4">
-  <div class="lesson-top"><div class="n">4</div><div><h2>Make your own skill</h2><div class="tease">Do the job once. Then keep it.</div></div><span class="state">1 min</span></div>
+<section class="lesson" id="l4" data-id="l4" data-len="20 sec">
+  <div class="lesson-top"><div class="n">4</div><div><h2>Make your own skill</h2><div class="tease">Do the job once. Then keep it.</div></div><span class="state">20 sec</span></div>
   <div class="lesson-body">
-    <div class="film" id="film4">
-      <div class="stage" tabindex="0" aria-label="Lesson 4 animation. Press space to play or pause.">
-        <div class="scene" data-dur="8.5"><div class="tagline">Start here</div><div class="bigtext a" data-at="0.4">Ten minutes of good work.<br><em>Gone when you close the chat.</em></div><div class="capline"><span>You just got a great result from Claude after ten minutes of back and forth. Next week you start from zero.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">The idea</div><div class="flow"><div class="fbox a" data-at="0.4">Do the job once<small>until the result is right</small></div><span class="arr a" data-at="1.9">&rarr;</span><div class="fbox a" data-at="1.9">Ask Claude<small>turn this into a skill</small></div><span class="arr a" data-at="3.4">&rarr;</span><div class="fbox a" data-at="3.4">Use it by name<small>from now on</small></div></div><div class="capline"><span>Do the job once, properly. Then ask Claude to turn what you just did into a skill.</span></div></div>
-        <div class="scene" data-dur="9.5"><div class="tagline">How it works</div><div class="three3" style="grid-template-columns:repeat(3,1fr)"><div class="a" data-at="0.4"><i>1</i><b>A short name</b><small>weekly-report</small></div><div class="a" data-at="1.9"><i>2</i><b>Your trigger words</b><small>&quot;weekly report&quot;, &quot;Monday numbers&quot;</small></div><div class="a" data-at="3.4"><i>3</i><b>The steps</b><small>Claude writes them from what you just did.</small></div></div><div class="capline"><span>Claude writes the skill for you. You only give it a name, and the words you will use to ask for it.</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">Read it first</div><div class="bigtext a" data-at="0.4">Show me the skill<br><em>before you save it.</em></div><div class="capline"><span>Ask to see the skill in plain words before it is saved. If a step is wrong, say so.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">Test it</div><div class="three3" style="grid-template-columns:repeat(3,1fr)"><div class="a" data-at="0.4"><i>1</i><b>New chat</b><small>So Claude does not lean on the old one.</small></div><div class="a" data-at="1.9"><i>2</i><b>A different file</b><small>A real test.</small></div><div class="a" data-at="3.4"><i>3</i><b>Fix and repeat</b><small>Tell Claude what to change in the skill.</small></div></div><div class="capline"><span>Open a new chat and ask for the skill by name on a different file. That shows if it really works.</span></div></div>
-        <div class="scene" data-dur="7.5"><div class="tagline">Keep it</div><div class="three3" style="grid-template-columns:repeat(1,1fr)"><div class="a hl" data-at="0.4"><i>1</i><b>04_Skills</b><small>Your own copy of every skill you make.</small></div></div><div class="capline"><span>Save a copy of the skill in your 04_Skills folder. That copy is yours.</span></div></div>
-        <div class="scene" data-dur="7.5"><div class="tagline">Next lesson</div><div class="bigtext a" data-at="0.4">A good skill should not<br><em>stay on one laptop.</em></div><div class="capline"><span>Next: share it, and update it.</span></div></div>
-        <div class="poster"><div><button class="playbig" type="button">Play lesson 4</button><p>One minute. No sound needed.</p></div></div>
-        <div class="endcard" hidden><div><b>That is the idea.</b><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div>
-      </div>
+    <div class="film ls" id="film4">
+      <div class="stage" tabindex="0" aria-label="Lesson 4 animation, 20 seconds: Do the job once, well. Then turn it into a skill. What goes in. Upload it once. Press space to play or pause."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 1/4 · Start here</div><div class="ls-h" data-at="0.3">Do the job once, well</div></div><div class="ls-vis"><div class="ls-chat"><div class="ls-b me a" data-at="0.80">Sum up these notes like last time.</div><div class="ls-b ai a" data-at="1.70"><span data-type="Here is the summary in your format..." data-at="1.90" data-cps="34"></span></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 2/4 · The idea</div><div class="ls-h" data-at="0.3">Then turn it into a skill</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>The job you just did</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a" data-at="1.70"><b>Turn this into a skill</b></div><span class="ls-arr a" data-at="2.15"><i></i></span><div class="ls-node a hl" data-at="2.50"><b>SKILL.md</b></div></div></div></div><div class="scene" data-dur="5.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 3/4 · How it works</div><div class="ls-h" data-at="0.3">What goes in</div></div><div class="ls-vis"><div class="ls-code"><div class="ls-tab">SKILL.md</div><div class="ls-body"><div class="ls-l"><span class="ls-mk a" data-at="0.80">When:</span><span data-type=" the words I use to ask" data-at="0.92" data-cps="30"></span><span class="ls-car a" data-at="0.80"></span></div><div class="ls-l"><span class="ls-mk a" data-at="1.80">Steps:</span><span data-type=" what to do, in order" data-at="1.92" data-cps="30"></span><span class="ls-car a" data-at="1.80"></span></div><div class="ls-l"><span class="ls-mk a" data-at="2.80">Rules:</span><span data-type=" what to never do" data-at="2.92" data-cps="30"></span><span class="ls-car a" data-at="2.80"></span></div><div class="ls-l"><span class="ls-mk a" data-at="3.80">Example:</span><span data-type=" one good result" data-at="3.92" data-cps="30"></span><span class="ls-car a" data-at="3.80"></span></div></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 4/4 · Your move</div><div class="ls-h" data-at="0.3">Upload it once</div></div><div class="ls-vis"><div class="ls-path a" data-at="0.5"><span class="ls-pg"><span class="ls-pill a" data-at="1.00">Customize</span></span><span class="ls-pg"><span class="ls-sep2">&rsaquo;</span><span class="ls-pill a" data-at="1.75">Skills</span></span><span class="ls-pg"><span class="ls-sep2">&rsaquo;</span><span class="ls-pill a" data-at="2.50">+</span></span><span class="ls-pg"><span class="ls-sep2">&rsaquo;</span><span class="ls-pill a" data-at="3.25">Upload</span></span></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">Lesson 4 · 20 sec</div><div class="ls-h">Make your own skill</div><button class="playbig" type="button">Play lesson 4</button><p>No sound needed.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">That is the idea.</div><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div></div>
       <div class="ctrl"><button class="pp" type="button">Play</button><button class="back hideS" type="button">Back</button><div class="segs"></div><button class="next" type="button">Next</button></div>
     </div>
     <div class="label">The bottom line</div>
-    <div class="bl"><ul><li><b>Do the job once, then ask Claude to turn it into a skill.</b></li><li>Read the skill before it is saved. Then test it in a new chat on a different file.</li><li>Keep a copy in 04_Skills.</li></ul></div>
-    <div class="label">Quick check</div>
-    <div class="game" data-game="l4"></div>
-    <div class="label">One thing to try today</div>
-    <p>Paste this right after a job that went well.</p>
-    <div class="copy"><div class="copy-bar"><span>Copy and paste</span><button data-copy="l4p">Copy</button></div><pre id="l4p">We just did a job I will do again. Turn what we just did into a reusable skill. Ask me for a short name and for the words I will use to ask for it. Show me the skill in plain words before you save it. Save a copy in 04_Skills.</pre></div>
+    <div class="bl"><ul><li><b>The easiest skill to make is the job you just finished. Ask Claude to turn it into a skill.</b></li><li>A good skill says when to use it, the steps, the rules and one example of a good result.</li><li>Check it before you save it. Then upload it under Customize, Skills.</li></ul></div>
+    <div class="label">Try it: what goes in a skill?</div>
+    <div class="game" id="game4" data-game="l4"></div>
+    <div class="label">One thing to try in Claude today</div>
+    <p>Finish a real job with Claude first. Then paste this in the same chat.</p>
+    <div class="copy"><div class="copy-bar"><span>Turn this job into a skill</span><button data-copy="l4p">Copy</button></div><pre id="l4p">We just did a job I will do again. Turn it into a reusable skill. Ask me for a short name and the words I will use to ask for it. Include: when to use it, the steps, the rules, a quality checklist and one example. Show it to me in plain words before you save it.</pre></div>
     <div class="finishrow"><button class="btn" type="button" data-done="l4">I get it. Mark lesson 4 done</button></div>
   </div>
 </section>
 
-<section class="lesson" id="l5" data-id="l5">
-  <div class="lesson-top"><div class="n">5</div><div><h2>Share a skill and update it</h2><div class="tease">Version 2, with patch notes. Like an app.</div></div><span class="state">1 min</span></div>
+<section class="lesson" id="l5" data-id="l5" data-len="20 sec">
+  <div class="lesson-top"><div class="n">5</div><div><h2>Improve a skill over time</h2><div class="tease">Version 2, with notes on what changed. Like an app.</div></div><span class="state">20 sec</span></div>
   <div class="lesson-body">
-    <div class="film" id="film5">
-      <div class="stage" tabindex="0" aria-label="Lesson 5 animation. Press space to play or pause.">
-        <div class="scene" data-dur="8.5"><div class="tagline">Start here</div><div class="bigtext a" data-at="0.4">Five people. Five brand checks.<br><em>Five different answers.</em></div><div class="capline"><span>Five people each wrote their own brand check. Five different results.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">The idea</div><div class="flow"><div class="fbox a" data-at="0.4">One person builds it</div><span class="arr a" data-at="1.9">&rarr;</span><div class="fbox a" data-at="1.9">Shares it<small>with the others</small></div><span class="arr a" data-at="3.4">&rarr;</span><div class="fbox a" data-at="3.4">Everyone switches it on<small>same result for all</small></div></div><div class="capline"><span>One skill, shared with everyone. Everybody gets the same check.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">How sharing works</div><div class="three3" style="grid-template-columns:repeat(2,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Send the zip file</b><small>Anyone can upload it to their own Claude.</small></div><div class="a" data-at="1.9"><i>2</i><b>On a team plan</b><small>You can also share it inside Claude.</small></div></div><div class="capline"><span>The simple way to share a skill: send the zip file. On a team plan you can also share it inside Claude.</span></div></div>
-        <div class="scene" data-dur="9.5"><div class="tagline">When it needs to change</div><div class="monobox"><div class="a" data-at="0.5">Version 2.0</div><div class="a" data-at="1.4">- Now also checks the writing rules</div><div class="a" data-at="2.3">- Asks before it makes a new version</div><div class="a" data-at="3.2">Version 1.0</div><div class="a" data-at="4.1">- First version</div></div><div class="capline"><span>Skills get better. Keep the same name, raise the version, and write down what changed.</span></div></div>
-        <div class="scene" data-dur="9.5"><div class="tagline">How to update</div><div class="flow"><div class="fbox a" data-at="0.4">Change the skill</div><span class="arr a" data-at="1.9">&rarr;</span><div class="fbox a" data-at="1.9">Write the patch notes<small>what changed and why</small></div><span class="arr a" data-at="3.4">&rarr;</span><div class="fbox a" data-at="3.4">Upload again<small>same name</small></div><span class="arr a" data-at="4.9">&rarr;</span><div class="fbox a" data-at="4.9">Tell people<small>one line</small></div></div><div class="capline"><span>Upload the new version with the same name. Then tell the people who use it what changed.</span></div></div>
-        <div class="scene" data-dur="10"><div class="tagline">A real one</div><div class="three3" style="grid-template-columns:repeat(3,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Reports first</b><small>Verdict, top 3 fixes, a table.</small></div><div class="a" data-at="1.9"><i>2</i><b>Then asks</b><small>Do you want an on-brand version?</small></div><div class="a" data-at="3.4"><i>3</i><b>Never overwrites</b><small>The new version is a new file.</small></div></div><div class="capline"><span>The brand check in this kit is version 2. It reports first, then asks before it builds anything, so it never spends your limit without a yes.</span></div></div>
-        <div class="scene" data-dur="7.5"><div class="tagline">Next lesson</div><div class="bigtext a" data-at="0.4">What if Claude did the job<br><em>without being asked each time?</em></div><div class="capline"><span>Next: agents.</span></div></div>
-        <div class="poster"><div><button class="playbig" type="button">Play lesson 5</button><p>One minute. No sound needed.</p></div></div>
-        <div class="endcard" hidden><div><b>That is the idea.</b><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div>
-      </div>
+    <div class="film ls" id="film5">
+      <div class="stage" tabindex="0" aria-label="Lesson 5 animation, 20 seconds: It will miss sometimes. Fix the skill, not the answer. Keep notes on changes. Share the new version. Press space to play or pause."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 1/4 · Start here</div><div class="ls-h" data-at="0.3">It will miss sometimes</div></div><div class="ls-vis"><div class="ls-chat"><div class="ls-b me a" data-at="0.80">Too long again.</div><div class="ls-b ai a" data-at="1.70"><span data-type="Noted. Shall I update the skill?" data-at="1.90" data-cps="34"></span></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 2/4 · The idea</div><div class="ls-h" data-at="0.3">Fix the skill, not the answer</div></div><div class="ls-vis"><div class="ls-chips"><span class="ls-c a pop x" data-at="0.90">Fix it every time</span><span class="ls-to a" data-at="1.80">&rarr;</span><span class="ls-c a pop hl" data-at="2.70">Fix the skill once</span></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 3/4 · How it works</div><div class="ls-h" data-at="0.3">Keep notes on changes</div><div class="ls-p ls-t a" data-at="0.9">What changed, and why.</div></div><div class="ls-vis"><div class="ls-files"><div class="ls-file a pop" data-at="0.90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/></svg><span>SKILL<b>.md</b></span></div><div class="ls-file a pop" data-at="1.25"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/></svg><span>CHANGELOG<b>.md</b></span></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 4/4 · Your move</div><div class="ls-h" data-at="0.3">Share the new version</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>Version 2</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a" data-at="1.70"><b>New zip</b></div><span class="ls-arr a" data-at="2.15"><i></i></span><div class="ls-node a hl" data-at="2.50"><b>Upload it again</b></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">Lesson 5 · 20 sec</div><div class="ls-h">Improve a skill over time</div><button class="playbig" type="button">Play lesson 5</button><p>No sound needed.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">That is the idea.</div><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div></div>
       <div class="ctrl"><button class="pp" type="button">Play</button><button class="back hideS" type="button">Back</button><div class="segs"></div><button class="next" type="button">Next</button></div>
     </div>
     <div class="label">The bottom line</div>
-    <div class="bl"><ul><li><b>One shared skill gives everyone the same result.</b></li><li>To update: keep the name, raise the version, write patch notes, upload again, and tell the people who use it.</li><li>The brand check in this kit reports first and asks before it makes anything.</li></ul></div>
-    <div class="label">Quick check</div>
-    <div class="game" data-game="l5"></div>
-    <div class="label">One thing to try today</div>
-    <p>After you upload the brand check, paste this with any draft.</p>
-    <div class="copy"><div class="copy-bar"><span>Copy and paste</span><button data-copy="l5p">Copy</button></div><pre id="l5p">Brand check FILE NAME. It is an organic LinkedIn post.</pre></div>
-    <div class="label">Download: brand check, version 2.0</div><div class="dl"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#141413" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg></div><div class="t"><b>brand-check.zip</b><span>Version 2.0. Checks the look, the words and AI-sounding copy. Asks before it builds anything.</span></div><a class="btn c" href="downloads/skills/brand-check.zip" download>Download</a></div><p>Upload it in Claude: <b>Customize</b>, then <b>Skills</b>, then <b>+</b>, then <b>Upload a skill</b>. Do not unzip it. If you have version 1, this replaces it.</p>
+    <div class="bl"><ul><li><b>When a skill gets something wrong, fix the skill itself, so it never makes that mistake again.</b></li><li>Keep a short changelog: what changed, and why.</li><li>To share it, send the new zip. Others replace their old version with it.</li></ul></div>
+    <div class="label">Try it: fix or repeat?</div>
+    <div class="game" id="game5" data-game="l5"></div>
+    <div class="label">One thing to try in Claude today</div>
+    <p>Next time a skill misses, paste this in the same chat.</p>
+    <div class="copy"><div class="copy-bar"><span>Update a skill</span><button data-copy="l5p">Copy</button></div><pre id="l5p">The skill SKILL NAME got this wrong: WHAT WAS WRONG. Update the skill so it does not happen again. Show me the change in plain words, add a dated line to its CHANGELOG.md, and make a new zip I can upload.</pre></div>
     <div class="finishrow"><button class="btn" type="button" data-done="l5">I get it. Mark lesson 5 done</button></div>
   </div>
 </section>
 
-<section class="lesson" id="l6" data-id="l6">
-  <div class="lesson-top"><div class="n">6</div><div><h2>What an agent is</h2><div class="tease">What if Claude did the job without being asked each time?</div></div><span class="state">1 min</span></div>
+<section class="lesson" id="l6" data-id="l6" data-len="20 sec">
+  <div class="lesson-top"><div class="n">6</div><div><h2>What an agent is</h2><div class="tease">What if Claude did the job without being asked each time?</div></div><span class="state">20 sec</span></div>
   <div class="lesson-body">
-    <div class="film" id="film6">
-      <div class="stage" tabindex="0" aria-label="Lesson 6 animation. Press space to play or pause.">
-        <div class="scene" data-dur="7.5"><div class="tagline">Start here</div><div class="bigtext a" data-at="0.4">Same job. Every Monday.<br><em>By hand.</em></div><div class="capline"><span>Every Monday you sort the same folder and write the same summary. By hand.</span></div></div>
-        <div class="scene" data-dur="9.5"><div class="tagline">The idea</div><div class="three3" style="grid-template-columns:repeat(4,1fr)"><div class="a" data-at="0.4"><i>1</i><b>A goal</b><small>What done looks like.</small></div><div class="a" data-at="1.9"><i>2</i><b>Tools</b><small>Your folder, the web, a skill.</small></div><div class="a" data-at="3.4"><i>3</i><b>Rules</b><small>What it may and may not do.</small></div><div class="a" data-at="4.9"><i>4</i><b>Stop points</b><small>Where it must ask you.</small></div></div><div class="capline"><span>An agent is Claude with a goal, tools, and permission to take the steps itself.</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">You already use one</div><div class="bigtext a" data-at="0.4">You have been using<br><em>an agent all along.</em></div><div class="capline"><span>When Claude opens your files and builds a deck step by step, it is acting as an agent.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">Helpers</div><div class="flow"><div class="fbox a" data-at="0.4">One big job</div><span class="arr a" data-at="1.9">&rarr;</span><div class="fbox a" data-at="1.9">Claude splits it<small>among helpers</small></div><span class="arr a" data-at="3.4">&rarr;</span><div class="fbox a" data-at="3.4">One result<small>back to you</small></div></div><div class="capline"><span>For a big job Claude can split the work among helpers that run side by side. That is faster, and it uses more of your limit.</span></div></div>
-        <div class="scene" data-dur="9.5"><div class="tagline">Why it matters</div><div class="cmp"><div class="col  a" data-at="0.3"><h4>Let it run</h4><p class="a" data-at="0.9">Read and summarize</p><p class="a" data-at="2.4">Sort and rename</p><p class="a" data-at="3.9">Write a draft</p></div><div class="col bad a" data-at="0.3"><h4>Always ask me</h4><p class="a" data-at="1.25">Send or post anything</p><p class="a" data-at="2.75">Delete anything</p><p class="a" data-at="4.25">Spend money or sign up</p></div></div><div class="capline"><span>The more Claude does on its own, the more the rules matter. Reading is low risk. Sending, deleting and paying need you.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">Your rule</div><div class="three3" style="grid-template-columns:repeat(3,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Start small</b><small>A job where a mistake costs nothing.</small></div><div class="a" data-at="1.9"><i>2</i><b>Read every result</b><small>At first, every time.</small></div><div class="a" data-at="3.4"><i>3</i><b>Then widen</b><small>Only when it has earned it.</small></div></div><div class="capline"><span>You stay responsible for what Claude does in your name. Give an agent a small job first.</span></div></div>
-        <div class="scene" data-dur="7.5"><div class="tagline">Next lesson</div><div class="bigtext a" data-at="0.4">Ten minutes.<br><em>Your first agent.</em></div><div class="capline"><span>Next: build your first agent.</span></div></div>
-        <div class="poster"><div><button class="playbig" type="button">Play lesson 6</button><p>One minute. No sound needed.</p></div></div>
-        <div class="endcard" hidden><div><b>That is the idea.</b><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div>
-      </div>
+    <div class="film ls" id="film6">
+      <div class="stage" tabindex="0" aria-label="Lesson 6 animation, 20 seconds: You ask, it answers. An agent goes on its own. On a schedule. You set the limits. Press space to play or pause."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 1/4 · Start here</div><div class="ls-h" data-at="0.3">You ask, it answers</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>You ask</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a" data-at="1.70"><b>Claude answers</b></div><span class="ls-arr a" data-at="2.15"><i></i></span><div class="ls-node a hl" data-at="2.50"><b>You ask again</b></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 2/4 · The idea</div><div class="ls-h" data-at="0.3">An agent goes on its own</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>A goal</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a" data-at="1.70"><b>Claude plans the steps</b></div><span class="ls-arr a" data-at="2.15"><i></i></span><div class="ls-node a" data-at="2.50"><b>Does them</b></div><span class="ls-arr a" data-at="2.95"><i></i></span><div class="ls-node a hl" data-at="3.30"><b>Reports back</b></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 3/4 · How it works</div><div class="ls-h" data-at="0.3">On a schedule</div></div><div class="ls-vis"><div class="ls-tiles"><div class="ls-tile a" data-at="0.90"><i>1</i><b>Every Monday</b></div><div class="ls-tile a" data-at="1.35"><i>2</i><b>Every morning</b></div><div class="ls-tile a" data-at="1.80"><i>3</i><b>Once a month</b></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 4/4 · Your move</div><div class="ls-h" data-at="0.3">You set the limits</div></div><div class="ls-vis"><div class="ls-cmp"><div class="ls-col a" data-at="0.90"><h4>It may</h4><p class="a" data-at="1.70"><i class="ok">&#10003;</i>Read and write files</p><p class="a" data-at="2.40"><i class="ok">&#10003;</i>Report to you</p></div><div class="ls-col a hl" data-at="1.20"><h4>It may not</h4><p class="a" data-at="2.00"><i class="no">&#10005;</i>Send without asking</p><p class="a" data-at="2.70"><i class="no">&#10005;</i>Delete anything</p></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">Lesson 6 · 20 sec</div><div class="ls-h">What an agent is</div><button class="playbig" type="button">Play lesson 6</button><p>No sound needed.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">That is the idea.</div><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div></div>
       <div class="ctrl"><button class="pp" type="button">Play</button><button class="back hideS" type="button">Back</button><div class="segs"></div><button class="next" type="button">Next</button></div>
     </div>
     <div class="label">The bottom line</div>
-    <div class="bl"><ul><li><b>An agent is Claude with a goal, tools, rules and stop points.</b></li><li>Reading, sorting and drafting can run on their own. Sending, deleting and spending always need your yes.</li><li>Start with a small job and read every result.</li></ul></div>
-    <div class="label">Quick check</div>
-    <div class="game" data-game="l6"></div>
-    <div class="label">One thing to try today</div>
-    <p>Paste this in Claude to find your first agent job.</p>
-    <div class="copy"><div class="copy-bar"><span>Copy and paste</span><button data-copy="l6p">Copy</button></div><pre id="l6p">Here are jobs I repeat every week: LIST THEM. Which one is the best first job to hand to an agent? Pick the one that is low risk and easy to check, and tell me why.</pre></div>
+    <div class="bl"><ul><li><b>An agent is Claude working toward a goal on its own: it plans the steps, does them and reports back.</b></li><li>It can run on a schedule, like every Monday morning.</li><li>You decide what it may and may not do. Start small, and read what it did.</li></ul></div>
+    <div class="label">Try it: agent or not?</div>
+    <div class="game" id="game6" data-game="l6"></div>
+    <div class="label">One thing to try in Claude today</div>
+    <p>Ask Claude which of your jobs could run as an agent.</p>
+    <div class="copy"><div class="copy-bar"><span>Find your first agent</span><button data-copy="l6p">Copy</button></div><pre id="l6p">Read working-profile.md. Suggest 3 small jobs I could hand to an agent that runs on a schedule. For each: what it does, how often, what it may touch, and what it must never do. Keep them small and safe.</pre></div>
     <div class="finishrow"><button class="btn" type="button" data-done="l6">I get it. Mark lesson 6 done</button></div>
   </div>
 </section>
 
-<section class="lesson" id="l7" data-id="l7">
-  <div class="lesson-top"><div class="n">7</div><div><h2>Build your first agent</h2><div class="tease">Ten minutes. A small job that runs without you.</div></div><span class="state">1 min</span></div>
+<section class="lesson" id="l7" data-id="l7" data-len="20 sec">
+  <div class="lesson-top"><div class="n">7</div><div><h2>Build your first agent</h2><div class="tease">Ten minutes. A small job that runs without you.</div></div><span class="state">20 sec</span></div>
   <div class="lesson-body">
-    <div class="film" id="film7">
-      <div class="stage" tabindex="0" aria-label="Lesson 7 animation. Press space to play or pause.">
-        <div class="scene" data-dur="8.5"><div class="tagline">Start here</div><div class="bigtext a" data-at="0.4">An agent is<br><em>a brief that repeats.</em></div><div class="capline"><span>You will not build a robot. You will write a clear brief and let Claude repeat it.</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">Step 1</div><div class="three3" style="grid-template-columns:repeat(2,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Do it once</b><small>With Claude, in a normal chat.</small></div><div class="a" data-at="1.9"><i>2</i><b>Fix it</b><small>Until you are happy with the result.</small></div></div><div class="capline"><span>Do the job once by hand, with Claude, until the result is right.</span></div></div>
-        <div class="scene" data-dur="10"><div class="tagline">Step 2</div><div class="monobox"><div class="a" data-at="0.5">Goal: a summary of my inbox folder</div><div class="a" data-at="1.4">Use: the files in 00_Inbox</div><div class="a" data-at="2.3">Steps: read, group, summarize</div><div class="a" data-at="3.2">Never: delete, send, rename</div><div class="a" data-at="4.1">Stop and ask: if a file looks confidential</div><div class="a" data-at="5.0">Result: one page in 01_Projects</div></div><div class="capline"><span>Write the agent&#x27;s brief. Six lines are enough.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">Step 3</div><div class="flow"><div class="fbox a" data-at="0.4">The brief</div><span class="arr a" data-at="1.9">&rarr;</span><div class="fbox a" data-at="1.9">/schedule<small>or Scheduled in the menu</small></div><span class="arr a" data-at="3.4">&rarr;</span><div class="fbox a" data-at="3.4">Pick a time<small>every Monday at 9</small></div></div><div class="capline"><span>Ask Claude to make it repeat. Type /schedule, or open Scheduled in the left menu.</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">Good to know</div><div class="three3" style="grid-template-columns:repeat(2,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Uses your folder</b><small>The app must be open.</small></div><div class="a" data-at="1.9"><i>2</i><b>Laptop asleep</b><small>It runs when you are back.</small></div></div><div class="capline"><span>A job that uses your folder needs the Claude app open. If your laptop is asleep, it runs when you come back.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">Step 4</div><div class="three3" style="grid-template-columns:repeat(3,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Read every run</b><small>At first.</small></div><div class="a" data-at="1.9"><i>2</i><b>Adjust the brief</b><small>When something is off.</small></div><div class="a" data-at="3.4"><i>3</i><b>Pause or delete</b><small>When the job is over.</small></div></div><div class="capline"><span>Read the result after every run for the first weeks. Pause the agent when you no longer need it.</span></div></div>
-        <div class="scene" data-dur="8"><div class="tagline">You made it</div><div class="bigtext a" data-at="0.4">One small job this week.<br><em>That is how it starts.</em></div><div class="capline"><span>That is skills and agents. Start with one small job this week.</span></div></div>
-        <div class="poster"><div><button class="playbig" type="button">Play lesson 7</button><p>One minute. No sound needed.</p></div></div>
-        <div class="endcard" hidden><div><b>That is the whole course.</b><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div>
-      </div>
+    <div class="film ls" id="film7">
+      <div class="stage" tabindex="0" aria-label="Lesson 7 animation, 20 seconds: Pick a small job. Write the brief. Set the schedule. Check the first runs. Press space to play or pause."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 1/4 · Start here</div><div class="ls-h" data-at="0.3">Pick a small job</div><div class="ls-p ls-t a" data-at="0.9">Small and useful.</div></div><div class="ls-vis"><div class="ls-chips"><span class="ls-c a pop x" data-at="0.90">Run my whole week</span><span class="ls-to a" data-at="1.80">&rarr;</span><span class="ls-c a pop hl" data-at="2.70">A Monday summary</span></div></div></div><div class="scene" data-dur="5.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 2/4 · The idea</div><div class="ls-h" data-at="0.3">Write the brief</div></div><div class="ls-vis"><div class="ls-code"><div class="ls-tab">agent brief</div><div class="ls-body"><div class="ls-l"><span class="ls-mk a" data-at="0.80">Goal:</span><span data-type=" a short Monday summary" data-at="0.92" data-cps="30"></span><span class="ls-car a" data-at="0.80"></span></div><div class="ls-l"><span class="ls-mk a" data-at="1.80">Reads:</span><span data-type=" 00_Inbox" data-at="1.92" data-cps="30"></span><span class="ls-car a" data-at="1.80"></span></div><div class="ls-l"><span class="ls-mk a" data-at="2.80">Writes:</span><span data-type=" one note in 01_Projects" data-at="2.92" data-cps="30"></span><span class="ls-car a" data-at="2.80"></span></div><div class="ls-l"><span class="ls-mk a" data-at="3.80">Never:</span><span data-type=" delete or send" data-at="3.92" data-cps="30"></span><span class="ls-car a" data-at="3.80"></span></div></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 3/4 · How it works</div><div class="ls-h" data-at="0.3">Set the schedule</div></div><div class="ls-vis"><div class="ls-path a" data-at="0.5"><span class="ls-pg"><span class="ls-pill a" data-at="1.00">Scheduled</span></span><span class="ls-pg"><span class="ls-sep2">&rsaquo;</span><span class="ls-pill a" data-at="1.75">New task</span></span><span class="ls-pg"><span class="ls-sep2">&rsaquo;</span><span class="ls-pill a" data-at="2.50">Create with Claude</span></span></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 4/4 · Your move</div><div class="ls-h" data-at="0.3">Check the first runs</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>Read the result</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a" data-at="1.70"><b>Fix the brief</b></div><span class="ls-arr a" data-at="2.15"><i></i></span><div class="ls-node a hl" data-at="2.50"><b>Let it run</b></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">Lesson 7 · 20 sec</div><div class="ls-h">Build your first agent</div><button class="playbig" type="button">Play lesson 7</button><p>No sound needed.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">That is the idea.</div><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div></div>
       <div class="ctrl"><button class="pp" type="button">Play</button><button class="back hideS" type="button">Back</button><div class="segs"></div><button class="next" type="button">Next</button></div>
     </div>
     <div class="label">The bottom line</div>
-    <div class="bl"><ul><li><b>An agent is a clear brief that repeats.</b></li><li>Do the job once, write a six line brief, then schedule it with /schedule.</li><li>Jobs that use your folder need the app open. Read every result at first.</li></ul></div>
-    <div class="label">Quick check</div>
-    <div class="game" data-game="l7"></div>
-    <div class="label">One thing to try today</div>
-    <p>Paste this, fill in the capitals, and let Claude help you finish the brief.</p>
-    <div class="copy"><div class="copy-bar"><span>Copy and paste</span><button data-copy="l7p">Copy</button></div><pre id="l7p">Help me set up a small recurring job.
-
-Goal: WHAT DONE LOOKS LIKE
-Use: WHICH FOLDER OR FILES
-Never: delete, send, post, or change files outside this folder
-Stop and ask me: if anything looks confidential or unclear
-Result: WHERE TO SAVE IT AND IN WHAT FORM
-
-First do it once now and show me the result. If I say it is right, tell me how to schedule it to run WHEN.</pre></div>
+    <div class="bl"><ul><li><b>Start with one small, useful job, like a short Monday summary of new files.</b></li><li>Write a clear brief: the goal, what it reads, what it writes, and what it must never do.</li><li>Scheduled tasks are in the Claude desktop app on paid plans. Read the first few results and fix the brief.</li></ul></div>
+    <div class="label">Try it: a good brief?</div>
+    <div class="game" id="game7" data-game="l7"></div>
+    <div class="label">One thing to try in Claude today</div>
+    <p>Paste this in Claude to draft your agent's brief before you schedule it.</p>
+    <div class="copy"><div class="copy-bar"><span>Draft an agent brief</span><button data-copy="l7p">Copy</button></div><pre id="l7p">Help me write a brief for a small agent that runs every Monday at 9:00. Goal: GOAL. It may read FOLDER and write one note in 01_Projects. It must never delete, move or send anything. Ask me one question at a time until the brief is clear, then show me the final brief.</pre></div>
     <div class="finishrow"><button class="btn" type="button" data-done="l7">I get it. Mark lesson 7 done</button></div>
   </div>
 </section>
 
-<footer><span>Made by @itsarisouss, with Claude.</span><button class="btn ghost" id="reset" type="button" style="padding:9px 16px;font-size:.85rem">Clear my progress</button></footer>
+<footer><span>Made by @itsarisouss, with Claude. Four ready skills to download are on the <a href="Claude-Cowork-Setup.html#skills"><b>setup page, Skills tab</b></a>. Ready for more? <a href="Claude-Code.html"><b>Claude Code</b></a>.</span><button class="btn ghost" id="reset" type="button" style="padding:9px 16px;font-size:.85rem">Clear my progress</button></footer>
 </div>
 
+<script>
+/* lesson look: split each big headline into words so they rise in one by one */
+(function(){
+  [].forEach.call(document.querySelectorAll('.ls .scene .ls-h[data-at]'),function(h){
+    var at=+h.getAttribute('data-at'),k=0,frag=document.createDocumentFragment();
+    [].slice.call(h.childNodes).forEach(function(n){
+      var parts=n.nodeType===3?n.textContent.split(/(\s+)/):[n];
+      parts.forEach(function(p){
+        if(typeof p==='string'){if(!p)return;if(/^\s+$/.test(p)){frag.appendChild(document.createTextNode(' '));return}}
+        var w=document.createElement('span'),i=document.createElement('i');
+        w.className='ls-w';i.className='a';i.setAttribute('data-at',(at+k*0.09).toFixed(2));k++;
+        if(typeof p==='string')i.textContent=p;else i.appendChild(p);
+        w.appendChild(i);frag.appendChild(w);
+      });
+    });
+    h.textContent='';h.appendChild(frag);h.removeAttribute('data-at');
+  });
+})();
+</script>
 <script>
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
@@ -518,15 +778,8 @@ function Film(root){
 $$('.film').forEach(Film);
 
 /* ---------- the game ---------- */
-var ROUNDS=[
- {q:'Thank you for your <u>&nbsp;</u>',o:[['time',41],['email',33],['patience',19]],
-  fb:'<b>All three fit.</b> There is no single right answer, only likely ones. That is why Claude writes so easily.'},
- {q:'Our customers are mostly cafes, bakeries and <u>&nbsp;</u>',o:[['restaurants',46],['hotels',31],['bananas',0]],
-  fb:'<b>You guessed from what usually comes next.</b> So does Claude. It does not know who your customers really are unless you give it the file.'},
- {q:'The capital of Australia is <u>&nbsp;</u>',o:[['Sydney',0],['Canberra',0],['Melbourne',0]],
-  fb:'<b>It is Canberra.</b> Sydney is the famous one, so it sounds right. Sounding right and being right are two different things. That gap is where mistakes come from.'}
-];
-var GAMES={"l1": [{"q": "What is inside a skill?", "o": [["A plain text note with steps, and files the job needs", 0], ["A separate AI model", 0], ["A program you must install", 0]], "fb": "It is a folder you can open and read. That is also why you can check one.", "right": 0}, {"q": "You wrote a one-off email with Claude. Make a skill?", "o": [["Yes", 0], ["No, a prompt is enough", 0]], "fb": "A skill pays off when the job repeats. Three times is a good rule.", "right": 1}], "l2": [{"q": "A skill folder contains a file called upload.py. What do you do?", "o": [["Install it, it is probably fine", 0], ["Stop and find out what that program does", 0]], "fb": "A program inside a skill can do things the text does not mention. Ask Claude to explain it before you install.", "right": 1}, {"q": "Where is the safest place to get a skill?", "o": [["A link in a social media post", 0], ["The Claude directory, or your own team", 0]], "fb": "Anthropic&#x27;s own advice is to stick to the directory.", "right": 1}], "l3": [{"q": "Where do you look first for a new skill?", "o": [["A search engine", 0], ["The Claude directory and the skills in this kit", 0]], "fb": "Those are reviewed or made by people you know.", "right": 1}, {"q": "You download a marketing skill from GitHub. First step?", "o": [["Upload it straight away", 0], ["Run the 5 point check", 0]], "fb": "It was made by a stranger, for developers. Read it first.", "right": 1}], "l4": [{"q": "When is the best moment to make a skill?", "o": [["Before you have ever done the job", 0], ["Right after you did the job well with Claude", 0]], "fb": "Claude can write the steps from what just worked.", "right": 1}, {"q": "How do you test a new skill?", "o": [["In the same chat, on the same file", 0], ["In a new chat, on a different file", 0]], "fb": "A new chat and a new file show whether the skill stands on its own.", "right": 1}], "l5": [{"q": "You improved a shared skill. What do you keep the same?", "o": [["The name", 0], ["Nothing, make a new skill", 0]], "fb": "The same name means people get the new version in place of the old one.", "right": 0}, {"q": "Why does the brand check ask before it makes an on-brand version?", "o": [["Because making it uses your limit", 0], ["Because it is slow", 0]], "fb": "A report is cheap. A full rewrite or mock-up costs more. You decide.", "right": 0}], "l6": [{"q": "Which job should an agent always ask you about first?", "o": [["Summarizing a folder", 0], ["Sending an email to a customer", 0]], "fb": "A sent email cannot be taken back. That is a stop point.", "right": 1}, {"q": "Claude splits a big job among helpers. What is the cost?", "o": [["It uses more of your limit", 0], ["Nothing", 0]], "fb": "Each helper does its own reading and writing. Use it for big jobs only.", "right": 0}], "l7": [{"q": "What do you do before you schedule a job?", "o": [["Do it once by hand and check the result", 0], ["Nothing, just schedule it", 0]], "fb": "Anthropic&#x27;s own advice: do the task once, confirm the output, then make it recurring.", "right": 0}, {"q": "Your first agent should be a job that is...", "o": [["Low risk and easy to check", 0], ["Important and urgent", 0]], "fb": "Start where a mistake costs nothing. Widen it later.", "right": 0}]};
+var ROUNDS=[];
+var GAMES={"l1": [{"q": "You write a weekly summary of your notes, every Friday. Skill or prompt?", "o": [["A skill", 0], ["A one-time prompt", 0]], "fb": "A job you repeat every week is exactly what skills are for.", "right": 0}, {"q": "You need one birthday poem for a friend. Skill or prompt?", "o": [["A skill", 0], ["A one-time prompt", 0]], "fb": "A one-off job. A normal prompt is enough.", "right": 1}], "l2": [{"q": "A skill says it will send your files to a website you have never heard of.", "o": [["Install it", 0], ["Do not install it", 0]], "fb": "Your files should not go anywhere you did not choose.", "right": 1}, {"q": "Best first step with a skill from a stranger?", "o": [["Install it and see", 0], ["Ask Claude to read it first", 0]], "fb": "A two minute read can save you a lot of trouble.", "right": 1}], "l3": [{"q": "Which skill can you trust most?", "o": [["One you built with Claude", 0], ["One with many downloads", 0]], "fb": "You know exactly what is in it, because you made it.", "right": 0}, {"q": "A friend shares a skill. What still makes sense?", "o": [["Skip all checks", 0], ["A quick read before you install", 0]], "fb": "Even friends make mistakes. A quick read is cheap.", "right": 1}], "l4": [{"q": "Easiest way to make your first skill?", "o": [["Write it from scratch", 0], ["Do the job once, then ask Claude to turn it into a skill", 0]], "fb": "The job you just did is the best example there is.", "right": 1}, {"q": "Which part makes a skill reliable?", "o": [["A clever name", 0], ["Clear rules and one good example", 0]], "fb": "Rules and an example tell Claude what good looks like.", "right": 1}], "l5": [{"q": "A skill keeps writing answers that are too long. Best move?", "o": [["Say shorter every time", 0], ["Update the skill once", 0]], "fb": "Fix it once in the skill, and every future answer is shorter.", "right": 1}, {"q": "Why keep a changelog?", "o": [["So you know what changed and why", 0], ["It makes the skill faster", 0]], "fb": "When something breaks, you can see what changed.", "right": 0}], "l6": [{"q": "Which is an agent?", "o": [["You ask a question and read the answer", 0], ["Every Monday Claude sums up the new files in 00_Inbox and writes you a note", 0]], "fb": "It runs on its own, on a schedule, toward a goal.", "right": 1}, {"q": "Your first agent should be...", "o": [["Small, with clear limits", 0], ["Big, with access to everything", 0]], "fb": "Start small. Grow it once you trust it.", "right": 0}], "l7": [{"q": "Which brief is better?", "o": [["Keep my stuff tidy", 0], ["Every Monday, list new files in 00_Inbox in one note. Never delete or move anything.", 0]], "fb": "Clear goal, clear limits. Claude knows exactly what to do.", "right": 1}, {"q": "The first run is not quite right. What now?", "o": [["Delete the agent", 0], ["Fix the brief and let it run again", 0]], "fb": "Every agent needs a few tweaks. That is normal.", "right": 1}]};
 function Game(root){var r=0,ROUNDS=GAMES[root.dataset.game];
   function render(){var R=ROUNDS[r];
     root.innerHTML='<div class="q">'+R.q+'</div><div class="opts">'+R.o.map(function(o,i){return '<button type="button" data-i="'+i+'">'+o[0]+'</button>'}).join('')+'</div><div class="fb"></div>';
@@ -541,7 +794,7 @@ function Game(root){var r=0,ROUNDS=GAMES[root.dataset.game];
 $$('.game').forEach(Game);
 
 /* ---------- lessons, progress, copy ---------- */
-var KEY='ai-bootcamp-adv-v1',saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
+var KEY='kit-skills-agents-v2',saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
 var lessons=$$('.lesson[data-id]');
 function paint(){var c=0;lessons.forEach(function(l){var d=!!saved[l.dataset.id];if(d)c++;l.classList.toggle('done',d);$('.state',l).textContent=d?'Done':'1 min';
   var b=$('[data-done]',l);if(b)b.textContent=d?'Done. Watch it again any time':'I get it. Mark lesson '+l.dataset.id.slice(1)+' done'});
@@ -555,7 +808,7 @@ $$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
   var el=document.getElementById(b.getAttribute('data-copy')),txt=el.textContent,o=b.getAttribute('data-label')||b.textContent;b.setAttribute('data-label',o);
   function done(){b.textContent='Copied. Now paste it.';b.classList.add('ok');clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=o;b.classList.remove('ok')},2200)}
   function execCopy(){var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0';document.body.appendChild(ta);ta.focus();ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){ok=false}document.body.removeChild(ta);return ok}
-  function manual(){var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected. Press Ctrl+C';clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=o},4500)}
+  function manual(){var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected. Press Ctrl+C or Cmd+C';clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=o},4500)}
   if(execCopy()){done();return}
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,manual)}else{manual()}}catch(e){manual()}
 })});

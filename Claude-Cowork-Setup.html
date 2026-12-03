@@ -60,7 +60,7 @@ h1 em{font-style:normal;background:linear-gradient(transparent 64%,var(--acc) 64
 
 /* parts */
 .part{margin-top:120px;scroll-margin-top:80px}
-.part-head{display:grid;grid-template-columns:64px 1fr;column-gap:20px;align-items:start;background:var(--tint);border:1px solid #e6c9c4;border-radius:20px;padding:30px 30px 28px}
+.part-head{display:grid;grid-template-columns:64px 1fr;column-gap:20px;align-items:start;background:var(--tint);border:1px solid #f1cdc8;border-radius:20px;padding:30px 30px 28px}
 .part-head .num{grid-row:1 / span 4;width:64px;height:64px;border-radius:50%;background:var(--acc);color:var(--ink);font:800 1.45rem var(--font);display:grid;place-items:center}
 .eyebrow{font:700 .76rem var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--acc-ink)}
 .part-head h2{font-size:clamp(1.7rem,4.4vw,2.2rem);font-weight:800;line-height:1.12;margin:6px 0 10px}
@@ -134,13 +134,13 @@ kbd{font:600 .82em var(--mono);background:var(--card);border:1px solid #c9c5ba;b
 .copy.short pre{max-height:none}
 
 /* download */
-.dl{display:flex;gap:18px;align-items:center;flex-wrap:wrap;border:1px solid #e6c9c4;border-radius:14px;padding:20px;margin:20px 0;background:var(--tint)}
+.dl{display:flex;gap:18px;align-items:center;flex-wrap:wrap;border:1px solid #f1cdc8;border-radius:14px;padding:20px;margin:20px 0;background:var(--tint)}
 .dl .ico{flex:none;width:52px;height:52px;border-radius:13px;background:var(--acc);display:grid;place-items:center}
 .dl .t{flex:1;min-width:200px}.dl .t b{display:block;font-size:1.05rem}.dl .t span{font-size:.9rem;color:var(--text)}
 .sw{display:flex;gap:6px;margin-top:10px}.sw i{width:20px;height:20px;border-radius:5px;border:1px solid #bdb9ae}
 
 /* finish */
-.finish{display:none;margin-top:36px;border-radius:20px;padding:40px 30px;text-align:center;background:var(--tint);border:1px solid #e6c9c4}
+.finish{display:none;margin-top:36px;border-radius:20px;padding:40px 30px;text-align:center;background:var(--tint);border:1px solid #f1cdc8}
 .finish.on{display:block}
 .finish h2{font-size:2rem;font-weight:800}
 .finish p{margin:10px auto 22px;max-width:30em}
@@ -177,17 +177,135 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1}html{scroll-behavior:auto}}
 @media print{.top,.copy button,footer,.toast{display:none!important}body{background:#fff;font-size:11pt}[hidden]{display:block!important}.js .rv{opacity:1}.step,.card{break-inside:avoid}.copy pre{max-height:none}
 .step.done:not(.open)>*:not(.step-top),.step.wait:not(.open)>*:not(.step-top){display:block}}
+.soonbox{border:2px dashed #a9a497;border-radius:16px;padding:26px 30px 22px;margin-top:22px;background:transparent}
+.soonbox h3{font-size:1.25rem;margin:10px 0 12px}
+.soonbadge{display:inline-block;font:700 .72rem var(--font);letter-spacing:.12em;text-transform:uppercase;color:#7a5d00;background:#f3e9c4;border:1px solid #dcc77c;border-radius:999px;padding:4px 12px}
+
+/* ===== sample 2 Dec: open bar, done button, progress dropdown, mockups ===== */
+.step{scroll-margin-top:84px}
+.step-top{cursor:default}
+.step.done:not(.open) .step-top,.step.wait:not(.open) .step-top,.step.done.open .step-top,.step.wait.open .step-top{cursor:pointer}
+.sx-open{flex:none;display:none;align-items:center;gap:8px;font:700 .9rem var(--font);color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer;white-space:nowrap;min-height:40px}
+.sx-open svg{width:16px;height:16px;transition:transform .2s}
+.sx-open:hover{background:var(--ink);color:#fff}
+.step.done .sx-open,.step.wait .sx-open{display:inline-flex}
+.step.open .sx-open svg{transform:rotate(180deg)}
+.sx-ok{flex:none;display:none;align-items:center;gap:6px;font:700 .8rem var(--font);color:var(--ok);white-space:nowrap}
+.sx-ok i{width:22px;height:22px;border-radius:50%;background:var(--ok);display:grid;place-items:center}
+.sx-ok svg{width:12px;height:12px;stroke:#fff;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.step.done .sx-ok{display:inline-flex}
+.sx-end{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:26px;padding-top:22px;border-top:1px solid var(--bd)}
+.sx-end .btn{font-size:1.02rem}
+.sx-end .btn svg{width:18px;height:18px}
+.sx-end span{color:var(--mut);font-size:.95rem}
+.sx-undo{font:600 .9rem var(--font);color:var(--mut);background:none;border:0;text-decoration:underline;cursor:pointer;padding:6px 2px}
+.sx-undo:hover{color:var(--ink)}
+.step.done .sx-next,.step:not(.done) .sx-undo,.step:not(.done) .sx-donetxt{display:none}
+@media (max-width:560px){.step.done:not(.open) .step-top,.step.wait:not(.open) .step-top,.step.done.open .step-top,.step.wait.open .step-top{flex-wrap:wrap}
+.step.done .sx-open,.step.wait .sx-open{width:100%;justify-content:center}.sx-end .btn{width:100%;justify-content:center}}
+
+/* progress dropdown */
+.prog{position:relative}
+.pg-btn{display:inline-flex;align-items:center;gap:8px;font:700 .84rem var(--font);color:var(--ink);background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:7px 12px 7px 14px;cursor:pointer;white-space:nowrap;min-height:36px}
+.pg-btn:hover{border-color:var(--ink)}
+.pg-btn svg{flex:none;width:14px;height:14px;transition:transform .2s}
+.pg-btn[aria-expanded=true] svg{transform:rotate(180deg)}
+.pg-btn small{font:600 .8rem var(--font);color:var(--mut)}
+.pg-panel{position:absolute;right:0;top:calc(100% + 10px);width:300px;max-width:calc(100vw - 28px);background:var(--card);border:1px solid var(--bd);border-radius:14px;box-shadow:0 12px 34px rgba(20,20,19,.16);padding:16px 18px;z-index:30;white-space:normal}
+.pg-panel h4{margin:0 0 10px;font:800 .95rem var(--font);color:var(--ink)}
+.pg-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;margin:10px 0;font:600 .86rem var(--font);color:var(--text)}
+.pg-row .seg{grid-column:1 / -1;width:100%;height:6px}
+.pg-row em{font-style:normal;color:var(--mut);font-size:.8rem}
+.pg-go{margin-top:8px;width:100%;justify-content:center;padding:10px 14px;font-size:.92rem}
+@media (max-width:760px){.pg-btn small{display:none}.pg-btn{padding:6px 8px 6px 10px;gap:4px;font-size:.8rem;min-height:34px}}
+@media (max-width:420px){.top-in .tabs button{padding:7px 9px}}
+
+/* Claude message box mockup */
+.mx{margin:20px 0 8px;max-width:560px}
+.mx-box{background:#fff;border:1px solid #d3cec1;border-radius:18px;padding:16px 14px 12px 16px;box-shadow:0 4px 18px rgba(20,20,19,.07)}
+.mx-ph{color:#8d897f;font-size:1rem;margin:0 2px 20px}
+.mx-row{display:flex;align-items:center;gap:8px}
+.mx-sp{flex:1}
+.mx-ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--text)}
+.mx-ic svg{width:18px;height:18px}
+.mx-plus{border:1px solid #d3cec1}
+.mx-send{background:var(--ink);color:#fff}
+.mx-chip{position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;font:600 .95rem var(--font);color:var(--ink);padding:6px 10px;border-radius:10px;white-space:nowrap}
+.mx-chip span{color:var(--mut);font-weight:500}
+.mx-chip svg{width:14px;height:14px;color:var(--mut)}
+.mx-chip.hl{background:#fbeceb;box-shadow:0 0 0 3px var(--acc)}
+.mx-pt{position:absolute;left:50%;top:calc(100% + 16px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none}
+.mx-pt svg{width:26px;height:34px;color:var(--ink)}
+.mx-pt b{font:800 .85rem var(--font);color:var(--ink);background:var(--acc);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.mx.has-pt{padding-bottom:78px}
+.mx-menu{background:#fff;border:1px solid #d3cec1;border-radius:14px;box-shadow:0 12px 30px rgba(20,20,19,.14);padding:6px;width:260px;max-width:100%;margin:0 0 10px auto}
+.mx-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:9px;font-size:.98rem;color:var(--ink)}
+.mx-item.on{background:#f1eee6}
+.mx-item svg{width:16px;height:16px}
+.mx-sep{height:1px;background:#e6e1d4;margin:6px 6px}
+.mx-val{font:800 .9rem var(--font);background:var(--acc);color:var(--ink);border-radius:999px;padding:3px 12px}
+.mx-lbl{font:700 .72rem var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--acc-ink);margin:18px 0 8px}
+@media (max-width:420px){.mx-box{padding:12px}.mx-chip{font-size:.82rem;padding:5px 6px;gap:4px}.mx-ic{width:28px;height:28px}.mx-ic svg{width:16px;height:16px}.mx-row{gap:4px}}
+
+/* Windows pop-up mockups */
+.mw{margin:16px 0 10px;max-width:560px}
+.mw-win{background:#f3f3f3;border:1px solid #c9c9c9;border-radius:8px;box-shadow:0 10px 30px rgba(20,20,19,.16);overflow:hidden;font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#1b1b1b}
+.mw-tb{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;font-size:.82rem;background:#e9e9e9}
+.mw-x{width:14px;height:14px;color:#444}
+.mw-body{display:grid;grid-template-columns:34px 1fr;gap:4px 14px;padding:14px 18px 16px;background:#fbfbfb}
+.mw-i{width:30px;height:30px;border-radius:50%;background:var(--acc-ink);color:#fff;font:700 1rem Georgia,serif;display:grid;place-items:center}
+.mw-t{font-size:1.05rem;color:#2e2b25;line-height:1.3;margin-top:3px}
+.mw-p{grid-column:2;font-size:.78rem;line-height:1.45;color:#2b2b2b}
+.mw-path{grid-column:2;font:.8rem/1.5 var(--font);color:#2b2b2b;word-break:break-all}
+.mw-allow{grid-column:2;display:flex;align-items:center;gap:8px;border:1px solid #d8cfc4;background:#fff;padding:7px 12px;font-size:.98rem;color:#2e2b25;margin-top:6px}
+.mw-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#ececec;border-top:1px solid #dcdcdc;font-size:.8rem}
+.mw-ft label{display:flex;align-items:center;gap:8px;margin:0}
+.mw-ft i{width:14px;height:14px;border:1px solid #777;border-radius:3px;background:#fff;display:block;flex:none}
+.mw-cancel{border:1px solid #c3c3c3;background:#fdfdfd;border-radius:4px;padding:4px 18px;font-size:.82rem}
+.mw-card{background:#fff;border:1px solid #dcdad3;border-radius:16px;box-shadow:0 10px 30px rgba(20,20,19,.14);padding:18px 20px 18px}
+.mw-ch{display:flex;justify-content:space-between;gap:14px;font-size:1.05rem;font-weight:600;color:#1b1b1b;line-height:1.3}
+.mw-cp{color:#77736a;font-size:.92rem;margin:8px 0 16px;line-height:1.45}
+.mw-btns{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px}
+.mw-btns span{font-size:.9rem;padding:7px 14px;border-radius:9px;border:1px solid transparent}
+.mw-b1{border-color:#d8cfc4!important;color:#333}
+.mw-b2{background:#efefec;color:#333}
+.mw-b3{background:var(--ink);color:#fff;font-weight:700}
+.mw-hl{position:relative;box-shadow:0 0 0 3px var(--acc),0 0 0 7px rgba(50,200,255,.28)}
+.mw-tag{display:inline-block;margin-top:10px;font:800 .82rem var(--font);color:var(--ink);background:var(--acc);border-radius:999px;padding:3px 12px}
+.mw-cap{display:flex;justify-content:flex-end}
+.mw-cap.l{justify-content:flex-start;padding-left:48px}
+.mw-lead{font-size:1.02rem;margin:0 0 4px}
+
+/* ===== 2 Dec release: paths, notes, prompt filters ===== */
+.idea div.n,.three div.n,.u2-recipe div.n{padding:0}
+.u2-desk{margin:16px 0 0;font-size:1rem;color:var(--text)}
+.u2-desk b{color:var(--ink)}
+.u2-path{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:20px 22px;margin:16px 0}
+.u2-path.first{border:2px solid var(--acc)}
+.u2-path h4{margin:0 0 4px;font:800 1.08rem var(--font);color:var(--ink);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.u2-path h4 i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-size:.9rem;flex:none}
+.u2-path h4 small{font:800 .7rem var(--font);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px}
+.u2-path>p{margin:6px 0}
+.u2-path ol{margin:10px 0 0}
+.u2-path .copy{margin:14px 0}
+.u2-res{margin:12px 0 0;font-weight:700;color:var(--ink)}
+.u2-note{background:var(--card);border:1px solid var(--bd);border-left:6px solid var(--acc);border-radius:14px;padding:18px 22px;margin:22px 0 0}
+.u2-note h3{font-size:1.08rem;margin:0 0 6px}
+.u2-note p,.u2-note li{margin:4px 0;font-size:1rem;color:var(--text)}
+.u2-note ul{margin:0;padding-left:20px}
+.u2-recipe{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+.u2-recipe div{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px 22px}
+.u2-recipe .n{width:32px;height:32px;border-radius:50%;background:var(--acc);color:var(--ink);font-weight:800;display:grid;place-items:center;margin-bottom:10px}
+.u2-recipe p{color:var(--text);font-size:.98rem;margin:4px 0 0}
+.u2-chips{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 0}
+.u2-chips button{font:600 .92rem var(--font);color:var(--text);background:var(--card);border:1px solid #bdb9ae;border-radius:999px;padding:8px 16px;cursor:pointer;min-height:40px}
+.u2-chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.u2-pt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.u2-pt span{font:700 .72rem var(--font);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:var(--tint);color:var(--acc-ink)}
+.u2-pt span+span{background:var(--code);color:var(--text)}
+.u2-after{margin:0;color:var(--text)}
+@media (max-width:560px){.u2-recipe{grid-template-columns:1fr}.u2-path{padding:16px}}
 </style><style>
-/* personal look: black, white, one red accent */
-:root{--paper:#f1efea;--card:#fbfaf7;--bd:#dcd8cf;--acc:#e5262b;--acc-ink:#b3151a;--tint:#f6e7e4;--code:#e9e6de}
-.part-head,.dl,.bl,.get,.finish{border-color:#e6c9c4!important}
-.lesson .n,.part-head .num,.idea .n,.three .n,.three3 i,.logo i{color:#fff}
-.fbox.hl,.fbox.hl small,.three3 div.hl,.three3 div.hl b,.three3 div.hl small,.door.hl,.pile div.hl,.words span.new.in,.bigq{color:#fff}
-.three3 div.hl i{background:#fff;color:#141413}
-.dl .ico svg{stroke:#fff}
-.field.hl{box-shadow:0 0 0 3px #f6e7e4}
-</style>
-<style>
 .sitenav{background:#141413;color:#fff}
 .sitenav-in{max-width:980px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}
 .sitenav .brand{font:800 .9rem var(--font);white-space:nowrap;margin-right:14px;padding:14px 0;color:#fff;text-decoration:none}
@@ -199,9 +317,10 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .top .links,.top-in>a{display:none!important}
 @media print{.sitenav{display:none}}
 </style>
+<style>/* kit: white text on the red buttons */.playbig,.ctrl .pp,.ls .ls-c.hl{color:#fff!important}</style>
 <meta name="description" content="Set up Claude once so it knows who you are and how you work. A free step-by-step guide for beginners: one folder, a working profile, memory and rules.">
 <link rel="canonical" href="https://arisouss.github.io/claude-setup-kit/Claude-Cowork-Setup.html">
-<script type="application/ld+json" id="kit-data">{"@context": "https://schema.org", "name": "Set up Claude once. Never explain yourself again.", "description": "Set up Claude once so it knows who you are and how you work. A free step-by-step guide for beginners: one folder, a working profile, memory and rules.", "url": "https://arisouss.github.io/claude-setup-kit/Claude-Cowork-Setup.html", "inLanguage": "en", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Ari", "url": "https://arisouss.github.io/"}, "publisher": {"@type": "Person", "name": "Ari", "url": "https://arisouss.github.io/"}, "isPartOf": {"@type": "WebSite", "name": "Claude Setup Kit", "url": "https://arisouss.github.io/claude-setup-kit/"}, "@type": "HowTo", "step": [{"@type": "HowToStep", "position": 1, "name": "Get Claude ready"}, {"@type": "HowToStep", "position": 2, "name": "Make your Claude folder"}, {"@type": "HowToStep", "position": 3, "name": "Teach Claude who you are"}, {"@type": "HowToStep", "position": 4, "name": "Start real work"}]}</script>
+<script type="application/ld+json" id="kit-data">{"@context": "https://schema.org", "name": "Set up Claude once. Never explain yourself again.", "description": "Set up Claude once so it knows who you are and how you work. A free step-by-step guide for beginners: one folder, a working profile, memory and rules.", "url": "https://arisouss.github.io/claude-setup-kit/Claude-Cowork-Setup.html", "inLanguage": "en", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Ari", "url": "https://arisouss.github.io/"}, "publisher": {"@type": "Person", "name": "Ari", "url": "https://arisouss.github.io/"}, "isPartOf": {"@type": "WebSite", "name": "Claude Setup Kit", "url": "https://arisouss.github.io/claude-setup-kit/"}, "@type": "HowTo", "step": [{"@type": "HowToStep", "position": 1, "name": "Why a Claude folder?"}, {"@type": "HowToStep", "position": 2, "name": "Get Claude ready"}, {"@type": "HowToStep", "position": 3, "name": "Make your Claude folder"}, {"@type": "HowToStep", "position": 4, "name": "Teach Claude who you are"}, {"@type": "HowToStep", "position": 5, "name": "Start real work"}, {"@type": "HowToStep", "position": 6, "name": "The clear prompt recipe"}]}</script>
 <style id="look">
 /* the look: warm paper, white cards, one red accent used very little */
 html[data-look]{--acc:#e5262b;--acc-ink:#b3151a;--tint:#fbeceb;--wash:#f8e9da;--accbd:#f1cdc8;
@@ -286,7 +405,6 @@ html[data-look] #heroWin .seq.q9{animation:sq9 16s ease infinite both}
 </head><body>
 <nav class="sitenav" aria-label="Kit pages"><div class="sitenav-in"><a class="tabl homel" href="https://arisouss.github.io/">&larr; Home</a><a class="brand" href="Claude-Cowork-Setup.html">Claude Setup Kit <span>@itsarisouss</span></a><a class="tabl cur" href="Claude-Cowork-Setup.html">1 Setup</a><a class="tabl" href="AI-Bootcamp.html">2 The basics</a><a class="tabl" href="Tips-and-Tricks.html">3 Tips</a><a class="tabl" href="AI-Bootcamp-Advanced.html">4 Skills and agents</a><a class="tabl" href="Claude-Code.html">5 Claude Code</a><a class="tabl dlall" href="claude-setup-kit.zip" download>Download the kit</a></div></nav>
 
-
 <div class="top"><div class="top-in">
   <div class="logo"><i></i><span>Claude Setup Kit</span></div>
   <div class="tabs" role="tablist">
@@ -295,10 +413,17 @@ html[data-look] #heroWin .seq.q9{animation:sq9 16s ease infinite both}
     <button role="tab" data-go="skills" aria-selected="false">Skills</button>
     <button role="tab" data-go="help" aria-selected="false">If stuck</button>
   </div>
-  <div class="prog"><div class="segs">
-    <div class="seg" style="--c:var(--p1)"><b data-seg="1"></b></div><div class="seg" style="--c:var(--p2)"><b data-seg="2"></b></div>
-    <div class="seg" style="--c:var(--p3)"><b data-seg="3"></b></div><div class="seg" style="--c:var(--p4)"><b data-seg="4"></b></div>
-  </div><span id="count">0 / 14</span></div>
+  <div class="prog">
+    <button class="pg-btn" type="button" aria-expanded="false" aria-controls="pgPanel"><span id="count">0 / 14</span><small>steps done</small></button>
+    <div class="pg-panel" id="pgPanel" hidden>
+      <h4>Your progress</h4>
+      <div class="pg-row"><span>1. Get Claude ready</span><em data-pgn="1"></em><div class="seg"><b data-seg="1"></b></div></div>
+      <div class="pg-row"><span>2. Make your Claude folder</span><em data-pgn="2"></em><div class="seg"><b data-seg="2"></b></div></div>
+      <div class="pg-row"><span>3. Teach Claude who you are</span><em data-pgn="3"></em><div class="seg"><b data-seg="3"></b></div></div>
+      <div class="pg-row"><span>4. Start real work</span><em data-pgn="4"></em><div class="seg"><b data-seg="4"></b></div></div>
+      <button class="btn pg-go" type="button">Go to my next step</button>
+    </div>
+  </div>
 </div></div>
 
 <!-- ============ SETUP ============ -->
@@ -309,271 +434,296 @@ html[data-look] #heroWin .seq.q9{animation:sq9 16s ease infinite both}
     <div>
       <div class="kicker"><i></i>The Claude setup kit · by @itsarisouss</div>
       <h1>Set up Claude once. <em>Never explain yourself again.</em></h1>
-      <p class="lede">In 30 minutes Claude will know who you are and how you work. You do it alone, at your own speed, one box at a time.</p>
-      <div class="cta"><a class="btn" href="#p1">Start part 1 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="meta">4 parts. 14 small steps. One step at a time.</span></div>
+      <p class="lede">In about 40 minutes Claude will know who you are, how you think and how to help you. You do it alone, at your own speed, one box at a time.</p>
+      <div class="cta"><a class="btn" href="#p1">Start part 1 </a><span class="meta">4 parts. 14 small steps. One step at a time.</span></div>
     </div>
     <div>
       <div class="win" id="heroWin">
-        <div class="win-bar"><i></i><i></i><i></i><span>Claude · Cowork · My Claude Setup</span></div>
+        <div class="win-bar"><i></i><i></i><i></i><span>Claude · My Claude Setup</span></div>
         <div class="win-body">
-          <div class="bub me seq q0">Set up Claude for my work. One question at a time.</div>
-          <div class="bub ai seq q1"><b>Question 1 of 7.</b> What is your first name and your job title?</div>
-          <div class="bub me seq q2">Dana, product marketing manager.</div>
-          <div class="bub ai seq q3">Thanks Dana. Here is what I will build in your folder:</div>
+          <div class="bub me seq q0">Here is what my other AI knows about me.</div>
+          <div class="bub ai seq q1">Thanks, Maya. Most of it helps. <b>One question:</b> how do you take in something new?</div>
+          <div class="bub me seq q2">Show me an example first.</div>
+          <div class="bub ai seq q3">Got it. Here is what I will build in your folder:</div>
           <div class="tree seq q4">
             <div class="f seq q5">Claude/</div>
-            <div class="seq q6">&nbsp;&nbsp;<span class="f">02_Brand</span><small>logos, colors, rules</small></div>
+            <div class="seq q6">&nbsp;&nbsp;<span class="f">02_Brand</span><small>your style and voice</small></div>
             <div class="seq q7">&nbsp;&nbsp;<span class="f">01_Projects</span><small>one per project</small></div>
             <div class="seq q8">&nbsp;&nbsp;<span class="n">working-profile.md</span><small>who you are</small></div>
             <div class="seq q9">&nbsp;&nbsp;<span class="n">MEMORY.md</span><small>what Claude remembers</small></div>
           </div>
         </div>
       </div>
-      <p class="cap">Illustration of the setup chat. Dana is a made-up example.</p>
+      <p class="cap">Illustration of the setup chat. Maya is a made-up example.</p>
     </div>
   </div>
 </header>
 
 <div class="wrap">
-  <h2 class="sec-title rv">The whole idea, in three lines</h2>
+  <h2 class="sec-title rv">Why a Claude folder?</h2>
   <div class="idea">
-    <div class="rv" style="--c:var(--p1)"><div class="n">1</div><h3>Claude forgets</h3><p>Every new chat starts from zero. It does not know your name, your job or the brand.</p></div>
-    <div class="rv" style="--c:var(--p3)"><div class="n">2</div><h3>So we give it a folder</h3><p>One folder holds who you are, how you work and the brand files. Claude reads it first.</p></div>
-    <div class="rv" style="--c:var(--p4)"><div class="n">3</div><h3>Every project uses it</h3><p>New work, new project, same folder. You never explain yourself twice.</p></div>
+    <div class="rv" style="--c:var(--p1)"><div class="n">1</div><h3>Claude forgets</h3><p>Every new chat starts from zero. It does not know you, your work or your style.</p></div>
+    <div class="rv" style="--c:var(--p3)"><div class="n">2</div><h3>The folder is its notebook</h3><p>Who you are, how you like answers, what you are working on. Claude reads it first.</p></div>
+    <div class="rv" style="--c:var(--p4)"><div class="n">3</div><h3>You explain once</h3><p>Every project uses the same folder. Better answers, less typing.</p></div>
   </div>
 </div>
 
 <div class="mq" aria-hidden="true">
-  <div class="mq-row" style="--c:var(--p2)"><span>Sum up a 40 page PDF</span><span>Draft a LinkedIn post, on brand</span><span>Turn meeting notes into actions</span><span>Build a deck from a brief</span><span>Tidy a messy folder</span><span>Turn a spreadsheet into a report</span><span>Rewrite an email in plain words</span><span>Plan a webinar</span><span aria-hidden="true">Sum up a 40 page PDF</span><span aria-hidden="true">Draft a LinkedIn post, on brand</span><span aria-hidden="true">Turn meeting notes into actions</span><span aria-hidden="true">Build a deck from a brief</span><span aria-hidden="true">Tidy a messy folder</span><span aria-hidden="true">Turn a spreadsheet into a report</span><span aria-hidden="true">Rewrite an email in plain words</span><span aria-hidden="true">Plan a webinar</span></div>
-  <div class="mq-row r" style="--c:var(--p3)"><span>Check a draft against the brand guide</span><span>Compare two documents</span><span>Write a campaign brief</span><span>Turn a white paper into five posts</span><span>Prepare for a meeting</span><span>Clean up a contact list</span><span>Find the key numbers in a report</span><span>Write a first draft, fast</span><span aria-hidden="true">Check a draft against the brand guide</span><span aria-hidden="true">Compare two documents</span><span aria-hidden="true">Write a campaign brief</span><span aria-hidden="true">Turn a white paper into five posts</span><span aria-hidden="true">Prepare for a meeting</span><span aria-hidden="true">Clean up a contact list</span><span aria-hidden="true">Find the key numbers in a report</span><span aria-hidden="true">Write a first draft, fast</span></div>
+  <div class="mq-row" style="--c:var(--p2)"><span>Sum up a 40 page PDF</span><span>Draft a post in your voice</span><span>Turn notes into a to-do list</span><span>Plan a trip, step by step</span><span>Tidy a messy folder</span><span>Rewrite an email in plain words</span><span>Prepare for a meeting</span><span>Explain a hard topic simply</span><span>Sum up a 40 page PDF</span><span>Draft a post in your voice</span><span>Turn notes into a to-do list</span><span>Plan a trip, step by step</span><span>Tidy a messy folder</span><span>Rewrite an email in plain words</span><span>Prepare for a meeting</span><span>Explain a hard topic simply</span></div>
+  <div class="mq-row r" style="--c:var(--p3)"><span>Compare two documents</span><span>Write a first draft, fast</span><span>Turn one article into five posts</span><span>Find the key numbers in a report</span><span>Make a weekly plan</span><span>Check a draft before you send it</span><span>Brainstorm ideas that are not obvious</span><span>Learn a new tool in 10 minutes</span><span>Compare two documents</span><span>Write a first draft, fast</span><span>Turn one article into five posts</span><span>Find the key numbers in a report</span><span>Make a weekly plan</span><span>Check a draft before you send it</span><span>Brainstorm ideas that are not obvious</span><span>Learn a new tool in 10 minutes</span></div>
 </div>
 
 <div class="wrap">
-  <div class="rule rv"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffb224" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>
-  <div><b>One rule for the whole page.</b> Never give Claude passwords, bank or card details, or anything you would not want a stranger to read.</div></div>
+  <div class="rule rv">
+  <div><b>One rule for the whole page.</b> Never give Claude passwords, bank details or anything you would not want saved. If you use Claude for work, follow your company's rules on what you may share.</div></div>
 
-  <!-- PART 1 -->
   <section class="part p1" id="p1" data-part="1">
-    <div class="part-head rv"><div class="num">1</div><span class="eyebrow">Part 1 of 4</span><h2>Get Claude ready</h2><p>Open the Claude app and make sure it asks before it acts.</p><span class="time">About 10 minutes</span></div>
+    <div class="part-head rv"><div class="num">1</div><span class="eyebrow">Part 1 of 4</span><h2>Get Claude ready</h2><p>Open the Claude app, sign in and pick a model.</p><span class="time">About 10 minutes</span></div>
     <div class="rail">
+    <div class="step rv" data-id="1a"><div class="step-top"><span class="tag">1A</span><h3>Open the Claude app</h3><input type="checkbox" class="sx-state" hidden aria-hidden="true" tabindex="-1"></div>
+      <p><b>Mac:</b> press <kbd>Cmd</kbd> + <kbd>Space</kbd> and type <code>Claude</code>. <b>Windows:</b> press the Windows key and type <code>Claude</code>. Open the app called <b>Claude</b>.</p>
+      <p>No app yet? Go to <code>claude.com/download</code>, pick Mac or Windows, download it and install it.</p>
+      <p class="why">Why the app and not the website? Only the desktop app can work with a folder on your computer. That folder is what this whole guide builds.</p>
+      <p class="see"><span><b>You should see:</b> the Claude app open, not a page in your browser.</span></p></div>
 
-    <div class="step rv" data-id="1a"><div class="step-top"><span class="tag">1A</span><h3>Open the Claude app</h3><label class="check"><input type="checkbox" aria-label="Done"><span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></label></div>
-      <p><b>Windows:</b> press the Windows key and type <code>Claude</code>. <b>Mac:</b> press <kbd>Cmd</kbd> + <kbd>Space</kbd> and type <code>Claude</code>. Open the app called <b>Claude</b>.</p>
-      <p>No app? Go to <code>claude.com/download</code>, download it and install it.</p>
-      <p class="see"><span><b>You should see:</b> the Claude app open, not a web page in your browser.</span></p></div>
-
-    <div class="step rv" data-id="1b"><div class="step-top"><span class="tag">1B</span><h3>Sign in</h3><label class="check"><input type="checkbox" aria-label="Done"><span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></label></div>
-      <p>Sign in with your email. Working with your files needs a paid Claude plan. If Claude asks you to upgrade, that is why.</p>
+    <div class="step rv" data-id="1b"><div class="step-top"><span class="tag">1B</span><h3>Sign in</h3><input type="checkbox" class="sx-state" hidden aria-hidden="true" tabindex="-1"></div>
+      <p>Sign in with your email, or with Google or Apple.</p>
+      <p class="why">Good to know: working with a folder on your computer needs a paid Claude plan. On the free plan you can still do the interview in part 3, in a normal chat. The plans and prices are on the Claude website.</p>
       <p class="see"><span><b>You should see:</b> a box at the bottom where you can type a message.</span></p></div>
 
-    <div class="step rv" data-id="1c"><div class="step-top"><span class="tag">1C</span><h3>Look for a Cowork button</h3><label class="check"><input type="checkbox" aria-label="Done"><span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></label></div>
-      <p>Start a <b>new chat</b> and look at the message box.</p><ul><li><b>You see Chat and Cowork:</b> click <b>Cowork</b>.</li><li><b>You do not see them:</b> that is fine. Carry on.</li></ul>
-      <p class="why">Why: Anthropic merged Chat and Cowork into one. On the new layout every chat can open, read and create files, so there is no button to press.</p>
-      <div class="shot"><div class="win"><div class="win-body" style="min-height:0"><div class="composer"><div class="ph">How can I help you today?</div><div class="pills"><span class="pill">Chat</span><span class="pill on">Cowork</span><span class="pill">Manual</span></div></div></div></div><p class="cap">Illustration. Your screen may look a little different.</p></div>
-      <p class="see"><span><b>You should see:</b> Cowork selected, or no Cowork button at all. Both are right.</span></p></div>
-
-    <div class="step rv" data-id="1d"><div class="step-top"><span class="tag">1D</span><h3>Make Claude ask before it acts</h3><label class="check"><input type="checkbox" aria-label="Done"><span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></label></div>
-      <p>In the message box there is a setting that says <b>Manual</b> or <b>Auto</b>. Choose <b>Manual</b>. Some versions also show <b>Skip</b>.</p>
-      <p class="why">Why: Manual means Claude asks your permission before each action. Never choose Skip.</p>
-      <p class="see"><span><b>You should see:</b> Manual selected.</span></p></div>
+    <div class="step rv" data-id="1c"><div class="step-top"><span class="tag">1C</span><h3>Pick Sonnet 5.5, Medium</h3><input type="checkbox" class="sx-state" hidden aria-hidden="true" tabindex="-1"></div>
+      <p><b>1.</b> Click the model name, next to the send button.</p>
+      <div class="mx has-pt" role="img" aria-label="The Claude message box. The model name, Sonnet 5.5 Medium, is next to the send button."><div class="mx-box"><div class="mx-ph">How can I help you today?</div><div class="mx-row"><span class="mx-ic mx-plus"></span><span class="mx-sp"></span><span class="mx-chip hl">Sonnet 5.5 <span>Medium</span><span class="mx-pt" aria-hidden="true"><b>Click here</b></span></span><span class="mx-ic"></span><span class="mx-ic mx-send"></span></div></div></div>
+      <p><b>2.</b> Pick <b>Sonnet 5.5</b>. If you see <b>Effort</b>, set it to <b>Medium</b>.</p>
+      <div class="mx" role="img" aria-label="The open menu: Sonnet 5.5 is picked and Effort is set to Medium."><div class="mx-menu"><div class="mx-item on">Sonnet 5.5</div><div class="mx-sep"></div><div class="mx-item">Effort <span class="mx-val">Medium</span></div></div><div class="mx-box"><div class="mx-ph">How can I help you today?</div><div class="mx-row"><span class="mx-ic mx-plus"></span><span class="mx-sp"></span><span class="mx-chip hl">Sonnet 5.5 <span>Medium</span></span><span class="mx-ic"></span><span class="mx-ic mx-send"></span></div></div></div>
+      <p class="cap">Illustration. Your screen may look a little different, and model names change over time.</p>
+      <p class="why">Why this one? It is the middle size: good and quick for everyday work. Lesson 5 in <a href="AI-Bootcamp.html">the basics</a> explains the sizes.</p>
+      <p class="see"><span><b>You should see:</b> Sonnet 5.5 next to the send button.</span></p></div>
     </div>
   </section>
 
-  <!-- PART 2 -->
   <section class="part p2" id="p2" data-part="2">
-    <div class="part-head rv"><div class="num">2</div><span class="eyebrow">Part 2 of 4</span><h2>Make your Claude folder</h2><p>This folder is your foundation. Everything Claude needs to know about you and your work will live here.</p><span class="time">About 5 minutes</span></div>
+    <div class="part-head rv"><div class="num">2</div><span class="eyebrow">Part 2 of 4</span><h2>Make your Claude folder</h2><p>This folder is the base. Everything Claude learns about you and your work lives here.</p><span class="time">About 5 minutes</span></div>
     <div class="rail">
-
-    <div class="step rv" data-id="2a"><div class="step-top"><span class="tag">2A</span><h3>Create an empty folder called Claude</h3><label class="check"><input type="checkbox" aria-label="Done"><span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></label></div>
-      <p>Go to your <b>Desktop</b>. Right-click an empty spot, choose <b>New</b>, then <b>Folder</b>. Name it <code>Claude</code>.</p>
+    <div class="step rv" data-id="2a"><div class="step-top"><span class="tag">2A</span><h3>Create an empty folder called Claude</h3><input type="checkbox" class="sx-state" hidden aria-hidden="true" tabindex="-1"></div>
+      <p>Go to your <b>Desktop</b>. <b>Mac:</b> right-click an empty spot and choose <b>New Folder</b>. <b>Windows:</b> right-click an empty spot, choose <b>New</b>, then <b>Folder</b>. Name it <code>Claude</code>.</p>
+      <p class="why">Why the Desktop? Any place works. The Desktop is easy to find and easy to drop files into.</p>
       <p class="see"><span><b>You should see:</b> an empty folder called Claude on your Desktop.</span></p></div>
 
-    <div class="step rv" data-id="2b"><div class="step-top"><span class="tag">2B</span><h3>Create your first project and give it the folder</h3><label class="check"><input type="checkbox" aria-label="Done"><span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></label></div>
-      <p>A <b>project</b> is a saved workspace in Claude. In the Claude app click <b>Projects</b>, then <b>New project</b>. It may say <b>Create project</b>.</p>
-      <ol><li>In <b>What are you working on?</b> type <code>My Claude Setup</code></li>
-      <li>Click <b>Use a folder</b> and choose the <code>Claude</code> folder on your Desktop.</li>
-      <li>If you see a <b>Visibility</b> choice, pick <b>Private</b>.</li>
-      <li>Click <b>Create project</b>. If Claude asks for access to the folder, click <b>Allow</b>.</li></ol>
-      <div class="shot"><div class="win"><div class="win-bar"><i></i><i></i><i></i><span>Create a project</span></div><div class="win-body dialog" style="min-height:0"><div><label>What are you working on?</label><div class="field">My Claude Setup</div></div><div><label>Use a folder</label><div class="field hl">Desktop / Claude</div></div><div><label>Visibility</label><div class="pills"><span class="pill">Everyone</span><span class="pill on">Private</span></div></div></div></div><p class="cap">Illustration. Your screen may look a little different.</p></div>
-      <p class="see"><span><b>You should see:</b> a project called My Claude Setup, with your Claude folder shown under Folder.</span></p></div>
+    <div class="step rv" data-id="2b"><div class="step-top"><span class="tag">2B</span><h3>Create your first project and give it the folder</h3><input type="checkbox" class="sx-state" hidden aria-hidden="true" tabindex="-1"></div>
+      <p>A <b>project</b> is a saved workspace in Claude. In the Claude app click <b>Projects</b>, then <b>New project</b> (it may be a <b>+</b> button).</p>
+      <ol><li>Name it <code>My Claude Setup</code></li>
+      <li>Choose to use a folder from your computer (the button may say <b>Use a folder</b> or <b>Use an existing folder</b>). Pick the <code>Claude</code> folder on your Desktop.</li>
+      <li>Click <b>Create project</b>.</li></ol>
+      <div class="shot"><div class="win"><div class="win-bar"><i></i><i></i><i></i><span>Create a project</span></div><div class="win-body dialog" style="min-height:0"><div><label>What are you working on?</label><div class="field">My Claude Setup</div></div><div><label>Use a folder</label><div class="field hl">Desktop / Claude</div></div></div></div><p class="cap">Illustration. Your screen may look a little different.</p></div>
+      <p class="see"><span><b>You should see:</b> a project called My Claude Setup, with your Claude folder connected to it.</span></p></div>
+
+    <div class="step rv" data-id="2c"><div class="step-top"><span class="tag">2C</span><h3>When Claude asks, click Allow</h3><input type="checkbox" class="sx-state" hidden aria-hidden="true" tabindex="-1"></div>
+      <p>Claude may ask for permission to use the folder, or to change files in it. Click <b>Allow</b>.</p>
+      <p class="why">This is normal. Claude can only work in the folder you gave it. It asks before it touches anything.</p>
+      <p class="see"><span><b>You should see:</b> the question closes and Claude carries on.</span></p></div>
     </div>
+    <div class="u2-note rv"><h3>Using Claude Code instead?</h3><p>Use the same Claude folder. It reads CLAUDE.md there, so it knows you too. The <a href="Claude-Code.html">Claude Code page</a> shows how.</p></div>
   </section>
 
-  <!-- PART 3 -->
   <section class="part p3" id="p3" data-part="3">
-    <div class="part-head rv"><div class="num">3</div><span class="eyebrow">Part 3 of 4</span><h2>Teach Claude who you are</h2><p>Claude interviews you, picks up what your other AI tool already knows about you, and builds your folder. You stay in one chat the whole time.</p><span class="time">About 20 minutes</span></div>
+    <div class="part-head rv"><div class="num">3</div><span class="eyebrow">Part 3 of 4</span><h2>Teach Claude who you are</h2><p>Claude interviews you, so it learns how to understand you and how to help you best. Already use another AI? It can do some of the talking for you.</p><span class="time">About 20 minutes</span></div>
     <div class="rail">
+    <div class="step rv" data-id="3a"><div class="step-top"><span class="tag">3A</span><h3>Already use an AI? Bring what it knows</h3><input type="checkbox" class="sx-state" hidden aria-hidden="true" tabindex="-1"></div>
+      <p>Pick the path that fits you.</p>
+      <div class="u2-path first"><h4><i>1</i>I already use an AI <small>ChatGPT, Gemini, Copilot, Perplexity or any other</small></h4>
+        <ol><li>Open the AI you use most, and start a new chat.</li>
+        <li>Paste this prompt and press Enter.</li>
+        <li>Read the answer. Delete anything you would not want saved.</li>
+        <li>Copy the answer. Keep it ready for step 3B.</li></ol>
+        <div class="copy"><div class="copy-bar"><span>Paste this in the AI you already use</span><button data-copy="t_brief">Copy</button></div><pre id="t_brief">I am starting to use a new AI assistant and I want it to understand me from day one. Using only what you already know about me, from our past chats and anything you saved about me, write a short briefing for it.
 
-    <div class="step rv" data-id="3a"><div class="step-top"><span class="tag">3A</span><h3>Start the interview</h3><label class="check"><input type="checkbox" aria-label="Done"><span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></label></div>
-      <p>Open your <b>My Claude Setup</b> project. Click in the message box, paste this, and press Enter.</p>
-      <div class="copy"><div class="copy-bar"><span>Setup prompt</span><button data-copy="t_setup">Copy</button></div><pre id="t_setup">I am setting up Claude for my work. I am not technical. Read all of this before you do anything.
+Use these headings:
+1. Who I am: what I do, and what I am responsible for
+2. What I use you for most, with 3 real examples
+3. What I am working on or working toward right now
+4. How I like answers: length, tone and format
+5. How I write: my tone, phrases I use often, words I avoid
+6. Rules I gave you ("always do this", "never do that"), in my own words where you can
+7. What you are not sure about, so I can correct it
+
+Rules:
+- Under 500 words, in short bullets.
+- Leave out health, money, family details, my address, passwords and anything private.
+- Do not guess. If you do not know, write "not sure".
+- Put the whole briefing in one block so I can copy it.</pre></div>
+        <p class="u2-res">Claude will use it, then ask only what is missing.</p>
+        <details><summary>Good to know: Claude also has its own import</summary><p>In Claude, open <b>Settings</b> and look for <b>Memory</b> (on some accounts it is under <b>Capabilities</b>), then <b>Start import</b>. It adds what your old AI knows to Claude's memory. It is optional. The briefing above is all this guide needs.</p></details></div>
+      <div class="u2-path"><h4><i>2</i>I do not use an AI yet</h4>
+        <p>Nothing to bring. Go straight to step 3B. Claude will interview you from the start.</p></div>
+      <p class="see"><span><b>You should see:</b> path 1: a briefing about you, ready to paste. Path 2: nothing yet, and that is fine.</span></p></div>
+
+    <div class="step rv" data-id="3b"><div class="step-top"><span class="tag">3B</span><h3>Start the setup chat</h3><input type="checkbox" class="sx-state" hidden aria-hidden="true" tabindex="-1"></div>
+      <p>Open your <b>My Claude Setup</b> project in Claude. Click in the message box, paste this, and press Enter.</p>
+      <div class="copy"><div class="copy-bar"><span>Setup prompt</span><button data-copy="t_setup">Copy</button></div><pre id="t_setup">I am setting up Claude so it understands me and can help me well. I am not technical. Read all of this before you start.
 
 HOW TO TALK TO ME
-- Ask ONE question per message, then wait for my answer.
-- Use plain words. If you must use a technical word, explain it in one short sentence.
+- Ask ONE question per message. Then wait for my answer.
+- Use plain words. If you need a technical word, explain it in one short sentence.
 - Number the choices so I can answer with a number.
-- Never use em dashes.
-- If I say "skip" or "I don't know", pick the simplest option and carry on.
+- If I say "skip" or "not sure", pick the simplest option and move on.
 
 SAFETY RULES (always)
-- Work only inside the folder I gave this project. Touch nothing else on my computer.
+- Work only inside the folder connected to this project. Touch nothing else.
 - Never delete a file. Move old files to 99_Archive and tell me.
-- Never change an existing file without showing me the change and asking first.
-- Never invent a number, a customer, a quote or a certification. Say "I don't have that" and ask me.
-- Do not store passwords, bank or card details, or anything confidential.
+- Ask me before you change a file that already exists.
+- Never make up facts about me. If you do not know, ask.
+- Do not save passwords, bank details, health details or anything I call private.
 
 STEP 1. CHECK THE FOLDER
-Tell me the name of the folder you can see. If you cannot see a folder, stop and tell me in two sentences how to choose my Claude folder for this project. If the folder already has files in it, list them and ask me what to do before you touch anything.
+Tell me the name of the folder you can see. If you see no folder, stop and tell me in two sentences how to connect one to this project. If the folder already has files, list them and ask me what to do before you touch anything.
 
-STEP 2. INTERVIEW ME (one question per message)
-1. What is your first name, and what do you do?
-2. What kind of work do you do? 1 Marketing, 2 Sales, 3 I run my own business, 4 Creator or freelancer, 5 Other (ask me to name it).
-3. What are the 3 main things you work on right now? Ask me for a short name for each.
-4. What do you make most often? 1 Emails, 2 Social posts, 3 Decks, 4 Briefs and plans, 5 Reports and spreadsheets, 6 Web pages, 7 Something else. I can pick several.
-5. Who is your work for? For example: clients, customers, followers, a boss.
-6. How do you like answers? 1 Short bullets or 2 full drafts. And 1 formal or 2 casual.
-7. Is there anything I must never do for you? For example: never send an email for me.
+STEP 2. WHAT I BROUGHT
+Ask me: "Did you bring a briefing from another AI? Paste it now. If not, type: interview."
+- If I paste a briefing: keep what helps you understand me and help me. Leave out anything private. If something looks wrong or old, ask me. Then ask me ONLY the interview questions the briefing did not answer.
+- If I type "interview": ask me all the questions in Step 3.
 
-STEP 3. WHAT MY OTHER AI TOOLS KNOW ABOUT ME
-8. Say exactly: "Now do step 3C in the setup guide. Paste your other AI tool's answer here, or type skip." Then wait.
-From what I paste, keep only what helps with my work. Leave out health, money, family, home address and passwords. If two facts disagree, ask me which one is right.
+STEP 3. THE INTERVIEW
+The goal of this interview: you learn how to understand me and how to help me best. One question per message. If an answer is vague, ask one short follow-up, no more.
+1. What is your first name, and what do you do? (A job, your own business, studies, or something else.)
+2. What do you want my help with most? Name up to 3 things.
+3. What are you working toward right now? One goal is enough.
+4. How do you like answers? 1 short and to the point, or 2 full and detailed. And 1 casual, or 2 formal.
+5. How do you take in something new? 1 show me an example first, 2 give me the big picture first, or 3 walk me through it step by step.
+6. When an AI answer annoys you, what is usually wrong with it?
+7. Paste something you wrote that sounds like you: a message, a post or an email. Or type skip.
+8. Is there anything I must never do for you? For example: never send anything without asking me.
 
-STEP 4. SHOW THE PLAN
+STEP 4. SAY IT BACK
+In 5 short bullets, tell me how you now understand me and how you will help me. Ask me what is wrong or missing, and fix it.
+
+STEP 5. SHOW THE PLAN
 Show me, as a simple tree, what you will create in my folder. Then ask "Ready for me to build this?" and wait for my yes.
 
 Folders:
-- 00_Inbox: new files I drop in for you to look at
-- 01_Projects: one subfolder for each project I start
-- 02_Brand: my brand guide, logos, colors and templates
-- 03_Knowledge: reference documents about my customers, products and market. You open these only when a task needs them.
+- 00_Inbox: files I drop in for you to look at
+- 01_Projects: one subfolder for each project
+- 02_Brand: my writing samples, and my logo, colors or style guide if I have them
+- 03_Knowledge: reference notes and documents. Open these only when a task needs them.
 - 04_Skills: saved routines I use again and again
-- 05_Agents: empty for now
-- 06_Templates: examples of my good work, and templates
 - 99_Archive: old files. Nothing is ever deleted, it goes here.
 
 Files (each one is a plain text note that you read):
-- README.md, under 30 lines: what each folder is for, and 6 exact phrases I can type to you.
-- working-profile.md: who I am, from my interview answers. My name, what I do, my 3 main things, what I make most, who it is for, how I like answers, what you must never do.
-- MEMORY.md: the useful facts from my other AI tool, as short bullets under clear headings. End with a heading "Added later". When I say "remember this", add a dated line there.
-- CLAUDE.md, under 40 lines: the rules you follow in this folder. Read working-profile.md and MEMORY.md before any task. Follow the safety rules above. Keep each project's files in its own subfolder of 01_Projects. When 02_Brand has files in it: before you make anything that must look like my brand, read the brand guide there and use only the logo, icon and template files in 02_Brand. Before you write or edit any copy, read the writing rules there if they exist. Do not read 03_Knowledge at the start of a task. Only when a task is about who I sell to, my customers or my audience, look in 03_Knowledge, read its index if it has one, and open only the one or two files you need. Name finished files YYYY-MM-DD_topic_v1. Before you hand over any draft, check the facts and tell me what you could not check. Never use em dashes.
+- working-profile.md: who I am, what I want help with, my goal, how I like answers, how I take in new things, what annoys me, and what you must never do.
+- MEMORY.md: the useful facts from the briefing and the interview, as short bullets under clear headings. End with a heading "Added later". When I say "remember this", add a dated line there.
+- CLAUDE.md, under 40 lines: the rules you follow in this folder. Read working-profile.md and MEMORY.md before every task. Follow the safety rules above. Answer the way working-profile.md says I like. Before you write anything in my voice, read the samples in 02_Brand. Keep each project's files in its own subfolder of 01_Projects. Before you hand over a draft, check the facts and tell me what you could not check.
+- README.md, under 25 lines: what each folder is for, and 5 phrases I can type to you.
 
-STEP 5. BUILD AND CHECK
-After my yes, create exactly that. Then check that every folder and file exists and tell me in 5 short bullets what you now know about me. Ask me to correct anything that is wrong, and fix the files.
-
-STEP 6. FIRST REAL TASK
-Say "Your folder is ready." Then ask me for one small real task from my week, something I already know how to do well, and do it with me.
+STEP 6. BUILD AND CHECK
+After my yes, create exactly that. Check that every folder and file exists. Then say exactly: "Your folder is ready. Now do step 3E in the setup guide."
 
 Start now with Step 1.</pre></div>
-      <div class="shot"><div class="win"><div class="win-body" style="min-height:0"><div class="bub ai">I can see your folder: <b>Claude</b>. It is empty.</div><div class="bub ai"><b>Question 1 of 7.</b> What is your first name and your job title?</div></div></div><p class="cap">Illustration. One question at a time.</p></div>
-      <p class="see"><span><b>You should see:</b> Claude names your Claude folder, then asks you one question.</span></p></div>
+      <p>When Claude asks, paste your briefing from step 3A. No briefing? Type <code>interview</code>.</p>
+      <p class="see"><span><b>You should see:</b> Claude names your Claude folder, then asks if you brought a briefing.</span></p></div>
 
-    <div class="step rv" data-id="3b"><div class="step-top"><span class="tag">3B</span><h3>Answer the 7 questions</h3><label class="check"><input type="checkbox" aria-label="Done"><span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></label></div>
-      <p>Answer one at a time. Short answers are fine. You can answer with a number. If you do not know, type <code>skip</code>.</p>
-      <p class="see"><span><b>You should see:</b> after question 7, Claude asks you to do step 3C.</span></p></div>
+    <div class="step rv" data-id="3c"><div class="step-top"><span class="tag">3C</span><h3>Answer the interview</h3><input type="checkbox" class="sx-state" hidden aria-hidden="true" tabindex="-1"></div>
+      <p>Claude asks one question at a time. This is how it learns how you think, how you like answers and what you need.</p>
+      <ul><li>Answer with a number when it gives you choices.</li>
+      <li>Type <code>skip</code> for anything you do not want to answer.</li>
+      <li>Short answers are fine. Honest ones are better than perfect ones.</li></ul>
+      <p class="why">Why an interview? The same words mean different things to different people. "Short", "simple", "professional". The interview tells Claude what they mean to you.</p>
+      <p class="see"><span><b>You should see:</b> Claude says back, in 5 bullets, how it understands you. Correct anything that is wrong by typing it.</span></p></div>
 
-    <div class="step rv" data-id="3c"><div class="step-top"><span class="tag">3C</span><h3>Ask your other AI tool what it remembers about you</h3><label class="check"><input type="checkbox" aria-label="Done"><span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></label></div>
-      <p>Only if you already use ChatGPT, Gemini or another AI tool. If you do not, type <code>skip</code> in Claude and go to 3D.</p>
-      <ol><li>Open that tool. Start a new chat. Paste this prompt. Press Enter.</li>
-      <li>Read the answer. Delete anything private (family, health, money) and anything confidential.</li>
-      <li>Copy what is left, go back to Claude, paste it, press Enter.</li></ol>
-      <div class="copy"><div class="copy-bar"><span>Prompt for your other AI tool</span><button data-copy="t_gpt">Copy</button></div><pre id="t_gpt">Export all of my stored memories and any context you've learned about me from past conversations. Preserve my words verbatim where possible, especially for instructions and preferences.
-
-## Categories (output in this order):
-
-1. **Instructions**: Rules I've explicitly asked you to follow going forward — tone, format, style, "always do X", "never do Y", and corrections to your behavior. Only include rules from stored memories, not from conversations.
-
-2. **Identity**: Name, age, location, education, family, relationships, languages, and personal interests.
-
-3. **Career**: Current and past roles, companies, and general skill areas.
-
-4. **Projects**: Projects I meaningfully built or committed to. Ideally ONE entry per project. Include what it does, current status, and any key decisions. Use the project name or a short descriptor as the first words of the entry.
-
-5. **Preferences**: Opinions, tastes, and working-style preferences that apply broadly.
-
-## Format:
-
-Use section headers for each category. Within each category, list one entry per line, sorted by oldest date first. Format each line as:
-
-[YYYY-MM-DD] - Entry content here.
-
-If no date is known, use [unknown] instead.
-
-## Output:
-- Wrap the entire export in a single code block for easy copying.
-- After the code block, state whether this is the complete set or if more remain.</pre></div>
-      <p class="see"><span><b>You should see:</b> Claude shows you a plan with 8 folders and 4 files, and asks "Ready for me to build this?"</span></p></div>
-
-    <div class="step rv" data-id="3d"><div class="step-top"><span class="tag">3D</span><h3>Say yes, and allow Claude to build</h3><label class="check"><input type="checkbox" aria-label="Done"><span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></label></div>
-      <p>Type <code>yes</code>. Claude asks permission to create things. Click <b>Allow</b> each time. This is the Manual setting doing its job.</p>
-      <p class="see"><span><b>You should see:</b> Claude tells you 5 things it now knows about you. Correct anything that is wrong by typing it.</span></p></div>
-
-    <div class="step rv" data-id="3e"><div class="step-top"><span class="tag">3E</span><h3>Look at your folder</h3><label class="check"><input type="checkbox" aria-label="Done"><span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></label></div>
-      <p>Open the <code>Claude</code> folder on your Desktop. It should look like this.</p>
+    <div class="step rv" data-id="3d"><div class="step-top"><span class="tag">3D</span><h3>Say yes, and click Allow</h3><input type="checkbox" class="sx-state" hidden aria-hidden="true" tabindex="-1"></div>
+      <p>Claude shows a plan for your folder and asks if it is ready to build. Type <code>yes</code>. Claude asks before it creates things. Click <b>Allow</b> each time.</p>
+      <p>Then open the <code>Claude</code> folder on your Desktop. It should look like this.</p>
       <div class="tree" style="margin:12px 0">
         <div class="f">Claude/</div>
         <div>&nbsp;&nbsp;<span class="f">00_Inbox</span><small>new files you drop in for Claude</small></div>
         <div>&nbsp;&nbsp;<span class="f">01_Projects</span><small>one subfolder for each project</small></div>
-        <div>&nbsp;&nbsp;<span class="f">02_Brand</span><small>brand guide, logos, templates</small></div>
-        <div>&nbsp;&nbsp;<span class="f">03_Knowledge</span><small>facts and reference documents</small></div>
+        <div>&nbsp;&nbsp;<span class="f">02_Brand</span><small>your style: writing samples, logo, colors</small></div>
+        <div>&nbsp;&nbsp;<span class="f">03_Knowledge</span><small>reference notes and documents</small></div>
         <div>&nbsp;&nbsp;<span class="f">04_Skills</span><small>saved routines</small></div>
-        <div>&nbsp;&nbsp;<span class="f">05_Agents</span><small>empty for now</small></div>
-        <div>&nbsp;&nbsp;<span class="f">06_Templates</span><small>examples of your good work</small></div>
         <div>&nbsp;&nbsp;<span class="f">99_Archive</span><small>old files, nothing is deleted</small></div>
         <div>&nbsp;&nbsp;<span class="n">CLAUDE.md</span><small>the rules Claude follows</small></div>
-        <div>&nbsp;&nbsp;<span class="n">MEMORY.md</span><small>what Claude remembers about you</small></div>
-        <div>&nbsp;&nbsp;<span class="n">working-profile.md</span><small>who you are and how you work</small></div>
+        <div>&nbsp;&nbsp;<span class="n">working-profile.md</span><small>who you are and how to help you</small></div>
+        <div>&nbsp;&nbsp;<span class="n">MEMORY.md</span><small>what Claude remembers</small></div>
         <div>&nbsp;&nbsp;<span class="n">README.md</span><small>a short cheat sheet for you</small></div>
       </div>
-      <p>Have a logo, brand colors or a style guide? Put them in <code>02_Brand</code>. Put one or two pieces of your best work in <code>06_Templates</code>.</p>
-      <p class="why">What is a .md file? A plain text note that Claude reads. You do not need to open them. If you want to, they open in Notepad.</p>
-      <p class="see"><span><b>You should see:</b> 8 folders and 4 files. Then do the small first task Claude offers you.</span></p></div>
+      <p class="why">What is a .md file? A plain text note that Claude reads. You do not need to open them. If you want to, any text editor opens them.</p>
+      <p class="see"><span><b>You should see:</b> 6 folders and 4 files.</span></p></div>
+
+    <div class="step rv" data-id="3e"><div class="step-top"><span class="tag">3E</span><h3>Check that Claude understands you</h3><input type="checkbox" class="sx-state" hidden aria-hidden="true" tabindex="-1"></div>
+      <p>Have a logo, brand colors or a few posts you are proud of? Drop them in <code>02_Brand</code> first. Then go back to your setup chat and paste this.</p>
+      <div class="copy"><div class="copy-bar"><span>Understanding test</span><button data-copy="t_test">Copy</button></div><pre id="t_test">Read CLAUDE.md, working-profile.md and MEMORY.md in my Claude folder. Then tell me in plain words:
+1. How you will write your answers for me, and why.
+2. How you will explain something new to me.
+3. The one thing you must never do for me.
+
+After that, ask me for one small real task from my week and do it with me.</pre></div>
+      <p class="see"><span><b>You should see:</b> answers that sound like what you said in the interview. Then Claude asks for a small task.</span></p></div>
     </div>
   </section>
 
-  <!-- PART 4 -->
   <section class="part p4" id="p4" data-part="4">
     <div class="part-head rv"><div class="num">4</div><span class="eyebrow">Part 4 of 4</span><h2>Start real work</h2><p>The setup is done. From now on the routine is always the same: new work, new project, same folder.</p><span class="time">Every time you start something new</span></div>
+    <div class="u2-note rv"><h3>Projects or chats?</h3><ul>
+      <li>A <b>project</b> keeps instructions, files and memory for one piece of work. Every chat in it uses them.</li>
+      <li>A <b>plain chat</b> starts fresh. It only knows what you put in it.</li>
+      <li>Real work goes in a project. A quick question can be a plain chat.</li></ul></div>
     <div class="rail">
+    <div class="step rv" data-id="4a"><div class="step-top"><span class="tag">4A</span><h3>Create a project for the work</h3><input type="checkbox" class="sx-state" hidden aria-hidden="true" tabindex="-1"></div>
+      <p>Click <b>Projects</b>, then <b>New project</b>. Name it after the work, for example <code>Spring newsletter</code>. Use a folder, and pick the same <code>Claude</code> folder on your Desktop. Click <b>Create project</b>.</p>
+      <p class="why">Why always the same folder? That is how every project knows who you are.</p>
+      <p class="see"><span><b>You should see:</b> a new project with your Claude folder connected.</span></p></div>
 
-    <div class="step rv" data-id="4a"><div class="step-top"><span class="tag">4A</span><h3>Create a project for the work</h3><label class="check"><input type="checkbox" aria-label="Done"><span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></label></div>
-      <p>Click <b>Projects</b>, then <b>New project</b>. Name it after the work, for example <code>March webinar</code>. Click <b>Use a folder</b> and choose the same <code>Claude</code> folder on your Desktop. Click <b>Create project</b>.</p>
-      <p class="why">Why always the same folder: that is how every project knows who you are and has the brand files.</p>
-      <p class="see"><span><b>You should see:</b> a new project with the Claude folder under Folder.</span></p></div>
-
-    <div class="step rv" data-id="4b"><div class="step-top"><span class="tag">4B</span><h3>Paste the starter line as your first message</h3><label class="check"><input type="checkbox" aria-label="Done"><span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></label></div>
+    <div class="step rv" data-id="4b"><div class="step-top"><span class="tag">4B</span><h3>Paste the starter line as your first message</h3><input type="checkbox" class="sx-state" hidden aria-hidden="true" tabindex="-1"></div>
       <div class="copy short"><div class="copy-bar"><span>Starter line for every new project</span><button data-copy="t_start">Copy</button></div><pre id="t_start">Before you do anything in this project, read CLAUDE.md, working-profile.md and MEMORY.md in my Claude folder and follow them. First ask me for a short name for this project. Keep its files in a subfolder of 01_Projects with that name, and create it if it does not exist. Then ask me, one question at a time, what this project is for, who it is for, and what a good result looks like.</pre></div>
-      <p class="see"><span><b>You should see:</b> Claude says it read your files, then asks for a short project name.</span></p>
-      <p class="see"><span><b>Good to know:</b> In a normal chat or project, Claude reads CLAUDE.md only when you ask. That is what this line is for. In the Code tab, Claude reads CLAUDE.md on its own.</span></p></div>
+      <p class="see"><span><b>You should see:</b> Claude says it read your files, then asks for a short project name.</span></p></div>
 
-    <div class="step rv" data-id="4c"><div class="step-top"><span class="tag">4C</span><h3>Give Claude the files for this work</h3><label class="check"><input type="checkbox" aria-label="Done"><span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></label></div>
+    <div class="step rv" data-id="4c"><div class="step-top"><span class="tag">4C</span><h3>Give Claude the files for this work</h3><input type="checkbox" class="sx-state" hidden aria-hidden="true" tabindex="-1"></div>
       <p>Two ways. Both are fine.</p>
       <ul><li><b>Put them in the folder.</b> Drop them in <code>00_Inbox</code> or in the project's subfolder. Best for files you will keep working on.</li>
       <li><b>Drag them into the chat.</b> Best for a quick question about one file.</li></ul>
-      <p>If Claude says it cannot find a file, tell it where the file is: <code>It is in 00_Inbox.</code></p>
+      <p>If Claude cannot find a file, tell it where it is: <code>It is in 00_Inbox.</code></p>
       <p class="see"><span><b>You should see:</b> Claude names the file and starts working with it.</span></p></div>
     </div>
-
-    <div class="finish" id="finish"><h2>You are set up.</h2><p>Claude knows you, your work and the brand. Now use it on one real task today.</p><button class="btn" data-go="prompts">See prompts to try</button></div>
+    <div class="finish" id="finish"><h2>You are set up.</h2><p>Claude knows you and how to help you. Now use it on one real task today.</p><button class="btn" data-go="prompts">See prompts to try</button></div>
   </section>
+
 </div>
 </main>
 
 <!-- ============ PROMPTS ============ -->
 <main class="tab" data-tab="prompts" hidden style="--c:var(--p2)">
 <div class="wrap">
-  <div class="page-head" style="--c:var(--p2)"><div class="kicker"><i style="background:var(--p2)"></i>After setup</div><h1>Ask well, <em>get more.</em></h1><p class="lede">A good prompt says three things: who it is for, what you want, and what good looks like. Copy these and change the words in CAPITALS.</p></div>
-  <div class="three"><div><div class="n">1</div><b>Who it is for</b><p>Name the reader. Claude writes differently for an engineer than for a CFO.</p></div><div><div class="n">2</div><b>What you want</b><p>One job per prompt. Say the format: email, post, table, deck.</p></div><div><div class="n">3</div><b>What good looks like</b><p>Point to an example in 06_Templates. An example beats ten adjectives.</p></div></div>
-  <div class="cards">
-    <div class="card rv"><h3>The difference</h3>
-      <div class="bad"><span class="lab">Weak</span>Write a LinkedIn post about our new product.</div>
-      <div class="good"><span class="lab">Strong</span>Names the reader, the goal, the source and the example. Then asks Claude to check its own work.</div>
-      <div class="copy short"><div class="copy-bar"><span>Draft with a source and an example</span><button data-copy="t_p1">Copy</button></div><pre id="t_p1">Write a LinkedIn post for WHO READS IT about TOPIC. The goal is WHAT THEY SHOULD DO OR THINK. Use the facts in FILE NAME only. Match the style of my example in 06_Templates. Before you show me, check every fact against the file and tell me what you could not check.</pre></div></div>
-    <div class="card rv"><h3>Get the bottom line of a long document</h3><div class="copy short"><div class="copy-bar"><span>Summary</span><button data-copy="t_p2">Copy</button></div><pre id="t_p2">Read FILE NAME in 00_Inbox. Give me a two sentence summary, the 5 key points, and a list of actions with who each one is for. Do not add anything that is not in the file.</pre></div></div>
-    <div class="card rv"><h3>Teach Claude something for next time</h3><div class="copy short"><div class="copy-bar"><span>Memory</span><button data-copy="t_p3">Copy</button></div><pre id="t_p3">Remember this: WHAT CLAUDE SHOULD KNOW. Add it to MEMORY.md with today's date.</pre></div></div>
-    <div class="card rv"><h3>Check what Claude knows about you</h3><div class="copy short"><div class="copy-bar"><span>Profile check</span><button data-copy="t_p4">Copy</button></div><pre id="t_p4">Read working-profile.md and MEMORY.md. Tell me in plain words what you know about me and how I work. Do not change anything.</pre></div></div>
-    <div class="card rv"><h3>Check a draft against the brand</h3><div class="copy short"><div class="copy-bar"><span>Brand check</span><button data-copy="t_p6">Copy</button></div><pre id="t_p6">Check FILE NAME against the brand guide in 02_Brand. Give me a table: rule, pass or fail, what to change. Do not change the file.</pre></div></div>
-    <div class="card rv"><h3>Tidy your inbox folder</h3><div class="copy short"><div class="copy-bar"><span>Tidy</span><button data-copy="t_p5">Copy</button></div><pre id="t_p5">Look at every file in 00_Inbox and tell me in plain words what is there. Suggest where each file should go in my Claude folder. Show me the plan and wait for my yes before you move anything. Never delete anything.</pre></div></div>
-    <div class="card rv"><h3>When the answer is not good enough</h3><p>Do not start over. Tell Claude what is wrong, in plain words.</p><div class="copy short"><div class="copy-bar"><span>Fix it</span><button data-copy="t_p7">Copy</button></div><pre id="t_p7">This is not right yet. The problem is WHAT IS WRONG. Ask me up to 3 questions you need answered, then try again.</pre></div></div>
+  <div class="page-head" style="--c:var(--p2)"><div class="kicker"><i style="background:var(--p2)"></i>After setup</div><h1>Ask well, <em>get more.</em></h1><p class="lede">Copy a prompt. Change the words in CAPITALS. Try one on a real task this week.</p></div>
+  <h2 class="sec-title" style="margin-top:8px">The clear prompt recipe</h2>
+  <div class="u2-recipe"><div><div class="n">1</div><b>Files first</b><p>Name the files to read, in order.</p></div><div><div class="n">2</div><b>Numbered tasks</b><p>One job per line.</p></div><div><div class="n">3</div><b>What not to do</b><p>Say what to leave alone.</p></div><div><div class="n">4</div><b>One yes or no question</b><p>Claude ends by asking you.</p></div></div>
+  <div class="rule"><div><b>Safe use.</b> Never paste passwords, bank details or other people's private data into any AI. If you use AI for work, follow your company's rules on what you may share.</div></div>
+  <div class="u2-chips" id="u2chips"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="start" aria-pressed="false">Get started</button><button type="button" data-f="everyday" aria-pressed="false">Every day</button><button type="button" data-f="write" aria-pressed="false">Writing</button><button type="button" data-f="learn" aria-pressed="false">Learning</button></div>
+  <div class="cards" id="u2cards">
+    <div class="card rv" data-f="start"><div class="u2-pt"><span>Claude</span><span>Get started</span></div><h3>The clear prompt recipe, in action</h3><div class="copy short"><div class="copy-bar"><span>Copy prompt</span><button data-copy="c5">Copy</button></div><pre id="c5">Read these files first, in this order:
+1. working-profile.md
+2. The notes in 00_Inbox
+
+Then:
+1. Write 3 short posts that invite WHO READS IT to WHAT YOU ARE INVITING THEM TO.
+2. Use only facts from the notes.
+3. List each fact you used and where you found it.
+
+Do not: invent numbers or quotes, or change any file.
+
+When you finish, ask me one yes or no question about the next step.</pre></div><p class="u2-after">Change the words in capitals. Keep the four parts.</p></div>
+    <div class="card rv" data-f="start"><div class="u2-pt"><span>Any AI</span><span>Get started</span></div><h3>Plan before action</h3><div class="copy short"><div class="copy-bar"><span>Copy prompt</span><button data-copy="c6">Copy</button></div><pre id="c6">Before you write or make anything, give me 3 different approaches, 2 lines each: who it is for, and why it would work. Then wait for me to pick one. Only after I pick, write the full version.</pre></div></div>
+    <div class="card rv" data-f="start"><div class="u2-pt"><span>Claude</span><span>Get started</span></div><h3>Let Claude interview you first</h3><div class="copy short"><div class="copy-bar"><span>Copy prompt</span><button data-copy="c7">Copy</button></div><pre id="c7">I want help with YOUR TASK. Before you start, ask me the questions you need answered to do it well. One question at a time.</pre></div></div>
+    <div class="card rv" data-f="start"><div class="u2-pt"><span>Claude</span><span>Get started</span></div><h3>Turn a task you repeat into a skill</h3><div class="copy short"><div class="copy-bar"><span>Copy prompt</span><button data-copy="c8">Copy</button></div><pre id="c8">I repeat this task often: DESCRIBE THE TASK. Turn it into a reusable skill. First ask me what good looks like and what to avoid, one question at a time. Then write a SKILL.md with: when to use it, the steps, the rules, a quality checklist and one example. Show it to me before you save it.</pre></div></div>
+    <div class="card rv" data-f="write"><div class="u2-pt"><span>Claude</span><span>Writing</span></div><h3>Draft with a source and an example</h3><div class="bad"><span class="lab">Weak</span>Write a post about my new product.</div><div class="good"><span class="lab">Strong</span>Names the reader, the goal, the source and the example. Then asks Claude to check its own work.</div><div class="copy short"><div class="copy-bar"><span>Copy prompt</span><button data-copy="c9">Copy</button></div><pre id="c9">Write a POST, EMAIL OR PAGE for WHO READS IT about TOPIC. The goal is WHAT THEY SHOULD DO OR THINK. Use the facts in FILE NAME only. Match the style of my samples in 02_Brand. Before you show me, check every fact against the file and tell me what you could not check.</pre></div></div>
+    <div class="card rv" data-f="write"><div class="u2-pt"><span>Claude</span><span>Writing</span></div><h3>Make it sound like you</h3><div class="copy short"><div class="copy-bar"><span>Copy prompt</span><button data-copy="c10">Copy</button></div><pre id="c10">Read the samples in 02_Brand. Rewrite the draft below so it sounds like me: same facts, my tone, my kind of words. Then list the 3 biggest changes you made.
+
+DRAFT: PASTE IT HERE</pre></div></div>
+    <div class="card rv" data-f="write"><div class="u2-pt"><span>Any AI</span><span>Writing</span></div><h3>One long piece, many short ones</h3><div class="copy short"><div class="copy-bar"><span>Copy prompt</span><button data-copy="c11">Copy</button></div><pre id="c11">I attached a long piece: an article, a talk or a report. Use only facts from it. Give me: 3 hook options for a post, a 5-slide carousel outline, and a 100-word email. Then list every number you used and where it came from.</pre></div></div>
+    <div class="card rv" data-f="learn"><div class="u2-pt"><span>Any AI</span><span>Learning</span></div><h3>Learn without the webinar</h3><div class="copy short"><div class="copy-bar"><span>Copy prompt</span><button data-copy="c12">Copy</button></div><pre id="c12">Here is a transcript or an article: PASTE IT OR ATTACH IT. Give me the 5 main takeaways, what applies to someone in MY SITUATION, and one small thing to try this week.</pre></div></div>
+    <div class="card rv" data-f="learn"><div class="u2-pt"><span>Claude</span><span>Learning</span></div><h3>Explain it my way</h3><div class="copy short"><div class="copy-bar"><span>Copy prompt</span><button data-copy="c13">Copy</button></div><pre id="c13">Explain TOPIC to me. Read working-profile.md first and explain it the way I take in new things best. Then ask me 2 short questions to check I got it.</pre></div></div>
+    <div class="card rv" data-f="everyday"><div class="u2-pt"><span>Claude</span><span>Every day</span></div><h3>Teach Claude something for next time</h3><div class="copy short"><div class="copy-bar"><span>Copy prompt</span><button data-copy="c14">Copy</button></div><pre id="c14">Remember this: WHAT CLAUDE SHOULD KNOW. Add it to MEMORY.md with today's date.</pre></div></div>
+    <div class="card rv" data-f="everyday"><div class="u2-pt"><span>Claude</span><span>Every day</span></div><h3>Check what Claude knows about you</h3><div class="copy short"><div class="copy-bar"><span>Copy prompt</span><button data-copy="c15">Copy</button></div><pre id="c15">Read working-profile.md and MEMORY.md. Tell me in plain words what you know about me and how I like to work. Do not change anything.</pre></div></div>
+    <div class="card rv" data-f="everyday"><div class="u2-pt"><span>Claude</span><span>Every day</span></div><h3>Tidy your inbox folder</h3><div class="copy short"><div class="copy-bar"><span>Copy prompt</span><button data-copy="c16">Copy</button></div><pre id="c16">Look at every file in 00_Inbox and tell me in plain words what is there. Suggest where each file should go in my Claude folder. Show me the plan and wait for my yes before you move anything. Never delete anything.</pre></div></div>
+    <div class="card rv" data-f="everyday"><div class="u2-pt"><span>Any AI</span><span>Every day</span></div><h3>When the answer is not good enough</h3><div class="copy short"><div class="copy-bar"><span>Copy prompt</span><button data-copy="c17">Copy</button></div><pre id="c17">This is not right yet. The problem is WHAT IS WRONG. Ask me up to 3 questions you need answered, then try again.</pre></div><p class="u2-after">Do not start over. Say what is wrong, in plain words.</p></div>
   </div>
 </div>
 </main>
@@ -582,35 +732,42 @@ If no date is known, use [unknown] instead.
 <main class="tab" data-tab="skills" hidden style="--c:var(--sk)">
 <div class="wrap">
   <div class="page-head"><div class="kicker"><i style="background:var(--sk)"></i>Optional · do this after a few real tasks</div><h1>Skills: explain a job <em>once.</em></h1><p class="lede">A skill is a saved routine. You explain a job one time. After that you ask for it by name, and Claude does it the same way every time.</p></div>
-  <div class="cards"><div class="card"><h3>When is a skill worth it?</h3><p>When you have done the same job three times. A weekly report, a brand check, a summary of every long document. For a one-time job, a normal prompt is enough.</p></div></div>
+  <div class="cards"><div class="card"><h3>When is a skill worth it?</h3><p>When you have done the same job three times. A weekly summary, a check before you post, a rewrite in your voice. For a one-time job, a normal prompt is enough.</p></div></div>
 
   <h2 class="sec-title">How to add a skill</h2>
   <div class="three"><div><div class="n">1</div><b>Download the zip</b><p>Click Download on a skill below. Do not unzip it. Keep a copy in your <code>04_Skills</code> folder.</p></div><div><div class="n">2</div><b>Upload it in Claude</b><p>Click <b>Customize</b>, then <b>Skills</b>, then <b>+</b>, then <b>Create skill</b>, then <b>Upload a skill</b>. Choose the zip.</p></div><div><div class="n">3</div><b>Try it</b><p>Paste the "Try it" prompt. If Claude uses the skill, you are done.</p></div></div>
-  <div class="rule"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffb224" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><div><b>Upload blocked, or the menu looks different?</b> Open "No download? Let Claude build it" on the skill and paste that prompt. Claude builds the same skill for you.</div></div>
+  <div class="rule"><div><b>No Skills menu, or the upload fails?</b> Skills need code execution switched on: look in <b>Settings</b>, then <b>Capabilities</b>. Menus change between versions. Still stuck? Open "No download? Let Claude build it" on a skill and paste that prompt instead.</div></div>
 
   <h2 class="sec-title">Four skills that work right away</h2>
   <div class="cards">
-    <div class="card skill rv"><span class="name">brand-check</span><h3>Brand check</h3><p>Version 2.0. A strict check of the look, the words and AI-sounding copy. It reports first, then asks before it makes an on-brand version.</p>
-      <div class="dl"><div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg></div><div class="t"><b>brand-check.zip</b><span>Works with your own brand guide</span></div><a class="btn c" href="downloads/skills/brand-check.zip" download>Download</a></div>
-      <div class="copy short"><div class="copy-bar"><span>Try it</span><button data-copy="s1t">Copy</button></div><pre id="s1t">Brand check FILE NAME. It is an organic LinkedIn post.</pre></div>
-      <details><summary>No download? Let Claude build it</summary><div class="copy short"><div class="copy-bar"><span>Build prompt</span><button data-copy="s1b">Copy</button></div><pre id="s1b">Build me a reusable skill called "brand-check". When I give it a post, slide, document or design, it reads 02_Brand/brand-guide.md in my Claude folder and checks the piece against it: logo, colors, fonts, layout and imagery. It first asks if the piece is an organic post, a paid ad or an internal document. It returns a table (rule, pass or fail, what it saw, what to change) and the top 3 fixes first. It uses only the guide, never invents a rule, and ends with one line: Checked / Could not check / Open questions. Trigger phrases: "brand check", "is this on brand". Show me the skill before you save it.</pre></div></details></div>
+    <div class="card skill rv"><span class="name">brand-check</span><h3>Brand check</h3><p>A strict check of a post, slide, document or design against your own brand guide, AI-sounding copy included. It reports first, then asks before it makes a fixed version.</p>
+      <div class="dl"><div class="ico"></div><div class="t"><b>brand-check.zip</b><span>Reads the brand guide or style notes in your 02_Brand folder</span></div><a class="btn c" href="downloads/skills/brand-check.zip" download>Download</a></div>
+      <div class="copy short"><div class="copy-bar"><span>Try it</span><button data-copy="c19">Copy</button></div><pre id="c19">Brand check FILE NAME. It is a social post.</pre></div>
+      <details><summary>No download? Let Claude build it</summary><div class="copy short"><div class="copy-bar"><span>Build prompt</span><button data-copy="c18">Copy</button></div><pre id="c18">Build me a reusable skill called "brand-check". When I give it a post, slide, document or design, it reads the brand guide or style notes in 02_Brand and checks the piece against them: logo, colors, fonts, layout, images and tone. It also flags copy that sounds machine-written. It returns a table (rule, pass or fail, what it saw, what to change) with the top 3 fixes first. It never invents a rule and never changes the file without my yes. Trigger phrases: "brand check", "is this on brand". Show me the skill before you save it.</pre></div></details></div>
+
 
     <div class="card skill rv"><span class="name">quick-brief</span><h3>Quick brief</h3><p>Turns a long document, a transcript or messy notes into a two sentence bottom line, 5 key points and a list of actions.</p>
-      <div class="dl"><div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg></div><div class="t"><b>quick-brief.zip</b><span>Works on any document</span></div><a class="btn c" href="downloads/skills/quick-brief.zip" download>Download</a></div>
-      <div class="copy short"><div class="copy-bar"><span>Try it</span><button data-copy="s2t">Copy</button></div><pre id="s2t">Quick brief FILE NAME in 00_Inbox.</pre></div>
-      <details><summary>No download? Let Claude build it</summary><div class="copy short"><div class="copy-bar"><span>Build prompt</span><button data-copy="s2b">Copy</button></div><pre id="s2b">Build me a reusable skill called "quick-brief". When I give it a long document, a transcript or messy notes, it returns: a two sentence bottom line, the 5 key points, a list of actions with who each one is for, and anything that is not clear. It uses only what is in the document and keeps every number exactly as written. Trigger phrases: "quick brief", "summarize this", "break this down". Show me the skill before you save it.</pre></div></details></div>
+      <div class="dl"><div class="ico"></div><div class="t"><b>quick-brief.zip</b><span>Works on any document</span></div><a class="btn c" href="downloads/skills/quick-brief.zip" download>Download</a></div>
+      <div class="copy short"><div class="copy-bar"><span>Try it</span><button data-copy="c21">Copy</button></div><pre id="c21">Quick brief FILE NAME in 00_Inbox.</pre></div>
+      <details><summary>No download? Let Claude build it</summary><div class="copy short"><div class="copy-bar"><span>Build prompt</span><button data-copy="c20">Copy</button></div><pre id="c20">Build me a reusable skill called "quick-brief". When I give it a long document, a transcript or messy notes, it returns: a two sentence bottom line, the 5 key points, a list of actions with who each one is for, and anything that is not clear. It uses only what is in the document and keeps every number exactly as written. Trigger phrases: "quick brief", "summarize this", "break this down". Show me the skill before you save it.</pre></div></details></div>
+
 
     <div class="card skill rv"><span class="name">plain-rewrite</span><h3>Plain rewrite</h3><p>Rewrites a draft so it reads like a person wrote it. Short, plain and factual. Every fact stays. The hype goes.</p>
-      <div class="dl"><div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg></div><div class="t"><b>plain-rewrite.zip</b><span>For emails, posts, announcements and scripts</span></div><a class="btn c" href="downloads/skills/plain-rewrite.zip" download>Download</a></div>
-      <div class="copy short"><div class="copy-bar"><span>Try it</span><button data-copy="s3t">Copy</button></div><pre id="s3t">Make this plain: PASTE YOUR DRAFT HERE</pre></div></div>
+      <div class="dl"><div class="ico"></div><div class="t"><b>plain-rewrite.zip</b><span>For emails, posts, announcements and scripts</span></div><a class="btn c" href="downloads/skills/plain-rewrite.zip" download>Download</a></div>
+      <div class="copy short"><div class="copy-bar"><span>Try it</span><button data-copy="c22">Copy</button></div><pre id="c22">Make this plain: PASTE YOUR DRAFT HERE</pre></div>
+      </div>
 
-    <div class="card skill rv"><span class="name">fresh-angles</span><h3>Fresh angles</h3><p>Refuses the obvious first idea. Gives you non-obvious angles for a post, an ad, a campaign or a hook.</p>
-      <div class="dl"><div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg></div><div class="t"><b>fresh-angles.zip</b><span>For brainstorming</span></div><a class="btn c" href="downloads/skills/fresh-angles.zip" download>Download</a></div>
-      <div class="copy short"><div class="copy-bar"><span>Try it</span><button data-copy="s5t">Copy</button></div><pre id="s5t">Give me angles on TOPIC for WHO READS IT.</pre></div></div>
 
+    <div class="card skill rv"><span class="name">fresh-angles</span><h3>Fresh angles</h3><p>Throws away the obvious first ideas. Gives you angles for a post, an ad, a campaign or a hook that are not the ones everyone has.</p>
+      <div class="dl"><div class="ico"></div><div class="t"><b>fresh-angles.zip</b><span>For brainstorming</span></div><a class="btn c" href="downloads/skills/fresh-angles.zip" download>Download</a></div>
+      <div class="copy short"><div class="copy-bar"><span>Try it</span><button data-copy="c23">Copy</button></div><pre id="c23">Give me angles on TOPIC for WHO READS IT.</pre></div>
+      </div>
+
+  </div>
+  <div class="cards">
     <div class="card rv"><h3>Make your own skill</h3><p>Finished a job you will do again? Paste this in the same chat, right after the job.</p>
-      <div class="copy short"><div class="copy-bar"><span>Turn this job into a skill</span><button data-copy="s4">Copy</button></div><pre id="s4">We just did a job I will do again. Turn what we just did into a reusable skill. Ask me for a short name and for the words I will use to ask for it. Show me the skill in plain words before you save it.</pre></div>
-      <p style="color:var(--muted);margin:0">More team skills will come later, after everyone is comfortable with the basics.</p></div>
+      <div class="copy short"><div class="copy-bar"><span>Turn this job into a skill</span><button data-copy="s_own">Copy</button></div><pre id="s_own">We just did a job I will do again. Turn what we just did into a reusable skill. Ask me for a short name and for the words I will use to ask for it. Show me the skill in plain words before you save it.</pre></div>
+      <p style="color:var(--mut);margin:0">More on skills, and on agents, in <a href="AI-Bootcamp-Advanced.html">Skills and agents</a>.</p></div>
   </div>
 </div>
 </main>
@@ -618,24 +775,25 @@ If no date is known, use [unknown] instead.
 <!-- ============ HELP ============ -->
 <main class="tab" data-tab="help" hidden>
 <div class="wrap">
-  <div class="page-head" style="--c:var(--p1)"><div class="kicker"><i style="background:var(--p1)"></i>Stuck for more than 5 minutes? Stop. Do not guess.</div><h1>If you get <em>stuck.</em></h1><p class="lede">Find what happened on the left. Do what it says on the right. If it is not here, paste a screenshot into Claude and ask what to do.</p></div>
+  <div class="page-head" style="--c:var(--p1)"><div class="kicker"><i style="background:var(--p1)"></i>Stuck for more than 5 minutes? Stop. Do not guess.</div><h1>If you get <em>stuck.</em></h1><p class="lede">Find what happened on the left. Do what it says on the right. Not here? Paste a screenshot into Claude and ask what to do.</p></div>
   <div class="fix">
-    <div><b>The laptop will not let me install Claude</b><span>Claude needs the desktop app to work with your files. Download it again from claude.com/download and check that your computer allows new apps.</span></div>
-    <div><b>I do not see a Cowork button</b><span>That is fine. Chat and Cowork are now one. Just type your task in a normal chat.</span></div>
-    <div><b>I cannot find Manual or Use a folder</b><span>Menus change between versions. Paste a screenshot into Claude and ask where it is.</span></div>
+    <div><b>I cannot install the Claude app</b><span>On a work laptop, ask your IT team. On your own computer, download it again from <code>claude.com/download</code> and pick the right one for Mac or Windows.</span></div>
+    <div><b>I cannot find the model name or the folder option</b><span>Menus change between versions. Take a screenshot, paste it into a Claude chat and ask where it is.</span></div>
+    <div><b>Claude asks to allow folder access or changes</b><span>Click <b>Allow</b>. It is normal. See step 2C.</span></div>
+    <div><b>There is no folder option in my project</b><span>Working with a folder on your computer needs the desktop app and a paid plan. On the free plan, do the interview in a normal chat.</span></div>
+    <div><b>I do not use any other AI</b><span>Skip the briefing. In step 3B type <code>interview</code> when Claude asks.</span></div>
     <div><b>Claude asks many questions at once</b><span>Type: <code>One question at a time, please.</code></span></div>
-    <div><b>Claude says it has no access to my folder</b><span>Open the project and check the Claude folder shows under Folder. If not, click Use a folder again.</span></div>
+    <div><b>Claude says it has no access to my folder</b><span>Open the project and check your Claude folder is connected. If not, add it again.</span></div>
     <div><b>Claude cannot find a file</b><span>Tell it the folder: <code>It is in 00_Inbox.</code></span></div>
-    <div><b>Claude cannot see a file that is in another app</b><span>Download the file and put it in 00_Inbox. Or connect the app under Customize, then Connectors.</span></div>
-    <div><b>The Download button does nothing</b><span>The files are in the <code>downloads</code> folder next to this page.</span></div>
+    <div><b>The Download button does nothing</b><span>Use <b>Download the kit</b> at the top of the page. The skills are inside, in <code>downloads/skills</code>.</span></div>
     <div><b>Claude gets something wrong about me</b><span>Type the correction, then: <code>Remember this.</code></span></div>
-    <div><b>Claude wrote a number or a claim I do not recognise</b><span>Ask: <code>Where did that come from?</code> If it has no source, remove it.</span></div>
-    <div><b>Claude made something that looks off brand</b><span>Type: <code>Read the brand guide in 02_Brand and fix what does not follow it.</code></span></div>
+    <div><b>Claude wrote a number or a fact I do not recognise</b><span>Ask: <code>Where did that come from?</code> If it has no source, take it out.</span></div>
+    <div><b>Claude does not sound like me</b><span>Put 2 or 3 things you wrote in <code>02_Brand</code>. Then: <code>Read my samples in 02_Brand and try again.</code></span></div>
   </div>
 </div>
 </main>
 
-<div class="wrap"><footer><span>Made by @itsarisouss, with Claude. Next: <a href="AI-Bootcamp.html"><b>the AI Bootcamp</b></a>, thirteen one-minute lessons on how this works. Then <a href="Tips-and-Tricks.html"><b>tips and tricks</b></a> and <a href="AI-Bootcamp-Advanced.html"><b>skills and agents</b></a>. Ready for more? <a href="Claude-Code.html"><b>Claude Code</b></a>.</span><button class="btn ghost" id="reset" style="padding:9px 16px;font-size:.85rem">Clear my ticks</button></footer></div>
+<div class="wrap"><footer><span>Made by @itsarisouss, with Claude. Next: <a href="AI-Bootcamp.html"><b>the basics</b></a>, short lessons on how this works. Then <a href="Tips-and-Tricks.html"><b>tips and tricks</b></a>, <a href="AI-Bootcamp-Advanced.html"><b>skills and agents</b></a> and <a href="Claude-Code.html"><b>Claude Code</b></a>.</span><button class="btn ghost" id="reset" style="padding:9px 16px;font-size:.85rem">Clear my ticks</button></footer></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -662,7 +820,7 @@ function play(){seq.forEach(function(el){el.classList.remove('on')});seq.forEach
 if(reduce){seq.forEach(function(el){el.classList.add('on')})}else{play();setInterval(play,500+seq.length*650+4500)}
 
 /* progress */
-var steps=$$('.step[data-id]'),KEY='claude-cowork-setup-v3',saved={},toastT;
+var steps=$$('.step[data-id]'),KEY='kit-setup-v5',saved={},toastT;
 try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
 function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},2600)}
 function paint(){var c=0;steps.forEach(function(s){var i=$('input',s);if(i.checked)c++;s.classList.toggle('done',i.checked)});
@@ -687,13 +845,13 @@ $$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
   var el=document.getElementById(b.getAttribute('data-copy')),txt=el.textContent,o=b.getAttribute('data-label')||b.textContent;b.setAttribute('data-label',o);
   function done(){b.textContent='Copied. Now paste it.';b.classList.add('ok');clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=o;b.classList.remove('ok')},2200)}
   function execCopy(){var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0';document.body.appendChild(ta);ta.focus();ta.select();try{ta.setSelectionRange(0,ta.value.length)}catch(e){}var ok=false;try{ok=document.execCommand('copy')}catch(e){ok=false}document.body.removeChild(ta);return ok}
-  function manual(){var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected. Press Ctrl+C';b.classList.remove('ok');clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=o},4500)}
+  function manual(){var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected. Press Ctrl+C or Cmd+C';b.classList.remove('ok');clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=o},4500)}
   if(execCopy()){done();return}
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,manual)}else{manual()}}catch(e){manual()}
 })});
 
 /* collapse, navigator, continue */
-steps.forEach(function(s){s.id='s-'+s.dataset.id;$('h3',s).addEventListener('click',function(){if(s.classList.contains('done')||s.classList.contains('wait'))s.classList.toggle('open')})});
+steps.forEach(function(s){s.id='s-'+s.dataset.id;$('.step-top',s).addEventListener('click',function(){if(s.classList.contains('done')||s.classList.contains('wait')){s.classList.toggle('open');sxLabel(s)}})});
 var side=document.createElement('nav');side.className='side';side.setAttribute('aria-label','Steps');
 $$('.part').forEach(function(p){var h=document.createElement('h4');h.textContent=p.dataset.part+'. '+$('.part-head h2',p).textContent;h.className='sh'+p.dataset.part;side.appendChild(h);
   $$('.step',p).forEach(function(s){var b=document.createElement('button');b.innerHTML='<i></i><span></span>';$('span',b).textContent=$('h3',s).textContent;b.dataset.for=s.id;b.addEventListener('click',function(){goTo(s)});side.appendChild(b)})});
@@ -712,8 +870,51 @@ steps.forEach(function(s){$('input',s).addEventListener('change',function(){s.cl
 $('#reset').addEventListener('click',function(){setTimeout(syncNav,0)});$$('#themes button').forEach(function(b){b.addEventListener('click',function(){setTimeout(syncNav,0)})});
 syncNav();sideVis();
 
+/* ===== sample 2 Dec: open bar, done button, progress dropdown ===== */
+var ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+var NXT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+function sxLabel(s){var b=$('.sx-open',s);if(b){$('span',b).textContent=s.classList.contains('open')?'Close step':'Open step';b.setAttribute('aria-expanded',s.classList.contains('open'))}}
+function sxAll(){steps.forEach(sxLabel)}
+steps.forEach(function(s,k){
+  var top=$('.step-top',s);
+  var ok=document.createElement('span');ok.className='sx-ok';ok.innerHTML='<i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i>Done';top.appendChild(ok);
+  var ob=document.createElement('button');ob.type='button';ob.className='sx-open';ob.innerHTML='<span>Open step</span>'+ARW;top.appendChild(ob);
+  var end=document.createElement('div');end.className='sx-end';
+  var last=k===steps.length-1;
+  end.innerHTML='<button type="button" class="btn sx-next">'+(last?'Done, all set':'Done, next step')+' '+NXT+'</button><span class="sx-donetxt">You marked this step done.</span><button type="button" class="sx-undo">Not done yet</button>';
+  s.appendChild(end);
+  var inp=$('input',s);
+  $('.sx-next',end).addEventListener('click',function(){
+    inp.checked=true;inp.dispatchEvent(new Event('change'));
+    var nx=steps.slice(k+1).filter(function(x){return !$('input',x).checked})[0]||firstOpen();
+    if(nx){if(nx.classList.contains('wait'))nx.classList.add('open');sxAll();goTo(nx)}else{sxAll();goTo($('#finish'))}
+  });
+  $('.sx-undo',end).addEventListener('click',function(){inp.checked=false;inp.dispatchEvent(new Event('change'));sxAll();goTo(s)});
+});
+sxAll();
+
+var pgBtn=$('.pg-btn'),pgPanel=$('#pgPanel');
+function pgSet(open){pgPanel.hidden=!open;pgBtn.setAttribute('aria-expanded',open)}
+function pgNums(){$$('.part').forEach(function(p){var all=$$('.step',p),d=all.filter(function(s){return $('input',s).checked}).length;var e=$('[data-pgn="'+p.dataset.part+'"]');if(e)e.textContent=d+' of '+all.length})}
+pgBtn.addEventListener('click',function(e){e.stopPropagation();pgSet(pgPanel.hidden)});
+pgPanel.addEventListener('click',function(e){e.stopPropagation()});
+document.addEventListener('click',function(){pgSet(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')pgSet(false)});
+$('.pg-go').addEventListener('click',function(){pgSet(false);show('setup',true);var n=firstOpen();goTo(n||$('#finish'))});
+steps.forEach(function(s){$('input',s).addEventListener('change',function(){pgNums();sxAll()})});
+$('#reset').addEventListener('click',function(){setTimeout(function(){pgNums();sxAll()},0)});
+pgNums();
+
 /* open on hash */
 var h=(location.hash||'').slice(1);if(/^p[1-4]$/.test(h)){show('setup',true)}else if(h){show(h,true)}
+})();
+</script>
+<script>
+(function(){
+var bs=[].slice.call(document.querySelectorAll('#u2chips button')),cs=[].slice.call(document.querySelectorAll('#u2cards [data-f]'));
+bs.forEach(function(b){b.addEventListener('click',function(){var f=b.getAttribute('data-f');
+  bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  cs.forEach(function(c){c.hidden=!(f==='all'||c.getAttribute('data-f')===f);if(!c.hidden)c.classList.add('in')})})});
 })();
 </script>
 </body></html>

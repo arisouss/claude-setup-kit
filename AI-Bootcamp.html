@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" data-look="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Bootcamp: the basics</title>
+<title>The basics: how Claude works</title>
 <script>document.documentElement.className='js'</script>
 <style>
 /* Same calm look as the setup page. One accent. The animation is the star. */
@@ -84,7 +84,7 @@ h1 em{font-style:normal;background:linear-gradient(transparent 64%,var(--acc) 64
 .counter b{font-size:5.4cqw;color:var(--ink);font-variant-numeric:tabular-nums}
 .venn{position:relative;height:30cqw;width:74cqw;margin:1cqw auto 0}
 .venn div{position:absolute;top:0;width:44cqw;height:30cqw;border-radius:50%;display:grid;place-items:center;font-size:2.8cqw;font-weight:800;color:var(--ink);text-align:center;line-height:1.2}
-.venn .l{left:0;background:rgba(229,38,43,.30);padding-right:16cqw}
+.venn .l{left:0;background:rgba(50,200,255,.45);padding-right:16cqw}
 .venn .r{right:0;background:rgba(47,125,50,.28);padding-left:16cqw}
 .venn .mid{left:50%;translate:-50% 0;width:20cqw;background:none;font-size:2.2cqw;font-weight:700;color:var(--text)}
 .venn .gap{left:-1cqw;top:auto;bottom:-3cqw;width:auto;height:auto;border-radius:1.4cqw;background:var(--badtint);border:.3cqw solid var(--bad);color:var(--bad);font-size:2.4cqw;padding:.8cqw 2cqw;white-space:nowrap}
@@ -114,7 +114,7 @@ h1 em{font-style:normal;background:linear-gradient(transparent 64%,var(--acc) 64
 .segs i b{display:block;height:100%;width:0;background:var(--ink)}
 
 /* bottom line, game, try */
-.bl{background:var(--tint);border:1px solid #e6c9c4;border-radius:14px;padding:22px 24px}
+.bl{background:var(--tint);border:1px solid #f1cdc8;border-radius:14px;padding:22px 24px}
 .bl ul{margin:0;padding-left:22px}.bl li{margin:8px 0;color:var(--ink)}
 .game{border:1px solid var(--bd);border-radius:14px;padding:24px;background:#efeadf}
 .game .q{font-size:1.5rem;font-weight:800;color:var(--ink);line-height:1.3;margin-bottom:18px}
@@ -170,17 +170,339 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc-ink);outline-of
 .opts button.right{border-color:var(--ok);background:var(--oktint);color:var(--ok)}
 .monobox{font:2.7cqw/1.7 var(--mono);background:#fff;border:1px solid var(--bd);border-radius:2cqw;padding:2.2cqw 3.2cqw;color:var(--ink);width:72%}
 .col.bad{background:var(--badtint);border-color:#e3bfb2}
+
+/* 2 Dec release: top bar fits a 390 px phone */
+@media (max-width:560px){.top-in{gap:8px;padding:10px 12px}.top .logo span{display:none}.top .prog{font-size:.75rem}.top a{padding:5px 9px;font-size:.78rem}.top a[style]{margin-left:0!important}.top .links{gap:6px}}
+/* ===== lesson look sample (2 Dec): dark card, caps kicker, big caps headline, one plain line ===== */
+.film.ls{container-type:inline-size;border-color:#262626;background:#0b0b0b}
+.ls .stage{background:radial-gradient(120% 95% at 50% 0%,#262626 0%,#141414 55%,#0a0a0a 100%);color:#fff}
+.ls .scene{display:flex;flex-direction:column;padding:5cqw 6cqw 4.5cqw;transition:opacity .45s ease,visibility 0s linear .45s}
+.ls .scene.on{transition:opacity .2s ease,visibility 0s}
+.ls-txt{flex:none;height:20cqw}
+.ls-k{font:700 1.75cqw/1.3 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.ls-h{margin-top:1.2cqw;font:800 5.6cqw/1.06 var(--font);letter-spacing:-.01em;text-transform:uppercase;color:#fff}
+.ls-h em{font-style:normal;color:var(--acc)}
+.ls-p{margin-top:1.5cqw;font:500 2.7cqw/1.35 var(--font);color:#d0d0d0}
+.ls-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.ls-w>i{display:inline-block;font-style:normal}
+.ls .ls-w>i.a{opacity:1;transform:translateY(110%);transition:none}
+.ls .ls-w>i.a.in{transform:none;transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+.ls .scene:not(.on) .ls-w>i.a.in{transform:translateY(-110%);transition:transform .4s cubic-bezier(.6,0,.8,.4)}
+.ls .ls-t.a{transform:translateY(1.6cqw);filter:blur(.5cqw);transition:none}
+.ls .ls-t.a.in{opacity:1;transform:none;filter:none;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.9,.2,1),filter .5s ease}
+.ls .scene:not(.on) .ls-t.a.in{opacity:0;transform:translateY(-1.6cqw);filter:blur(.5cqw);transition:opacity .35s,transform .4s,filter .35s}
+.ls-vis{flex:1;min-height:0;position:relative;margin-top:2cqw}
+/* poster, end card, controls */
+.ls .poster,.ls .endcard{background:rgba(8,8,8,.88)}
+.ls-post{width:100%;padding:0 8cqw;text-align:left}
+.ls-post .ls-h{font-size:7cqw;margin:1.2cqw 0 3.6cqw}
+.ls .playbig{background:var(--acc);color:var(--ink)}
+.ls .playbig::before{border-left-color:var(--ink)}
+.ls .poster p,.ls .endcard p{color:#9a9a9a}
+.ls .ctrl{background:#121212;border-top:1px solid #262626}
+.ls .ctrl button{background:#1d1d1d;color:#fff;border-color:#3a3a3a}
+.ls .ctrl button:hover{border-color:#fff}
+.ls .ctrl .pp{background:var(--acc);color:var(--ink);border-color:var(--acc)}
+.ls .segs i{background:#333}
+.ls .segs i b{background:var(--acc)}
+.ls button:focus-visible{outline-color:var(--acc)}
+/* 7A: the dial */
+.ls-row{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6cqw}
+.ls-dialw{width:44cqw;flex:none}
+.ls-dial{display:block;width:100%;height:auto;overflow:visible}
+.ls-trk{fill:none;stroke:#2e2e2e;stroke-width:14;stroke-linecap:round}
+.ls-fill{fill:none;stroke:var(--acc);stroke-width:14;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:var(--f0)}
+.ls .ls-fill.a{opacity:1;transform:none;transition:none}
+.ls .ls-fill.a.in{stroke-dashoffset:var(--f1);transition:stroke-dashoffset var(--d,2.4s) cubic-bezier(.5,0,.2,1)}
+.ls-ndl{transform-box:view-box;transform-origin:100px 104px;transform:rotate(var(--r0))}
+.ls-ndl line{stroke:#fff;stroke-width:6;stroke-linecap:round}
+.ls-ndl circle{fill:#fff}
+.ls .ls-ndl.a{opacity:1;transform:rotate(var(--r0));transition:none}
+.ls .ls-ndl.a.in{transform:rotate(var(--r1));transition:transform var(--d,2.4s) cubic-bezier(.5,0,.2,1)}
+.ls-dial text{font:700 8.5px var(--font);letter-spacing:.12em;fill:#8a8a8a}
+.ls-dial text.ls-mid{fill:#fff}
+.ls .ls-dial text.a{opacity:1;transform:none;transition:fill .4s}
+.ls .ls-dial text.a.in{fill:var(--acc)}
+.ls-dot{fill:#0a0a0a;stroke:#fff;stroke-width:3}
+.ls .ls-dot.a{transform-box:fill-box;transform-origin:center}
+.ls-ans{flex:none;width:30cqw;background:#161616;border:1px solid #2c2c2c;border-radius:1cqw;padding:2.2cqw 2.4cqw 2cqw;position:relative}
+.ls-ans h5{margin:0 0 1.6cqw;font:700 1.6cqw var(--font);letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a}
+.ls-ln{height:1.6cqw;border-radius:.8cqw;background:#ececec;margin:0 0 1.1cqw}
+.ls-ln.t{background:#3a3a3a}
+.ls .ls-ln.a{opacity:1;transform:scaleX(0);transform-origin:0 50%;transition:none}
+.ls .ls-ln.a.in{transform:none;transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+.ls-time{display:flex;align-items:center;gap:1.2cqw;margin-top:2cqw;font:700 1.6cqw var(--font);color:#8a8a8a;letter-spacing:.12em;text-transform:uppercase}
+.ls-time i{flex:1;height:1.2cqw;border-radius:1cqw;background:#2a2a2a;overflow:hidden;display:block}
+.ls-time b{display:block;height:100%;width:var(--t0);background:#8a8a8a}
+.ls .ls-time.a{opacity:1;transform:none;transition:none}
+.ls .ls-time.a.in b{width:var(--t1);transition:width var(--d,2.4s) cubic-bezier(.5,0,.2,1)}
+.ls-q{position:absolute;right:-2cqw;top:-2cqw;width:5cqw;height:5cqw;border-radius:50%;background:var(--acc);color:var(--ink);font:800 3cqw var(--font);display:grid;place-items:center}
+/* 7B: the real screen, redrawn and zoomed */
+.ls-scr{position:absolute;inset:0;background:#f3f3f1;border-radius:1.2cqw;overflow:hidden;display:flex;align-items:center;box-shadow:0 0 0 1px #2a2a2a,0 2cqw 5cqw rgba(0,0,0,.45)}
+.ls-cv{position:relative;flex:none;width:88cqw;height:31cqw;transform-origin:0 0}
+.ls .ls-cv.a{opacity:1;transform:none;transition:none}
+.ls .ls-cv.a.in,.ls .ls-cv.z{transform:translate(-54.6cqw,-14.25cqw) scale(1.7)}
+.ls .ls-cv.a.in{transition:transform 1.4s cubic-bezier(.6,0,.2,1)}
+.ls-box{position:absolute;left:4cqw;top:4cqw;width:80cqw;height:24cqw;background:#fff;border:.25cqw solid #d9d9d6;border-radius:2.6cqw;box-shadow:0 1cqw 3cqw rgba(0,0,0,.08);color:var(--ink)}
+.ls-ph{position:absolute;left:3cqw;top:3cqw;font-size:2.6cqw;line-height:1.3;color:#8d8d8a;transition:opacity .6s}
+.ls .ls-cv.a.in .ls-ph,.ls .ls-cv.z .ls-ph{opacity:0}
+.ls-ic{position:absolute;top:17cqw;width:5cqw;height:5cqw;border-radius:1.4cqw;display:grid;place-items:center;color:#3d3d3a}
+.ls-ic svg{width:2.8cqw;height:2.8cqw}
+.ls-plus{left:2.5cqw;border:.25cqw solid #d9d9d6}
+.ls-mic{left:67cqw}
+.ls-send{left:73.5cqw;background:var(--ink);color:#fff}
+.ls-chip{position:absolute;left:41.5cqw;top:17cqw;width:25cqw;height:5cqw;border-radius:1.4cqw;display:flex;align-items:center;justify-content:center;gap:.7cqw;font:600 2.2cqw var(--font);color:var(--ink);white-space:nowrap}
+.ls-chip span{color:#77736a;font-weight:500}
+.ls-chip span.ls-m{color:var(--ink);font-weight:600}
+.ls-chip svg{width:2cqw;height:2cqw;color:#77736a}
+.ls-ring{position:absolute;inset:-.5cqw;border-radius:1.8cqw;box-shadow:0 0 0 .5cqw var(--acc),0 0 2.4cqw .8cqw rgba(50,200,255,.6);background:rgba(50,200,255,.12)}
+.ls-menu{position:absolute;left:45cqw;top:9cqw;width:26cqw;background:#fff;border:.2cqw solid #d9d9d6;border-radius:1.6cqw;box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.18);padding:.6cqw;transform-origin:50% 100%;color:var(--ink)}
+.ls-it{display:flex;align-items:center;justify-content:space-between;height:4cqw;padding:0 1.2cqw;border-radius:1cqw;font-size:1.9cqw;line-height:1;position:relative}
+.ls-it svg{width:1.9cqw;height:1.9cqw;display:block}
+.ls-sep{height:.15cqw;background:#e6e6e3;margin:.5cqw .6cqw}
+.ls-hl{position:absolute;inset:0;border-radius:1cqw;background:#fbeceb;box-shadow:inset 0 0 0 .25cqw var(--acc);z-index:0}
+.ls-it>*:not(.ls-hl){position:relative;z-index:1}
+.ls-val{font-weight:800;font-size:1.7cqw;color:#77736a;padding:.3cqw 1.2cqw;border-radius:9cqw}
+.ls-val.on{background:var(--acc);color:var(--ink)}
+.ls-cur{position:absolute;left:0;top:0;width:3.2cqw;height:3.2cqw;z-index:4;transform:translate(var(--x0),var(--y0));pointer-events:none}
+.ls-cur svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 .6cqw #e5262b) drop-shadow(0 0 .2cqw #e5262b)}
+.ls-cur::before{content:"";position:absolute;left:-1.5cqw;top:-1.5cqw;width:3cqw;height:3cqw;border-radius:50%;background:rgba(50,200,255,.35);animation:ef-glow 1.4s ease-in-out infinite}
+.ls .ls-cur.a{opacity:1;transition:none;transform:translate(var(--x0),var(--y0))}
+.ls .ls-cur.a.in{transform:translate(var(--x1),var(--y1));transition:transform var(--d,1.1s) cubic-bezier(.5,0,.2,1)}
+.ls-clk{position:absolute;width:5cqw;height:5cqw;margin:-2.5cqw 0 0 -2.5cqw;border-radius:50%;border:.4cqw solid var(--acc);z-index:3;pointer-events:none}
+.ls .ls-clk.a{opacity:0;transform:scale(.3);transition:none}
+.ls .ls-clk.a.in{animation:ef-rip .7s ease-out forwards}
+/* 10: the code card */
+.ls-files{position:absolute;inset:0;display:flex;align-items:center;gap:3cqw}
+.ls-file{display:flex;align-items:center;gap:1.4cqw;background:#161616;border:1px solid #2e2e2e;border-radius:1cqw;padding:2cqw 2.6cqw;font:600 2.6cqw var(--mono);color:#fff}
+.ls-file b{color:var(--acc);font-weight:600}
+.ls-file svg{width:3cqw;height:3cqw;color:#8a8a8a;flex:none}
+.ls-code{position:absolute;left:0;right:0;top:50%;translate:0 -50%;background:#1b1b1b;border:1px solid #2c2c2c;border-radius:1cqw;padding:0 1.2cqw 1.2cqw}
+.ls-tab{font:500 1.8cqw/1 var(--font);color:#9a9a9a;padding:1.6cqw 1.4cqw 1.4cqw}
+.ls-body{position:relative;background:#0f0f0f;border-radius:.8cqw;padding:2.2cqw 2.8cqw;font:500 2.6cqw/1.8 var(--mono);letter-spacing:.04em;color:#ededed;overflow:hidden}
+.ls-l{position:relative;white-space:pre;min-height:1.8em}
+.ls-mk{color:var(--acc);font-weight:700}
+.ls .ls-mk.a{transform:none;transition:opacity .15s}
+.ls-car{display:inline-block;width:.5em;height:1.05em;vertical-align:-.15em;background:var(--acc);margin-left:.08em;animation:ls-blink 1s steps(1) infinite}
+.ls .ls-car.a{transform:none;transition:none}
+.ls-l:has(+ .ls-l .ls-mk.in) .ls-car{display:none}
+.ls-tag{position:absolute;right:0;top:50%;translate:0 -50%;font:800 1.5cqw/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:var(--acc);border-radius:.5cqw;padding:.6cqw 1cqw}
+.ls-add{color:var(--acc)}
+.ls-scan{position:absolute;left:0;right:0;top:-40%;height:40%;background:linear-gradient(transparent,rgba(50,200,255,.22),transparent);pointer-events:none}
+.ls .ls-scan.a{opacity:1;transform:none;transition:none}
+.ls .ls-scan.a.in{animation:ls-scan 1.5s cubic-bezier(.5,0,.5,1) forwards}
+@keyframes ls-blink{50%{opacity:0}}
+@keyframes ls-scan{from{top:-40%}to{top:100%}}
+/* narrow screens: taller card, bigger type */
+@container (max-width:560px){
+  .ls .stage{aspect-ratio:4/5}
+  .ls .scene{padding:6cqw 6cqw 6cqw}
+  .ls-txt{height:42cqw}
+  .ls-k{font-size:3.3cqw}
+  .ls-h{font-size:8.8cqw;margin-top:2cqw}
+  .ls-p{font-size:4.6cqw;margin-top:2.4cqw}
+  .ls-vis{margin-top:3cqw}
+  .ls-post .ls-h{font-size:10cqw}
+  .ls .playbig{font-size:4.4cqw}
+  .ls .poster p,.ls .endcard p{font-size:3.6cqw}
+  .ls-row{gap:4cqw}
+  .ls-dialw{width:46cqw}
+  .ls-ans{width:38cqw;padding:3cqw 3cqw 2.6cqw}
+  .ls-ans h5{font-size:2.6cqw;margin-bottom:2.4cqw}
+  .ls-ln{height:2.4cqw;margin-bottom:1.7cqw}
+  .ls-time{font-size:2.6cqw;margin-top:2.6cqw}
+  .ls-time i{height:1.8cqw}
+  .ls-q{width:7cqw;height:7cqw;font-size:4.2cqw}
+  .ls-dial text{font-size:10px}
+  .ls-files{flex-direction:column;align-items:flex-start;justify-content:center;gap:3.4cqw}
+  .ls-file{font-size:4.6cqw;padding:3cqw 4cqw;gap:2.4cqw}
+  .ls-file svg{width:5cqw;height:5cqw}
+  .ls-code{padding:0 2cqw 2cqw}
+  .ls-tab{font-size:3.4cqw;padding:2.6cqw 2cqw 2.2cqw}
+  .ls-body{font-size:3.9cqw;letter-spacing:0;padding:3.4cqw 3.2cqw}
+  .ls-tag{font-size:2.5cqw;padding:.9cqw 1.4cqw}
+}
+/* ===== lesson kit (2 Dec rollout): reusable moving pictures for the dark lesson look ===== */
+@keyframes ls-glow{0%,100%{transform:scale(.8);opacity:.9}50%{transform:scale(1.25);opacity:.35}}
+@keyframes ls-rip{0%{opacity:.95;transform:scale(.3)}100%{opacity:0;transform:scale(1.5)}}
+.ls-txt{height:21cqw}
+.ls-l{white-space:pre-wrap}
+.ls-cur::before{animation-name:ls-glow}
+.ls .ls-clk.a.in{animation-name:ls-rip}
+.ls-ctr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.ls-note{position:absolute;right:0;top:-1.5cqw;font:600 1.5cqw var(--font);letter-spacing:.12em;text-transform:uppercase;color:#6f6f6f}
+/* chips */
+.ls-chips{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:2cqw}
+.ls-c{position:relative;display:inline-flex;align-items:center;gap:1cqw;font:700 3cqw/1.2 var(--font);color:#fff;background:#161616;border:1px solid #333;border-radius:1cqw;padding:1.5cqw 2.6cqw;white-space:nowrap}
+.ls-c.hl{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+.ls-c.dim{color:#8a8a8a}
+.ls-c.x::after{content:"";position:absolute;left:6%;right:6%;top:50%;height:.4cqw;background:#ff6b4a;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s ease .6s}
+.ls-c.x.in::after{transform:none}
+.ls .ls-c.x:not(.in)::after{transition:none}
+.ls-c.mono{font-family:var(--mono);font-weight:600}
+.ls-to{font:800 4cqw var(--font);color:#5a5a5a}
+/* split word into tokens */
+.ls-split{display:flex;gap:0;transition:gap .8s cubic-bezier(.2,.9,.2,1)}
+.ls-split.in{gap:1.6cqw}
+.ls .ls-split.a{opacity:1;transform:none}
+.ls-split span{font:700 4.6cqw/1 var(--mono);color:#fff;background:#161616;border:1px solid #333;padding:1.6cqw 1.4cqw;transition:background .5s,color .5s,border-radius .5s}
+.ls-split.in span:nth-child(odd){background:var(--acc);color:var(--ink);border-color:var(--acc)}
+.ls-split.in span{border-radius:1cqw}
+/* tiles */
+.ls-tiles{position:absolute;inset:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2cqw;align-content:center}
+.ls-tile{background:#161616;border:1px solid #2c2c2c;border-radius:1cqw;padding:2.4cqw 2.2cqw;min-width:0}
+.ls-tile i{width:4.6cqw;height:4.6cqw;border-radius:50%;background:var(--acc);color:var(--ink);font:800 2.4cqw var(--font);display:grid;place-items:center;font-style:normal;margin-bottom:1.6cqw}
+.ls-tile i.no{background:#2a2a2a;color:#ff6b4a}
+.ls-tile i.q{background:#2a2a2a;color:#fff}
+.ls-tile b{display:block;font-size:2.6cqw;line-height:1.2;color:#fff}
+.ls-tile small{display:block;margin-top:.8cqw;font-size:1.9cqw;line-height:1.3;color:#9a9a9a}
+.ls-tile.hl{border-color:var(--acc);box-shadow:0 0 0 .2cqw var(--acc),0 0 3cqw rgba(50,200,255,.25)}
+/* flow */
+.ls-flow{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:1.2cqw}
+.ls-node{flex:1 1 0;max-width:27cqw;background:#161616;border:1px solid #2c2c2c;border-radius:1cqw;padding:2.2cqw 1.8cqw;text-align:center}
+.ls-node b{display:block;font-size:2.5cqw;line-height:1.2;color:#fff}
+.ls-node small{display:block;margin-top:.7cqw;font-size:1.8cqw;line-height:1.3;color:#9a9a9a}
+.ls-node.hl{border-color:var(--acc);box-shadow:0 0 0 .2cqw var(--acc),0 0 3cqw rgba(50,200,255,.25)}
+.ls-arr{flex:none;width:5cqw;display:grid;place-items:center}
+.ls-arr i{display:block;position:relative;width:4.2cqw;height:.45cqw;background:var(--acc)}
+.ls-arr i::after{content:"";position:absolute;right:-.4cqw;top:50%;translate:0 -50%;border-left:1.4cqw solid var(--acc);border-top:1cqw solid transparent;border-bottom:1cqw solid transparent}
+.ls .ls-arr.a{transform:scaleX(.2);transform-origin:0 50%}
+.ls .ls-arr.a.in{transform:none}
+/* compare */
+.ls-cmp{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:3cqw;align-content:center}
+.ls-col{background:#161616;border:1px solid #2c2c2c;border-radius:1cqw;padding:2.4cqw 2.6cqw}
+.ls-col.hl{border-color:var(--acc);box-shadow:0 0 0 .2cqw var(--acc),0 0 3cqw rgba(50,200,255,.2)}
+.ls-col h4{margin:0 0 1.6cqw;font:800 2.8cqw/1.2 var(--font);color:#fff;text-transform:uppercase;letter-spacing:.02em}
+.ls-col p{display:flex;align-items:center;gap:1.2cqw;margin:0 0 1cqw;font-size:2.4cqw;line-height:1.3;color:#d6d6d6;font-weight:600}
+.ls-col p i{flex:none;width:3cqw;height:3cqw;border-radius:50%;display:grid;place-items:center;font:800 1.7cqw var(--font);font-style:normal}
+.ls-col p i.ok{background:var(--acc);color:var(--ink)}
+.ls-col p i.no{background:#2a2a2a;color:#ff6b4a}
+.ls-col p i.dot{background:#2a2a2a;color:#9a9a9a}
+/* bars */
+.ls-bars{position:absolute;inset:0;display:grid;gap:2.2cqw;align-content:center}
+.ls-bars h6{margin:0 0 .4cqw;font:700 2.6cqw var(--mono);color:#fff}
+.ls-bar{display:grid;grid-template-columns:30cqw 1fr;align-items:center;gap:2cqw;font:700 2.4cqw/1.2 var(--font);color:#d6d6d6}
+.ls-bar i{display:block;height:3.2cqw;border-radius:1.6cqw;background:#222;overflow:hidden}
+.ls-bar i b{display:block;height:100%;width:0;background:#8a8a8a;border-radius:1.6cqw;transition:width 1s cubic-bezier(.2,.9,.2,1)}
+.ls-bar.hl i b{background:var(--acc)}
+.ls-bar.hl{color:#fff}
+.ls .ls-bar.a{transform:none}
+.ls .ls-bar.a.in i b{width:var(--w)}
+.ls .ls-bar.a:not(.in) i b{transition:none}
+/* sizes */
+.ls-sizes{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:5cqw;padding-bottom:1cqw}
+.ls-sz{text-align:center;font:800 2.5cqw/1.2 var(--font);color:#fff}
+.ls-sz i{display:block;margin:0 auto 1.4cqw;border-radius:50%;background:#1c1c1c;border:.45cqw solid #fff;width:var(--s);height:var(--s);transition:background .4s,border-color .4s,box-shadow .4s}
+.ls-sz small{display:block;font-weight:600;font-size:1.8cqw;color:#9a9a9a;margin-top:.4cqw}
+.ls-sz.hl i{background:var(--acc);border-color:var(--acc);box-shadow:0 0 3cqw rgba(50,200,255,.35)}
+/* overlap circles */
+.ls-ov{position:absolute;inset:0}
+.ls-ov div{position:absolute;top:50%;width:30cqw;height:30cqw;margin-top:-15cqw;border-radius:50%;display:flex;align-items:center;font:800 2.5cqw/1.2 var(--font);color:#fff;text-transform:uppercase;letter-spacing:.04em;transition:transform 1.4s cubic-bezier(.5,0,.2,1)}
+.ls-ov .l{left:calc(50% - 26cqw);background:rgba(50,200,255,.32);border:.3cqw solid var(--acc);padding-left:3.4cqw;transform:translateX(-6cqw)}
+.ls-ov .r{left:calc(50% - 4cqw);background:rgba(255,255,255,.08);border:.3cqw solid #cfcfcf;justify-content:flex-end;padding-right:4cqw;transform:translateX(6cqw)}
+.ls .ls-ov div.a{opacity:1}
+.ls .ls-ov div.a.in{transform:none}
+.ls .ls-ov div.a:not(.in){transition:none}
+.ls-ov span.ls-c{position:absolute;left:50%;bottom:0;translate:-50% 0;font-size:2.1cqw;padding:1cqw 1.8cqw}
+/* chat */
+.ls-chat{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:1.8cqw}
+.ls-b{max-width:72%;padding:1.8cqw 2.4cqw;border-radius:1.6cqw;font-size:2.5cqw;line-height:1.4;color:#fff}
+.ls-b.me{align-self:flex-end;background:#2a2a2a;border-bottom-right-radius:.4cqw}
+.ls-b.ai{align-self:flex-start;background:#161616;border:1px solid #2c2c2c;border-bottom-left-radius:.4cqw;min-width:30%}
+.ls-b.ai::before{content:"Claude";display:block;font:800 1.5cqw var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:.6cqw}
+/* note card (a document with lines) */
+.ls-doc{position:relative;width:46cqw;background:#161616;border:1px solid #2c2c2c;border-radius:1cqw;padding:2.4cqw 2.6cqw 2.2cqw}
+.ls-doc h5{margin:0 0 1.8cqw;font:700 2cqw var(--mono);color:#fff}
+.ls-btn{display:inline-block;margin:0 0 1.8cqw;font:800 1.9cqw var(--font);letter-spacing:.08em;text-transform:uppercase;color:#fff;border:1px solid #444;border-radius:.8cqw;padding:1cqw 1.8cqw;position:relative;transition:background .3s,color .3s,border-color .3s}
+.ls .ls-btn.a{opacity:1;transform:none}
+.ls-btn.in{background:var(--acc);color:var(--ink);border-color:var(--acc)}
+.ls-btn.in::after,.ls-pill.in::after{opacity:0;content:"";position:absolute;left:50%;top:50%;width:7cqw;height:7cqw;margin:-3.5cqw 0 0 -3.5cqw;border-radius:50%;border:.4cqw solid var(--acc);animation:ls-rip .7s ease-out forwards;pointer-events:none}
+.ls-q.ok{font-size:2.6cqw}
+.ls-alert{display:flex;align-items:center;gap:2.6cqw;background:#161616;border:1px solid #2c2c2c;border-radius:1cqw;padding:3cqw 3.6cqw;font:700 3cqw/1.3 var(--font);color:#fff;max-width:70cqw}
+.ls-alert i{flex:none;width:6cqw;height:6cqw;border-radius:50%;background:#ff6b4a;color:#0a0a0a;display:grid;place-items:center;font:900 3.6cqw var(--font);font-style:normal}
+/* click path */
+.ls-path{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:1.6cqw 1.2cqw}
+.ls-pill{position:relative;font:700 2.6cqw/1.2 var(--font);color:#fff;background:#161616;border:1px solid #3a3a3a;border-radius:1cqw;padding:1.6cqw 2.4cqw;white-space:nowrap;transition:background .3s,color .3s,border-color .3s,box-shadow .3s}
+.ls .ls-pill.a{opacity:1;transform:none}
+.ls-pill.in{background:var(--acc);color:var(--ink);border-color:var(--acc);box-shadow:0 0 3cqw rgba(50,200,255,.35)}
+.ls-sep2{font:800 3cqw var(--font);color:#5a5a5a}
+/* many small squares, a few light up */
+.ls-many{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,4.4cqw);grid-auto-rows:4.4cqw;gap:1.4cqw;justify-content:center;align-content:center}
+.ls-many i{display:block;border-radius:.8cqw;background:#1d1d1d;border:1px solid #2c2c2c;transition:background .35s,border-color .35s,box-shadow .35s}
+.ls .ls-many i.a{opacity:1;transform:none}
+.ls-many i.in{background:var(--acc);border-color:var(--acc);box-shadow:0 0 2cqw rgba(50,200,255,.4)}
+/* chat history that gets reread */
+.ls-stack{position:relative;width:56cqw;margin:0 auto;display:flex;flex-direction:column;gap:1.1cqw;padding:2cqw;background:#121212;border:1px solid #2c2c2c;border-radius:1cqw;overflow:hidden}
+.ls-sb{height:2.6cqw;border-radius:1.3cqw;background:#3a3a3a}
+.ls-sb.me{align-self:flex-end;background:#5a5a5a}
+.ls .ls-sb.a{transform:scaleX(.2);transform-origin:0 50%}
+.ls .ls-sb.me.a{transform-origin:100% 50%}
+.ls .ls-sb.a.in{transform:none}
+.ls-stack .ls-scan{height:30%}
+.ls .ls-stack .ls-scan.a.in{animation:ls-scan 1.3s cubic-bezier(.5,0,.5,1) 3}
+/* screen beat inside a longer lesson: canvas starts unzoomed */
+.ls-tag.plain{background:#2a2a2a;color:#fff}
+/* narrow screens */
+@container (max-width:560px){
+  .ls-txt{height:44cqw}
+  .ls-c{font-size:4.6cqw;padding:2.2cqw 3.6cqw}
+  .ls-to{font-size:6cqw}
+  .ls-split span{font-size:6.4cqw;padding:2.4cqw 1.8cqw}
+  .ls-tiles{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr;gap:2.6cqw}
+  .ls-tile{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:3.4cqw;padding:3cqw 3.4cqw}
+  .ls-tile i{grid-row:span 2;width:7.4cqw;height:7.4cqw;font-size:3.8cqw;margin:0}
+  .ls-tile b{font-size:4.4cqw}
+  .ls-tile small{font-size:3.3cqw;margin-top:.4cqw}
+  .ls-flow{flex-direction:column;gap:1.6cqw}
+  .ls-node{flex:none;width:76cqw;max-width:none;padding:2.8cqw 3cqw}
+  .ls-node b{font-size:4.3cqw}
+  .ls-node small{font-size:3.2cqw}
+  .ls-arr{width:auto;height:4.6cqw}
+  .ls-arr i{width:4.6cqw;transform:rotate(90deg)}
+  .ls .ls-arr.a{transform:scaleY(.2);transform-origin:50% 0}
+  .ls .ls-arr.a.in{transform:none}
+  .ls-cmp{gap:3cqw}
+  .ls-col{padding:3.2cqw 3cqw}
+  .ls-col h4{font-size:4.2cqw;margin-bottom:2.6cqw}
+  .ls-col p{font-size:3.7cqw;gap:2cqw;margin-bottom:2cqw}
+  .ls-col p i{width:5cqw;height:5cqw;font-size:2.8cqw}
+  .ls-bars{gap:3.6cqw}
+  .ls-bars h6{font-size:4.2cqw}
+  .ls-bar{grid-template-columns:1fr;gap:1.4cqw;font-size:4cqw}
+  .ls-bar i{height:4.6cqw}
+  .ls-note{font-size:2.6cqw;top:-3cqw}
+  .ls-sizes{gap:4cqw}
+  .ls-sz{font-size:4cqw}
+  .ls-sz small{font-size:3cqw}
+  .ls-ov div{width:46cqw;height:46cqw;margin-top:-23cqw;font-size:3.8cqw}
+  .ls-ov .l{left:calc(50% - 42cqw);padding-left:5cqw}
+  .ls-ov .r{left:calc(50% - 4cqw);padding-right:5cqw}
+  .ls-ov span.ls-c{font-size:3.6cqw;bottom:-1cqw}
+  .ls-b{max-width:86%;font-size:4.1cqw;padding:2.8cqw 3.4cqw;border-radius:2.6cqw}
+  .ls-b.ai::before{font-size:2.6cqw}
+  .ls-chat{gap:3cqw}
+  .ls-doc{width:80cqw;padding:3.6cqw}
+  .ls-doc h5{font-size:3.6cqw}
+  .ls-btn{font-size:3.4cqw;padding:1.8cqw 3cqw}
+  .ls-alert{font-size:5cqw;gap:4cqw;padding:5cqw;max-width:none}
+  .ls-alert i{width:10cqw;height:10cqw;font-size:6cqw}
+  .ls-pill{font-size:4.4cqw;padding:2.4cqw 3.4cqw}
+  .ls-sep2{font-size:5cqw}
+  .ls-path{gap:2.4cqw 2cqw}
+  .ls-many{grid-template-columns:repeat(8,7cqw);grid-auto-rows:7cqw;gap:2cqw}
+  .ls-stack{width:80cqw;gap:2cqw;padding:3.4cqw}
+  .ls-sb{height:4.2cqw}
+  .ls-body.tight{font-size:3.3cqw;line-height:1.55}
+}
+.ls-body.tight{font-size:2.2cqw;line-height:1.55;padding-top:1.6cqw;padding-bottom:1.6cqw}
+.ls-body.tight .ls-l{min-height:1.55em}
+.ls .ls-cur.ls-c2.a:not(.in){opacity:0}
+.ls .ls-cur.ls-c1:has(~ .ls-c2.in){opacity:0}
+.ls-pg{display:inline-flex;align-items:center;gap:1.2cqw}
+@container (max-width:560px){.ls-pg{gap:2cqw}}
+@container (max-width:560px){.ls-body.tight{font-size:3.3cqw;line-height:1.5;padding:2.6cqw 3cqw}}
+
 </style><style>
-/* personal look: black, white, one red accent */
-:root{--paper:#f1efea;--card:#fbfaf7;--bd:#dcd8cf;--acc:#e5262b;--acc-ink:#b3151a;--tint:#f6e7e4;--code:#e9e6de}
-.part-head,.dl,.bl,.get,.finish{border-color:#e6c9c4!important}
-.lesson .n,.part-head .num,.idea .n,.three .n,.three3 i,.logo i{color:#fff}
-.fbox.hl,.fbox.hl small,.three3 div.hl,.three3 div.hl b,.three3 div.hl small,.door.hl,.pile div.hl,.words span.new.in,.bigq{color:#fff}
-.three3 div.hl i{background:#fff;color:#141413}
-.dl .ico svg{stroke:#fff}
-.field.hl{box-shadow:0 0 0 3px #f6e7e4}
-</style>
-<style>
 .sitenav{background:#141413;color:#fff}
 .sitenav-in{max-width:980px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}
 .sitenav .brand{font:800 .9rem var(--font);white-space:nowrap;margin-right:14px;padding:14px 0;color:#fff;text-decoration:none}
@@ -192,9 +514,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc-ink);outline-of
 .top .links,.top-in>a{display:none!important}
 @media print{.sitenav{display:none}}
 </style>
+<style>/* kit: white text on the red buttons */.playbig,.ctrl .pp,.ls .ls-c.hl{color:#fff!important}</style>
 <meta name="description" content="Free one-minute lessons on the basics of Claude: how it works, how to give it your files, which model to pick and how to ask well.">
 <link rel="canonical" href="https://arisouss.github.io/claude-setup-kit/AI-Bootcamp.html">
-<script type="application/ld+json" id="kit-data">{"@context": "https://schema.org", "name": "How this thing actually works.", "description": "Free one-minute lessons on the basics of Claude: how it works, how to give it your files, which model to pick and how to ask well.", "url": "https://arisouss.github.io/claude-setup-kit/AI-Bootcamp.html", "inLanguage": "en", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Ari", "url": "https://arisouss.github.io/"}, "publisher": {"@type": "Person", "name": "Ari", "url": "https://arisouss.github.io/"}, "isPartOf": {"@type": "WebSite", "name": "Claude Setup Kit", "url": "https://arisouss.github.io/claude-setup-kit/"}, "@type": "LearningResource", "learningResourceType": "lesson", "educationalLevel": "beginner", "hasPart": [{"@type": "LearningResource", "name": "What is Claude, really?"}, {"@type": "LearningResource", "name": "What is a prompt?"}, {"@type": "LearningResource", "name": "One Claude: it talks and it works"}, {"@type": "LearningResource", "name": "The app or the browser?"}, {"@type": "LearningResource", "name": "ChatGPT and Codex"}, {"@type": "LearningResource", "name": "Small, medium and large models"}, {"@type": "LearningResource", "name": "The effort dial"}, {"@type": "LearningResource", "name": "What is a token?"}, {"@type": "LearningResource", "name": "Limits"}, {"@type": "LearningResource", "name": "What is a .md file?"}, {"@type": "LearningResource", "name": "What an API is"}, {"@type": "LearningResource", "name": "Connectors and MCP"}, {"@type": "LearningResource", "name": "Which tool when"}]}</script>
+<script type="application/ld+json" id="kit-data">{"@context": "https://schema.org", "name": "How this thing actually works.", "description": "Free one-minute lessons on the basics of Claude: how it works, how to give it your files, which model to pick and how to ask well.", "url": "https://arisouss.github.io/claude-setup-kit/AI-Bootcamp.html", "inLanguage": "en", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Ari", "url": "https://arisouss.github.io/"}, "publisher": {"@type": "Person", "name": "Ari", "url": "https://arisouss.github.io/"}, "isPartOf": {"@type": "WebSite", "name": "Claude Setup Kit", "url": "https://arisouss.github.io/claude-setup-kit/"}, "@type": "LearningResource", "learningResourceType": "lesson", "educationalLevel": "beginner", "hasPart": [{"@type": "LearningResource", "name": "What is Claude, really?"}, {"@type": "LearningResource", "name": "What is a prompt?"}, {"@type": "LearningResource", "name": "One Claude: it talks and it works"}, {"@type": "LearningResource", "name": "The app or the browser?"}, {"@type": "LearningResource", "name": "Small, medium and large models"}, {"@type": "LearningResource", "name": "The effort dial"}, {"@type": "LearningResource", "name": "What is a token?"}, {"@type": "LearningResource", "name": "Limits"}, {"@type": "LearningResource", "name": "What is a .md file?"}, {"@type": "LearningResource", "name": "How Claude remembers"}, {"@type": "LearningResource", "name": "Connectors"}, {"@type": "LearningResource", "name": "Which AI when"}]}</script>
 <style id="look">
 /* the look: warm paper, white cards, one red accent used very little */
 html[data-look]{--acc:#e5262b;--acc-ink:#b3151a;--tint:#fbeceb;--wash:#f8e9da;--accbd:#f1cdc8;
@@ -246,450 +569,259 @@ html[data-look] .tree{background:#faf8f3}
 </head><body>
 <nav class="sitenav" aria-label="Kit pages"><div class="sitenav-in"><a class="tabl homel" href="https://arisouss.github.io/">&larr; Home</a><a class="brand" href="Claude-Cowork-Setup.html">Claude Setup Kit <span>@itsarisouss</span></a><a class="tabl" href="Claude-Cowork-Setup.html">1 Setup</a><a class="tabl cur" href="AI-Bootcamp.html">2 The basics</a><a class="tabl" href="Tips-and-Tricks.html">3 Tips</a><a class="tabl" href="AI-Bootcamp-Advanced.html">4 Skills and agents</a><a class="tabl" href="Claude-Code.html">5 Claude Code</a><a class="tabl dlall" href="claude-setup-kit.zip" download>Download the kit</a></div></nav>
 
-
 <div class="top"><div class="top-in">
-  <div class="logo"><i></i><span>AI Bootcamp</span></div>
-  <span class="prog" id="prog">0 of 13 lessons</span>
+  <div class="logo"><i></i><span>The basics</span></div>
+  <span class="prog" id="prog">0 of 12 lessons</span>
   <a href="Claude-Cowork-Setup.html">Setup page</a><a href="Tips-and-Tricks.html" style="margin-left:8px">Tips</a><a href="AI-Bootcamp-Advanced.html" style="margin-left:8px">Level 2</a>
 </div></div>
 
 <div class="wrap">
 <header class="hero">
-  <div class="kicker">AI Bootcamp · the basics</div>
+  <div class="kicker">The Claude setup kit · the basics</div>
   <h1>How this thing <em>actually works.</em></h1>
-  <p class="lede">Thirteen short lessons. Each one is a one-minute animation, a quick check, and one small thing to try. No lectures. Watch one with your coffee.</p>
+  <p class="lede">Twelve short lessons. Each one is a short animation, a quick check and one small thing to try. No lectures. Watch one with your coffee.</p>
 </header>
 
-<!-- ============ LESSON 1 ============ -->
-<section class="lesson" id="l1" data-id="l1">
-  <div class="lesson-top"><div class="n">1</div><div><h2>What is Claude, really?</h2><div class="tease">It answers in two seconds. So where does the answer come from?</div></div><span class="state">1 min</span></div>
+<section class="lesson" id="l1" data-id="l1" data-len="20 sec">
+  <div class="lesson-top"><div class="n">1</div><div><h2>What is Claude, really?</h2><div class="tease">It answers in two seconds. So where does the answer come from?</div></div><span class="state">20 sec</span></div>
   <div class="lesson-body">
-
-    <div class="film" id="film1">
-      <div class="stage" tabindex="0" aria-label="Lesson 1 animation. Press space to play or pause.">
-
-        <div class="scene" data-dur="7.5">
-          <div class="tagline">Start here</div>
-          <div class="bubble me a" data-at="0.3">What is our strongest message for new customers?</div>
-          <div class="bubble ai a" data-at="1.5"><span data-type="Here are three strong messages, with a headline for each..." data-at="1.7" data-cps="34"></span></div>
-          <div class="clear"></div>
-          <div class="bigq a pop" data-at="4.6">Where did that come from?</div>
-          <div class="capline"><span>You ask. It answers in two seconds. It did not look anything up.</span></div>
-        </div>
-
-        <div class="scene" data-dur="8.5">
-          <div class="tagline">The problem</div>
-          <div class="search a" data-at="0.3"><i></i>customer quote about our product</div>
-          <div class="quote a" data-at="1.8"><q>It cut our lead time by 43%.</q><small>Jane D., VP Operations</small><div class="stamp a pop" data-at="4.4">Nobody said this</div></div>
-          <div class="capline"><span>We use it like a search engine. But it can hand you a quote that nobody ever said.</span></div>
-        </div>
-
-        <div class="scene" data-dur="9">
-          <div class="tagline">How it works</div><div class="note">illustration</div>
-          <div class="sentence a" data-at="0.3">The cat sat on the <span class="blank a" data-at="5.6">mat</span></div>
-          <div class="bars">
-            <div class="bar win a" data-at="2.0" style="--w:62%"><span>mat</span><i><b></b></i><span>62%</span></div>
-            <div class="bar a" data-at="2.5" style="--w:21%"><span>sofa</span><i><b></b></i><span>21%</span></div>
-            <div class="bar a" data-at="3.0" style="--w:2%"><span>moon</span><i><b></b></i><span>2%</span></div>
-          </div>
-          <div class="capline"><span>It learned from a huge amount of text. And it learned one trick: guess the next word.</span></div>
-        </div>
-
-        <div class="scene" data-dur="8.5">
-          <div class="tagline">How it works</div>
-          <div class="words">
-            <span class="a" data-at="0.3">We</span><span class="a new" data-at="0.9">make</span><span class="a new" data-at="1.5">parts</span><span class="a new" data-at="2.1">that</span><span class="a new" data-at="2.7">fly,</span><span class="a new" data-at="3.3">drive</span><span class="a new" data-at="3.9">and</span><span class="a new" data-at="4.5">heal.</span>
-          </div>
-          <div class="counter a" data-at="5.0">one guess at a time, about <b data-count="9" data-at="5.2" data-len="1.6">1,000,000,000</b> times</div>
-          <div class="capline"><span>Guess a word. Add it. Guess again. Do that fast enough and it looks like thinking.</span></div>
-        </div>
-
-        <div class="scene" data-dur="8.5">
-          <div class="tagline">Why it goes wrong</div>
-          <div class="venn">
-            <div class="l a" data-at="0.4">What sounds right</div>
-            <div class="r a" data-at="1.4">What is right</div>
-            <div class="mid a" data-at="2.6">usually the same</div>
-            <div class="gap a pop" data-at="4.6">sometimes only this</div>
-          </div>
-          <div class="capline"><span>It gives you what sounds right. Usually that is also what is right. Not always.</span></div>
-        </div>
-
-        <div class="scene" data-dur="9">
-          <div class="tagline">What you can do</div>
-          <div class="three3">
-            <div class="a" data-at="0.5"><i>1</i><b>Give it your facts</b><small>Your files, your brand, your numbers.</small></div>
-            <div class="a" data-at="2.3"><i>2</i><b>Show it what good looks like</b><small>One real example beats ten adjectives.</small></div>
-            <div class="a" data-at="4.1"><i>3</i><b>Make it check its work</b><small>"Tell me what you could not check."</small></div>
-          </div>
-          <div class="capline"><span>So you are not helpless. Three things are in your hands.</span></div>
-        </div>
-
-        <div class="scene" data-dur="7.5">
-          <div class="tagline">Next lesson</div>
-          <div class="bigtext a" data-at="0.4">The words you type<br><em>have a name.</em></div>
-          <div class="capline"><span>Next: what a prompt is, and why four words are not enough.</span></div>
-        </div>
-
-        <div class="poster"><div><button class="playbig" type="button">Play lesson 1</button><p>One minute. No sound needed.</p></div></div>
-        <div class="endcard" hidden><div><b>That is the whole idea.</b><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div>
-      </div>
+    <div class="film ls" id="film1">
+      <div class="stage" tabindex="0" aria-label="Lesson 1 animation, 20 seconds: It did not look it up. It guesses the next word. Sounds right. Not always right.. Your three moves. Press space to play or pause."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 1/4 · Start here</div><div class="ls-h" data-at="0.3">It did not look it up</div></div><div class="ls-vis"><div class="ls-chat"><div class="ls-b me a" data-at="0.80">Give me a name for my bakery.</div><div class="ls-b ai a" data-at="1.70"><span data-type="Here are five warm, simple names..." data-at="1.90" data-cps="34"></span></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 2/4 · The idea</div><div class="ls-h" data-at="0.3">It guesses the next word</div></div><div class="ls-vis"><div class="ls-bars"><span class="ls-note">Illustration</span><h6 class="a" data-at="0.50">Have a nice ...</h6><div class="ls-bar a hl" data-at="0.90" style="--w:86%"><span>day</span><i><b></b></i></div><div class="ls-bar a" data-at="1.40" style="--w:30%"><span>weekend</span><i><b></b></i></div><div class="ls-bar a" data-at="1.90" style="--w:3%"><span>volcano</span><i><b></b></i></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 3/4 · How it works</div><div class="ls-h" data-at="0.3">Sounds right. Not always right.</div></div><div class="ls-vis"><div class="ls-ov"><div class="l a" data-at="0.6">Sounds right</div><div class="r a" data-at="0.6">Is right</div><span class="ls-c a pop" data-at="2.4">Usually the same</span></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 4/4 · Your move</div><div class="ls-h" data-at="0.3">Your three moves</div></div><div class="ls-vis"><div class="ls-tiles"><div class="ls-tile a" data-at="0.90"><i>1</i><b>Your facts</b></div><div class="ls-tile a" data-at="1.35"><i>2</i><b>An example</b></div><div class="ls-tile a" data-at="1.80"><i>3</i><b>A check</b></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">Lesson 1 · 20 sec</div><div class="ls-h">What is Claude, really?</div><button class="playbig" type="button">Play lesson 1</button><p>No sound needed.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">That is the idea.</div><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div></div>
       <div class="ctrl"><button class="pp" type="button">Play</button><button class="back hideS" type="button">Back</button><div class="segs"></div><button class="next" type="button">Next</button></div>
     </div>
-
     <div class="label">The bottom line</div>
-    <div class="bl"><ul>
-      <li><b>Claude does not look things up. It writes the most likely next word.</b></li>
-      <li>That is why it writes so well, and why it can be wrong and still sound sure.</li>
-      <li>Your job: give it your facts, show it an example, and make it check its work.</li>
-    </ul></div>
-
+    <div class="bl"><ul><li><b>Claude does not look things up. It writes the most likely next word, again and again.</b></li><li>That is why it writes so well, and why it can be wrong and still sound sure.</li><li>Your job: give it your facts, show it an example, and ask it to check its work.</li></ul></div>
     <div class="label">Try it: you be the model</div>
     <div class="game" id="game1" data-game="l1"></div>
-
     <div class="label">One thing to try in Claude today</div>
     <p>Paste this in any chat. Read what it says about itself.</p>
-    <div class="copy"><div class="copy-bar"><span>Ask Claude how it works</span><button data-copy="l1p">Copy</button></div><pre id="l1p">In 3 short sentences, explain how you produce an answer. Then give me 2 kinds of questions where I should always double check what you tell me.</pre></div>
-
+    <div class="copy"><div class="copy-bar"><span>Ask Claude how it works</span><button data-copy="l1p">Copy</button></div><pre id="l1p">In 3 short sentences, explain how you come up with an answer. Then give me 2 kinds of questions where I should always double check what you tell me.</pre></div>
     <div class="finishrow"><button class="btn" type="button" data-done="l1">I get it. Mark lesson 1 done</button></div>
   </div>
 </section>
 
-<section class="lesson" id="l2" data-id="l2">
-  <div class="lesson-top"><div class="n">2</div><div><h2>What is a prompt?</h2><div class="tease">Four words in, a bland answer out. It is not Claude&#x27;s fault.</div></div><span class="state">1 min</span></div>
+<section class="lesson" id="l2" data-id="l2" data-len="20 sec">
+  <div class="lesson-top"><div class="n">2</div><div><h2>What is a prompt?</h2><div class="tease">Four words in, a bland answer out. It is not Claude's fault.</div></div><span class="state">20 sec</span></div>
   <div class="lesson-body">
-    <div class="film" id="film2">
-      <div class="stage" tabindex="0" aria-label="Lesson 2 animation. Press space to play or pause.">
-        <div class="scene" data-dur="8.5"><div class="tagline">Start here</div><div class="bubble me a" data-at="0.3">LinkedIn post about our new product</div><div class="bubble ai a" data-at="1.5"><span data-type="Excited to announce our game-changing new product!" data-at="1.7" data-cps="34"></span></div><div class="clear"></div><div class="bigq a pop" data-at="4.4">Sounds like everyone else.</div><div class="capline"><span>Four words in. A post that any company could have written comes out. That is not Claude&#x27;s fault.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">The idea</div><div class="bigtext a" data-at="0.4">A prompt is<br><em>a brief, not a search.</em></div><div class="capline"><span>What you type is called a prompt. Think of it as a brief for a smart new colleague who knows nothing about your work.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">How it works</div><div class="three3" style="grid-template-columns:repeat(4,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Who it is for</b><small>The reader.</small></div><div class="a" data-at="1.85"><i>2</i><b>What you want</b><small>The job and the format.</small></div><div class="a" data-at="3.3"><i>3</i><b>Why</b><small>The goal behind it.</small></div><div class="a" data-at="4.75"><i>4</i><b>What good looks like</b><small>An example.</small></div></div><div class="capline"><span>A good brief has four parts: who it is for, what you want, why, and what good looks like.</span></div></div>
-        <div class="scene" data-dur="9.5"><div class="tagline">See the difference</div><div class="cmp"><div class="col bad a" data-at="0.3"><h4>Weak</h4><p class="a" data-at="0.9">Write a post about our product.</p></div><div class="col good a" data-at="0.3"><h4>Strong</h4><p class="a" data-at="1.25">For busy owners of small shops.</p><p class="a" data-at="2.75">Goal: they download the guide.</p><p class="a" data-at="4.25">Use only the facts in this file.</p><p class="a" data-at="5.75">Match my example post.</p></div></div><div class="capline"><span>Same request, two briefs. The second takes 20 seconds longer to write.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">From the makers</div><div class="three3" style="grid-template-columns:repeat(3,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Say what to do</b><small>Not only what to avoid.</small></div><div class="a" data-at="1.9"><i>2</i><b>Give the reason</b><small>It works better when it knows why.</small></div><div class="a" data-at="3.4"><i>3</i><b>Show an example</b><small>The surest way to get the style you want.</small></div></div><div class="capline"><span>Three habits, straight from the people who build these models.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">The test</div><div class="bigtext a" data-at="0.4">Would a new colleague understand it?<br><em>If not, neither will Claude.</em></div><div class="capline"><span>Anthropic&#x27;s own test: if a new colleague would be confused by your note, Claude will be too.</span></div></div>
-        <div class="scene" data-dur="7.5"><div class="tagline">Next lesson</div><div class="bigtext a" data-at="0.4">Chat and Cowork<br><em>just became one.</em></div><div class="capline"><span>Next: one Claude that talks and works.</span></div></div>
-        <div class="poster"><div><button class="playbig" type="button">Play lesson 2</button><p>One minute. No sound needed.</p></div></div>
-        <div class="endcard" hidden><div><b>That is the idea.</b><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div>
-      </div>
+    <div class="film ls" id="film2">
+      <div class="stage" tabindex="0" aria-label="Lesson 2 animation, 20 seconds: Four words in. A prompt is a brief. Four parts of a brief. The new helper test. Press space to play or pause."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 1/4 · Start here</div><div class="ls-h" data-at="0.3">Four words in</div><div class="ls-p ls-t a" data-at="0.9">A bland post out.</div></div><div class="ls-vis"><div class="ls-chat"><div class="ls-b me a" data-at="0.80">Write a post about my shop</div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 2/4 · The idea</div><div class="ls-h" data-at="0.3">A prompt is a brief</div><div class="ls-p ls-t a" data-at="0.9">Not a search.</div></div><div class="ls-vis"><div class="ls-chips"><span class="ls-c a pop x" data-at="0.90">A search</span><span class="ls-to a" data-at="1.80">&rarr;</span><span class="ls-c a pop hl" data-at="2.70">A brief</span></div></div></div><div class="scene" data-dur="6"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 3/4 · How it works</div><div class="ls-h" data-at="0.3">Four parts of a brief</div></div><div class="ls-vis"><div class="ls-code"><div class="ls-tab">brief.txt</div><div class="ls-body"><div class="ls-l"><span class="ls-mk a" data-at="0.80">For:</span><span data-type=" people who love coffee" data-at="0.92" data-cps="30"></span><span class="ls-car a" data-at="0.80"></span></div><div class="ls-l"><span class="ls-mk a" data-at="1.80">Want:</span><span data-type=" one short post" data-at="1.92" data-cps="30"></span><span class="ls-car a" data-at="1.80"></span></div><div class="ls-l"><span class="ls-mk a" data-at="2.80">Why:</span><span data-type=" visit on Saturday" data-at="2.92" data-cps="30"></span><span class="ls-car a" data-at="2.80"></span></div><div class="ls-l"><span class="ls-mk a" data-at="3.80">Like:</span><span data-type=" this example" data-at="3.92" data-cps="30"></span><span class="ls-car a" data-at="3.80"></span></div></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 4/4 · Your move</div><div class="ls-h" data-at="0.3">The new helper test</div></div><div class="ls-vis"><div class="ls-tiles"><div class="ls-tile a" data-at="0.90"><i>1</i><b>Would a new helper get it?</b></div><div class="ls-tile a" data-at="1.35"><i>2</i><b>If not, add what is missing</b></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">Lesson 2 · 20 sec</div><div class="ls-h">What is a prompt?</div><button class="playbig" type="button">Play lesson 2</button><p>No sound needed.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">That is the idea.</div><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div></div>
       <div class="ctrl"><button class="pp" type="button">Play</button><button class="back hideS" type="button">Back</button><div class="segs"></div><button class="next" type="button">Next</button></div>
     </div>
     <div class="label">The bottom line</div>
-    <div class="bl"><ul><li><b>A prompt is a brief, not a search.</b> Write it for a smart colleague who knows nothing about your work.</li><li>Say who it is for, what you want, why, and what good looks like.</li><li>Say what to do, give the reason, and show an example. If the answer is off, say what is wrong and ask again.</li></ul></div>
-    <div class="label">Quick check</div>
-    <div class="game" data-game="l2"></div>
-    <div class="label">One thing to try today</div>
-    <p>Not sure what to put in a prompt? Let Claude interview you. Paste this and fill in the topic.</p>
-    <div class="copy"><div class="copy-bar"><span>Copy and paste</span><button data-copy="l2p">Copy</button></div><pre id="l2p">I want help with YOUR TASK. Before you write anything, ask me the questions you need answered to do it well. One question at a time.</pre></div>
+    <div class="bl"><ul><li><b>A prompt is a brief, not a search. Say who it is for, what you want, why, and show an example.</b></li><li>Say what to do, not only what to avoid.</li><li>Quick test: would a smart new helper, on their first day, understand your message?</li></ul></div>
+    <div class="label">Try it: pick the better prompt</div>
+    <div class="game" id="game2" data-game="l2"></div>
+    <div class="label">One thing to try in Claude today</div>
+    <p>Take a prompt you used this week. Paste this, then your prompt under it.</p>
+    <div class="copy"><div class="copy-bar"><span>Make my prompt better</span><button data-copy="l2p">Copy</button></div><pre id="l2p">Here is a prompt I used. Rewrite it so it says who it is for, what I want, why, and what good looks like. Then tell me which of those my version was missing.
+
+MY PROMPT: PASTE IT HERE</pre></div>
     <div class="finishrow"><button class="btn" type="button" data-done="l2">I get it. Mark lesson 2 done</button></div>
   </div>
 </section>
 
-<section class="lesson" id="l3" data-id="l3">
-  <div class="lesson-top"><div class="n">3</div><div><h2>One Claude: it talks and it works</h2><div class="tease">There used to be two modes. Now there is one. Here is what that means for you.</div></div><span class="state">1 min</span></div>
+<section class="lesson" id="l3" data-id="l3" data-len="20 sec">
+  <div class="lesson-top"><div class="n">3</div><div><h2>One Claude: it talks and it works</h2><div class="tease">It answers questions. It also does real work on your files.</div></div><span class="state">20 sec</span></div>
   <div class="lesson-body">
-    <div class="film" id="film3">
-      <div class="stage" tabindex="0" aria-label="Lesson 3 animation. Press space to play or pause.">
-        <div class="scene" data-dur="8.5"><div class="tagline">Start here</div><div class="bubble me a" data-at="0.3">Here is part 4 of 9 of my report...</div><div class="bubble ai a" data-at="1.5"><span data-type="Thanks. Please paste part 5." data-at="1.7" data-cps="34"></span></div><div class="clear"></div><div class="bigq a pop" data-at="4.4">You can stop doing that.</div><div class="capline"><span>Ever fed a long document into a chat, piece by piece? You do not have to. Claude can open the file itself.</span></div></div>
-        <div class="scene" data-dur="9.5"><div class="tagline">What changed</div><div class="bigtext a" data-at="0.4">Chat and Cowork<br><em>are now one Claude.</em></div><div class="smalltext a" data-at="2.2">Still see a Cowork button? You are on the older layout. Click it.</div><div class="capline"><span>Claude used to have two modes: Chat to talk, Cowork to work on files. Anthropic merged them into one.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">How it works</div><div class="three3" style="grid-template-columns:repeat(2,1fr)"><div class="a" data-at="0.4"><i>1</i><b>A quick question</b><small>You get a quick answer.</small></div><div class="a" data-at="1.9"><i>2</i><b>A real job</b><small>Claude plans, opens files and builds the result, step by step.</small></div></div><div class="capline"><span>You do not pick a mode. A quick question gets a quick answer. A real job gets real work.</span></div></div>
-        <div class="scene" data-dur="9.5"><div class="tagline">The new word</div><div class="cmp"><div class="col  a" data-at="0.3"><h4>Only talking</h4><p class="a" data-at="0.9">You copy the text in</p><p class="a" data-at="2.4">You copy the answer out</p><p class="a" data-at="3.9">You make the file</p></div><div class="col good a" data-at="0.3"><h4>Agentic</h4><p class="a" data-at="1.25">It opens the file itself</p><p class="a" data-at="2.75">It writes the new file</p><p class="a" data-at="4.25">It saves it in your folder</p></div></div><div class="capline"><span>The word for this is agentic. Claude does the steps itself. It does not only tell you what to do.</span></div></div>
-        <div class="scene" data-dur="9.5"><div class="tagline">Your rule</div><div class="three3" style="grid-template-columns:repeat(3,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Give it your folder</b><small>So it can reach your files.</small></div><div class="a" data-at="1.9"><i>2</i><b>Ask for the result</b><small>A deck, a summary, a file. Not advice.</small></div><div class="a" data-at="3.4"><i>3</i><b>Keep it on Manual</b><small>It asks before each action.</small></div></div><div class="capline"><span>To get work and not only talk: give it your folder, ask for the finished result, and keep it on Manual.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">One thing stayed apart</div><div class="three3" style="grid-template-columns:repeat(2,1fr)"><div class="a" data-at="0.4"><i>1</i><b>One conversation</b><small>Talking and working. This is where you live.</small></div><div class="a" data-at="1.9"><i>2</i><b>The Code tab</b><small>For building software. Leave it for now.</small></div></div><div class="capline"><span>The Code tab is still separate. It is for building software. You do not need it for everyday work.</span></div></div>
-        <div class="scene" data-dur="7.5"><div class="tagline">Next lesson</div><div class="bigtext a" data-at="0.4">Claude in the browser.<br>Claude the app. <em>Which one?</em></div><div class="capline"><span>Next: the app or the browser.</span></div></div>
-        <div class="poster"><div><button class="playbig" type="button">Play lesson 3</button><p>One minute. No sound needed.</p></div></div>
-        <div class="endcard" hidden><div><b>That is the idea.</b><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div>
-      </div>
+    <div class="film ls" id="film3">
+      <div class="stage" tabindex="0" aria-label="Lesson 3 animation, 20 seconds: It talks. It works. Same Claude, two kinds of job. Ask for the result. Press space to play or pause."><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 1/4 · Start here</div><div class="ls-h" data-at="0.3">It talks</div><div class="ls-p ls-t a" data-at="0.9">Questions and answers.</div></div><div class="ls-vis"><div class="ls-chat"><div class="ls-b me a" data-at="0.80">What is a good way to start a speech?</div><div class="ls-b ai a" data-at="1.70"><span data-type="Open with a short story about..." data-at="1.90" data-cps="34"></span></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 2/4 · The idea</div><div class="ls-h" data-at="0.3">It works</div><div class="ls-p ls-t a" data-at="0.9">On files in your folder.</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>Opens the file</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a" data-at="1.70"><b>Writes the new one</b></div><span class="ls-arr a" data-at="2.15"><i></i></span><div class="ls-node a hl" data-at="2.50"><b>Saves it</b></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 3/4 · How it works</div><div class="ls-h" data-at="0.3">Same Claude, two kinds of job</div></div><div class="ls-vis"><div class="ls-cmp"><div class="ls-col a" data-at="0.90"><h4>A quick question</h4><p class="a" data-at="1.70"><i class="ok">&#10003;</i>Just ask</p><p class="a" data-at="2.40"><i class="no">&#10005;</i>No folder needed</p></div><div class="ls-col a hl" data-at="1.20"><h4>Real work on files</h4><p class="a" data-at="2.00"><i class="ok">&#10003;</i>Use a project</p><p class="a" data-at="2.70"><i class="ok">&#10003;</i>Connect your folder</p></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 4/4 · Your move</div><div class="ls-h" data-at="0.3">Ask for the result</div><div class="ls-p ls-t a" data-at="0.9">Not the steps.</div></div><div class="ls-vis"><div class="ls-chips"><span class="ls-c a pop x" data-at="0.90">How do I do it?</span><span class="ls-to a" data-at="1.80">&rarr;</span><span class="ls-c a pop hl" data-at="2.70">Do it for me</span></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">Lesson 3 · 20 sec</div><div class="ls-h">One Claude: it talks and it works</div><button class="playbig" type="button">Play lesson 3</button><p>No sound needed.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">That is the idea.</div><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div></div>
       <div class="ctrl"><button class="pp" type="button">Play</button><button class="back hideS" type="button">Back</button><div class="segs"></div><button class="next" type="button">Next</button></div>
     </div>
     <div class="label">The bottom line</div>
-    <div class="bl"><ul><li><b>Chat and Cowork are now one Claude.</b> No Cowork button? That is fine. It is built into every chat.</li><li>A quick question gets a quick answer. A real job gets real work: Claude opens files and builds the result itself.</li><li>Give it your folder, ask for the finished result, and keep it on Manual. The Code tab is separate, for building software.</li></ul></div>
-    <div class="label">Quick check</div>
-    <div class="game" data-game="l3"></div>
-    <div class="label">One thing to try today</div>
-    <p>Open the Claude app with your Claude folder and paste this.</p>
-    <div class="copy"><div class="copy-bar"><span>Copy and paste</span><button data-copy="l3p">Copy</button></div><pre id="l3p">Look at my 00_Inbox folder and tell me in plain words what is in it. Do not change anything.</pre></div>
+    <div class="bl"><ul><li><b>Claude can answer questions, and it can also do the work: open files, write new ones, save them.</b></li><li>For work on files, use a project with your Claude folder connected.</li><li>Ask for the finished result, not for instructions on how to do it yourself.</li></ul></div>
+    <div class="label">Try it: talk or work?</div>
+    <div class="game" id="game3" data-game="l3"></div>
+    <div class="label">One thing to try in Claude today</div>
+    <p>Open your setup project. Drop any document in 00_Inbox, then paste this.</p>
+    <div class="copy"><div class="copy-bar"><span>Let Claude do the work</span><button data-copy="l3p">Copy</button></div><pre id="l3p">Read the file in 00_Inbox. Write a one page summary of it as a new file in 00_Inbox called summary.md. Tell me when it is saved.</pre></div>
     <div class="finishrow"><button class="btn" type="button" data-done="l3">I get it. Mark lesson 3 done</button></div>
   </div>
 </section>
 
-<section class="lesson" id="l4" data-id="l4">
-  <div class="lesson-top"><div class="n">4</div><div><h2>The app or the browser?</h2><div class="tease">Why we work in the Claude app on your desktop, not in the browser.</div></div><span class="state">1 min</span></div>
+<section class="lesson" id="l4" data-id="l4" data-len="20 sec">
+  <div class="lesson-top"><div class="n">4</div><div><h2>The app or the browser?</h2><div class="tease">Why the setup uses the Claude app on your computer.</div></div><span class="state">20 sec</span></div>
   <div class="lesson-body">
-    <div class="film" id="film4">
-      <div class="stage" tabindex="0" aria-label="Lesson 4 animation. Press space to play or pause.">
-        <div class="scene" data-dur="7.5"><div class="tagline">Start here</div><div class="bigtext a" data-at="0.4">Claude in the browser.<br>Claude the app. <em>Which one?</em></div><div class="capline"><span>The question I get most. There is Claude in the browser and Claude the app. Which one?</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">The picture</div><div class="flow"><div class="fbox a" data-at="0.4">Your laptop<small>your Claude folder</small></div><span class="arr a" data-at="1.9">&rarr;</span><div class="fbox a" data-at="1.9">Claude&#x27;s brain<small>on Anthropic&#x27;s computers</small></div></div><div class="capline"><span>Your files are on your laptop. Claude&#x27;s brain is far away, on Anthropic&#x27;s computers.</span></div></div>
-        <div class="scene" data-dur="9.5"><div class="tagline">The difference</div><div class="cmp"><div class="col  a" data-at="0.3"><h4>In the browser</h4><p class="a" data-at="0.9">Opens anywhere. Nothing to install.</p><p class="a" data-at="2.4">Sees only the files you upload.</p><p class="a" data-at="3.9">Cannot reach your Claude folder.</p></div><div class="col good a" data-at="0.3"><h4>The desktop app</h4><p class="a" data-at="1.25">Reaches your Claude folder.</p><p class="a" data-at="2.75">Reads and saves files there.</p><p class="a" data-at="4.25">Knows you, your brand and your rules.</p></div></div><div class="capline"><span>The browser cannot reach the files on your computer. The desktop app can.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">Why it matters</div><div class="bigtext a" data-at="0.4">Your Claude folder is<br><em>why we use the app.</em></div><div class="capline"><span>Who you are, your brand files and your projects all live in that folder. So for real work, open the app.</span></div></div>
-        <div class="scene" data-dur="9.5"><div class="tagline">One catch</div><div class="three3" style="grid-template-columns:repeat(3,1fr)"><div class="a" data-at="0.4"><i>1</i><b>App open</b><small>Claude can read and save in your folder.</small></div><div class="a" data-at="1.9"><i>2</i><b>App closed</b><small>A task may keep running, but it cannot reach your files.</small></div><div class="a" data-at="3.4"><i>3</i><b>App open again</b><small>It picks your files up and carries on.</small></div></div><div class="capline"><span>Claude reaches your folder only while the desktop app is open. Close the app, and it loses your files until you open it again.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">Your rule</div><div class="three3" style="grid-template-columns:repeat(3,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Passwords</b><small>Never. Not even once.</small></div><div class="a" data-at="1.9"><i>2</i><b>Bank and card details</b><small>Leave them out.</small></div><div class="a" data-at="3.4"><i>3</i><b>Anything confidential</b><small>If you are not sure, leave it out.</small></div></div><div class="capline"><span>And because your files travel to Claude to be read, three things never go in.</span></div></div>
-        <div class="scene" data-dur="7.5"><div class="tagline">Next lesson</div><div class="bigtext a" data-at="0.4">ChatGPT. Codex. Copilot.<br><em>So many names.</em></div><div class="capline"><span>Next: ChatGPT does the same jobs, with other names.</span></div></div>
-        <div class="poster"><div><button class="playbig" type="button">Play lesson 4</button><p>One minute. No sound needed.</p></div></div>
-        <div class="endcard" hidden><div><b>That is the idea.</b><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div>
-      </div>
+    <div class="film ls" id="film4">
+      <div class="stage" tabindex="0" aria-label="Lesson 4 animation, 20 seconds: Two ways in. Only one reaches your files. Keep the app open. What to give it. Press space to play or pause."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 1/4 · Start here</div><div class="ls-h" data-at="0.3">Two ways in</div><div class="ls-p ls-t a" data-at="0.9">Same Claude.</div></div><div class="ls-vis"><div class="ls-chips"><span class="ls-c a pop x" data-at="0.90">claude.ai in a browser</span><span class="ls-to a" data-at="1.80">&rarr;</span><span class="ls-c a pop hl" data-at="2.70">The Claude app</span></div></div></div><div class="scene" data-dur="5.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 2/4 · The idea</div><div class="ls-h" data-at="0.3">Only one reaches your files</div></div><div class="ls-vis"><div class="ls-cmp"><div class="ls-col a" data-at="0.90"><h4>Browser</h4><p class="a" data-at="1.70"><i class="ok">&#10003;</i>Quick questions</p><p class="a" data-at="2.40"><i class="no">&#10005;</i>Your folder</p></div><div class="ls-col a hl" data-at="1.20"><h4>Desktop app</h4><p class="a" data-at="2.00"><i class="ok">&#10003;</i>Quick questions</p><p class="a" data-at="2.70"><i class="ok">&#10003;</i>Your folder</p></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 3/4 · How it works</div><div class="ls-h" data-at="0.3">Keep the app open</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>App open</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a" data-at="1.70"><b>Folder reachable</b></div><span class="ls-arr a" data-at="2.15"><i></i></span><div class="ls-node a hl" data-at="2.50"><b>Work gets done</b></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 4/4 · Your move</div><div class="ls-h" data-at="0.3">What to give it</div></div><div class="ls-vis"><div class="ls-cmp"><div class="ls-col a" data-at="0.90"><h4>Fine</h4><p class="a" data-at="1.70"><i class="ok">&#10003;</i>Your own notes</p><p class="a" data-at="2.40"><i class="ok">&#10003;</i>Public pages</p></div><div class="ls-col a hl" data-at="1.20"><h4>Keep out</h4><p class="a" data-at="2.00"><i class="no">&#10005;</i>Passwords</p><p class="a" data-at="2.70"><i class="no">&#10005;</i>Bank details</p></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">Lesson 4 · 20 sec</div><div class="ls-h">The app or the browser?</div><button class="playbig" type="button">Play lesson 4</button><p>No sound needed.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">That is the idea.</div><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div></div>
       <div class="ctrl"><button class="pp" type="button">Play</button><button class="back hideS" type="button">Back</button><div class="segs"></div><button class="next" type="button">Next</button></div>
     </div>
     <div class="label">The bottom line</div>
-    <div class="bl"><ul><li><b>For real work, use the Claude app on your desktop.</b> It is the only way Claude reaches your Claude folder.</li><li>The browser and the phone are fine for a quick question. On their own they only see files you upload.</li><li>What you give Claude is sent to it to be read. So no passwords, no bank details, nothing confidential.</li></ul></div>
-    <div class="label">Quick check</div>
-    <div class="game" data-game="l4"></div>
-    <div class="label">One thing to try today</div>
-    <p>Paste this in the Claude desktop app. It shows you exactly what Claude can reach.</p>
-    <div class="copy"><div class="copy-bar"><span>Copy and paste</span><button data-copy="l4p">Copy</button></div><pre id="l4p">Which folders on my computer can you reach right now? List them. Do not change anything.</pre></div>
+    <div class="bl"><ul><li><b>The browser and the app are the same Claude. Only the desktop app can work with a folder on your computer.</b></li><li>Your folder is only reachable while the app is open.</li><li>Never give Claude passwords or bank details.</li></ul></div>
+    <div class="label">Try it: app or browser?</div>
+    <div class="game" id="game4" data-game="l4"></div>
+    <div class="label">One thing to try in Claude today</div>
+    <p>In the Claude app, open your setup project and paste this.</p>
+    <div class="copy"><div class="copy-bar"><span>Check the folder connection</span><button data-copy="l4p">Copy</button></div><pre id="l4p">Which folder on my computer can you see in this project? List the files and folders at the top level. Do not change anything.</pre></div>
     <div class="finishrow"><button class="btn" type="button" data-done="l4">I get it. Mark lesson 4 done</button></div>
   </div>
 </section>
 
-<section class="lesson" id="l5" data-id="l5">
-  <div class="lesson-top"><div class="n">5</div><div><h2>ChatGPT and Codex</h2><div class="tease">The same three jobs, from another company.</div></div><span class="state">1 min</span></div>
+<section class="lesson" id="l5" data-id="l5" data-len="20 sec">
+  <div class="lesson-top"><div class="n">5</div><div><h2>Small, medium and large models</h2><div class="tease">Why the biggest model is often the wrong choice.</div></div><span class="state">20 sec</span></div>
   <div class="lesson-body">
-    <div class="film" id="film5">
-      <div class="stage" tabindex="0" aria-label="Lesson 5 animation. Press space to play or pause.">
-        <div class="scene" data-dur="8.5"><div class="tagline">Start here</div><div class="bubble me a" data-at="0.3">Is Codex a different AI from ChatGPT?</div><div class="bubble ai a" data-at="1.5"><span data-type="Good question. Many people mix them up." data-at="1.7" data-cps="34"></span></div><div class="clear"></div><div class="bigq a pop" data-at="4.4">Same idea. Again.</div><div class="capline"><span>ChatGPT, Codex, Claude, Copilot. So many names. The idea behind them is the same.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">The idea</div><div class="cmp"><div class="col  a" data-at="0.3"><h4>Claude</h4><p class="a" data-at="0.9">One conversation: talk and work</p><p class="a" data-at="2.4">The Code tab: build software</p></div><div class="col  a" data-at="0.3"><h4>ChatGPT</h4><p class="a" data-at="1.25">Chat: talk</p><p class="a" data-at="2.75">Work: files and documents</p><p class="a" data-at="4.25">Codex: build software</p></div></div><div class="capline"><span>OpenAI covers the same three jobs. It calls them Chat, Work and Codex.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">How it works</div><div class="three3" style="grid-template-columns:repeat(3,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Talk</b><small>Claude. ChatGPT Chat.</small></div><div class="a" data-at="1.9"><i>2</i><b>Work on files</b><small>Claude. ChatGPT Work.</small></div><div class="a" data-at="3.4"><i>3</i><b>Build software</b><small>Claude Code. Codex.</small></div></div><div class="capline"><span>Talk, work, build. Learn the three jobs and every new name makes sense.</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">Why it matters</div><div class="bigtext a" data-at="0.4">Names change every few months.<br><em>The three jobs do not.</em></div><div class="capline"><span>A new name will show up next month. Ask one thing: is it for talking, working or building?</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">Your rule</div><div class="three3" style="grid-template-columns:repeat(3,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Pick one tool</b><small>For each kind of job.</small></div><div class="a" data-at="1.9"><i>2</i><b>Get good at it</b><small>Practice beats switching.</small></div><div class="a" data-at="3.4"><i>3</i><b>Switch with a reason</b><small>Not because it is new.</small></div></div><div class="capline"><span>You do not need all of them. One door, used well, beats five used badly.</span></div></div>
-        <div class="scene" data-dur="7.5"><div class="tagline">Next lesson</div><div class="sizes"><div class="sz s a pop" data-at="0.5"><i></i>Small<small>fast</small></div><div class="sz m a pop" data-at="1.4"><i></i>Medium<small>all-rounder</small></div><div class="sz l hl a pop" data-at="2.3"><i></i>Large<small>deep thinker</small></div></div><div class="capline"><span>Next: why the biggest model is often the wrong choice.</span></div></div>
-        <div class="poster"><div><button class="playbig" type="button">Play lesson 5</button><p>One minute. No sound needed.</p></div></div>
-        <div class="endcard" hidden><div><b>That is the idea.</b><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div>
-      </div>
+    <div class="film ls" id="film5">
+      <div class="stage" tabindex="0" aria-label="Lesson 5 animation, 20 seconds: Three sizes. Bigger thinks deeper. Bigger uses more. Medium for most days. Press space to play or pause."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 1/4 · Start here</div><div class="ls-h" data-at="0.3">Three sizes</div><div class="ls-p ls-t a" data-at="0.9">Like small, medium and large coffee.</div></div><div class="ls-vis"><div class="ls-sizes"><div class="ls-sz a pop" data-at="0.90" style="--s:8cqw"><i></i>Small</div><div class="ls-sz a pop" data-at="1.35" style="--s:13cqw"><i></i>Medium</div><div class="ls-sz a pop" data-at="1.80" style="--s:19cqw"><i></i>Large</div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 2/4 · The idea</div><div class="ls-h" data-at="0.3">Bigger thinks deeper</div></div><div class="ls-vis"><div class="ls-bars"><span class="ls-note">Illustration</span><h6 class="a" data-at="0.50">How deep it can think</h6><div class="ls-bar a hl" data-at="0.90" style="--w:92%"><span>Large</span><i><b></b></i></div><div class="ls-bar a" data-at="1.40" style="--w:66%"><span>Medium</span><i><b></b></i></div><div class="ls-bar a" data-at="1.90" style="--w:38%"><span>Small</span><i><b></b></i></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 3/4 · How it works</div><div class="ls-h" data-at="0.3">Bigger uses more</div></div><div class="ls-vis"><div class="ls-bars"><span class="ls-note">Illustration</span><h6 class="a" data-at="0.50">How much of your limit one answer uses</h6><div class="ls-bar a" data-at="0.90" style="--w:90%"><span>Large</span><i><b></b></i></div><div class="ls-bar a hl" data-at="1.40" style="--w:45%"><span>Medium</span><i><b></b></i></div><div class="ls-bar a" data-at="1.90" style="--w:15%"><span>Small</span><i><b></b></i></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 4/4 · Your move</div><div class="ls-h" data-at="0.3">Medium for most days</div></div><div class="ls-vis"><div class="ls-tiles"><div class="ls-tile a" data-at="0.90"><i>1</i><b>Small: quick chores</b></div><div class="ls-tile a" data-at="1.35"><i>2</i><b>Medium: everyday work</b></div><div class="ls-tile a" data-at="1.80"><i>3</i><b>Large: hard problems</b></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">Lesson 5 · 20 sec</div><div class="ls-h">Small, medium and large models</div><button class="playbig" type="button">Play lesson 5</button><p>No sound needed.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">That is the idea.</div><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div></div>
       <div class="ctrl"><button class="pp" type="button">Play</button><button class="back hideS" type="button">Back</button><div class="segs"></div><button class="next" type="button">Next</button></div>
     </div>
     <div class="label">The bottom line</div>
-    <div class="bl"><ul><li><b>Every AI company covers the same three jobs: talk, work, build.</b></li><li>ChatGPT calls them Chat, Work and Codex. Claude does talk and work in one conversation, and keeps Code apart.</li><li>When a new name appears, ask: is it for talking, working or building?</li></ul></div>
-    <div class="label">Quick check</div>
-    <div class="game" data-game="l5"></div>
-    <div class="label">One thing to try today</div>
-    <p>Next time you hear a new AI name, paste this and fill in the name.</p>
-    <div class="copy"><div class="copy-bar"><span>Copy and paste</span><button data-copy="l5p">Copy</button></div><pre id="l5p">I keep hearing about NAME OF THE TOOL. In 3 sentences: is it for talking, for working on files, or for building software? Do I need it for my work?</pre></div>
+    <div class="bl"><ul><li><b>Claude comes in sizes. Today the main ones are Haiku (small), Sonnet (medium) and Opus (large).</b></li><li>Bigger thinks deeper but is slower and uses more of your limit.</li><li>Start with the medium one. Go large only for hard, many-step problems.</li></ul></div>
+    <div class="label">Try it: pick the size</div>
+    <div class="game" id="game5" data-game="l5"></div>
+    <div class="label">One thing to try in Claude today</div>
+    <p>Ask Claude which size fits a job you have this week.</p>
+    <div class="copy"><div class="copy-bar"><span>Pick the right size</span><button data-copy="l5p">Copy</button></div><pre id="l5p">I want to do this: DESCRIBE THE JOB. Should I use a small, medium or large Claude model for it, and why? Answer in 3 lines.</pre></div>
     <div class="finishrow"><button class="btn" type="button" data-done="l5">I get it. Mark lesson 5 done</button></div>
   </div>
 </section>
 
-<section class="lesson" id="l6" data-id="l6">
-  <div class="lesson-top"><div class="n">6</div><div><h2>Small, medium and large models</h2><div class="tease">Why the biggest model is often the wrong choice.</div></div><span class="state">1 min</span></div>
+<section class="lesson" id="l6" data-id="l6" data-len="20 sec">
+  <div class="lesson-top"><div class="n">6</div><div><h2>The effort dial</h2><div class="tease">There is a dial for how hard it thinks. Most people never touch it.</div></div><span class="state">20 sec</span></div>
   <div class="lesson-body">
-    <div class="film" id="film6">
-      <div class="stage" tabindex="0" aria-label="Lesson 6 animation. Press space to play or pause.">
-        <div class="scene" data-dur="7.5"><div class="tagline">Start here</div><div class="bigtext a" data-at="0.4">You would not call a surgeon<br>to <em>put on a plaster.</em></div><div class="capline"><span>Most people pick the biggest model for everything. That is a surgeon for a plaster.</span></div></div>
-        <div class="scene" data-dur="7.5"><div class="tagline">The idea</div><div class="sizes"><div class="sz s a pop" data-at="0.5"><i></i>Small<small>fast</small></div><div class="sz m a pop" data-at="1.4"><i></i>Medium<small>all-rounder</small></div><div class="sz l a pop" data-at="2.3"><i></i>Large<small>deep thinker</small></div></div><div class="capline"><span>Every AI company sells the same three sizes: small, medium and large.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">How it works</div><div class="three3" style="grid-template-columns:repeat(3,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Small</b><small>Sorting, short rewrites, simple lists.</small></div><div class="a" data-at="1.9"><i>2</i><b>Medium</b><small>Drafts, summaries, decks. Most of your day.</small></div><div class="a" data-at="3.4"><i>3</i><b>Large</b><small>Plans, strategy, hard problems.</small></div></div><div class="capline"><span>Small is fast. Medium does most daily work. Large thinks the hardest.</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">Why it matters</div><div class="bartitle a" data-at="0.3">How fast each size uses your limit</div><div class="note">illustration</div><div class="bars wide"><div class="bar a" data-at="1.2" style="--w:14%"><span>Small</span><i><b></b></i><span></span></div><div class="bar a" data-at="2.7" style="--w:40%"><span>Medium</span><i><b></b></i><span></span></div><div class="bar win a" data-at="4.2" style="--w:88%"><span>Large</span><i><b></b></i><span></span></div></div><div class="capline"><span>Bigger is smarter. It is also slower, and it uses up your limit faster.</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">Your rule</div><div class="flow"><div class="fbox a" data-at="0.4">Plan<small>large model</small></div><span class="arr a" data-at="1.9">&rarr;</span><div class="fbox a" data-at="1.9">Do the work<small>medium model</small></div><span class="arr a" data-at="3.4">&rarr;</span><div class="fbox a" data-at="3.4">Simple chores<small>small model</small></div></div><div class="capline"><span>A good habit: think with the large one, then do the work with the medium one.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">The names today</div><div class="three3" style="grid-template-columns:repeat(4,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Haiku</b><small>small</small></div><div class="a" data-at="1.85"><i>2</i><b>Sonnet</b><small>medium</small></div><div class="a" data-at="3.3"><i>3</i><b>Opus</b><small>large</small></div><div class="a" data-at="4.75"><i>4</i><b>Fable</b><small>the heaviest</small></div></div><div class="capline"><span>In Claude the sizes are Haiku, Sonnet and Opus, with Fable on top. The names will change. The sizes will not.</span></div></div>
-        <div class="scene" data-dur="7.5"><div class="tagline">Next lesson</div><div class="bigtext a" data-at="0.4">There is a second dial.<br><em>Most people never touch it.</em></div><div class="capline"><span>Next: the effort dial.</span></div></div>
-        <div class="poster"><div><button class="playbig" type="button">Play lesson 6</button><p>One minute. No sound needed.</p></div></div>
-        <div class="endcard" hidden><div><b>That is the idea.</b><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div>
-      </div>
+    <div class="film ls" id="film6">
+      <div class="stage" tabindex="0" aria-label="Lesson 6 animation, 20 seconds: Same model, more thought. Low, medium, high. Where to find it. Thin answer? Turn it up. Press space to play or pause."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 1/4 · Start here</div><div class="ls-h" data-at="0.3">Same model, more thought</div></div><div class="ls-vis"><div class="ls-chips"><span class="ls-c a pop x" data-at="0.90">Fast answer</span><span class="ls-to a" data-at="1.80">&rarr;</span><span class="ls-c a pop hl" data-at="2.70">Careful answer</span></div></div></div><div class="scene" data-dur="5.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 2/4 · The idea</div><div class="ls-h" data-at="0.3">Low, medium, high</div></div><div class="ls-vis"><div class="ls-bars"><span class="ls-note">Illustration</span><h6 class="a" data-at="0.50">Effort</h6><div class="ls-bar a" data-at="0.90" style="--w:90%"><span>High: slow, thorough</span><i><b></b></i></div><div class="ls-bar a hl" data-at="1.40" style="--w:60%"><span>Medium: the default for most work</span><i><b></b></i></div><div class="ls-bar a" data-at="1.90" style="--w:25%"><span>Low: quick and light</span><i><b></b></i></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 3/4 · How it works</div><div class="ls-h" data-at="0.3">Where to find it</div></div><div class="ls-vis"><div class="ls-path a" data-at="0.5"><span class="ls-pg"><span class="ls-pill a" data-at="1.00">Model name</span></span><span class="ls-pg"><span class="ls-sep2">&rsaquo;</span><span class="ls-pill a" data-at="1.75">Effort</span></span><span class="ls-pg"><span class="ls-sep2">&rsaquo;</span><span class="ls-pill a" data-at="2.50">Medium</span></span></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 4/4 · Your move</div><div class="ls-h" data-at="0.3">Thin answer? Turn it up</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>Thin answer</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a" data-at="1.70"><b>Raise effort</b></div><span class="ls-arr a" data-at="2.15"><i></i></span><div class="ls-node a hl" data-at="2.50"><b>Ask again</b></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">Lesson 6 · 20 sec</div><div class="ls-h">The effort dial</div><button class="playbig" type="button">Play lesson 6</button><p>No sound needed.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">That is the idea.</div><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div></div>
       <div class="ctrl"><button class="pp" type="button">Play</button><button class="back hideS" type="button">Back</button><div class="segs"></div><button class="next" type="button">Next</button></div>
     </div>
     <div class="label">The bottom line</div>
-    <div class="bl"><ul><li><b>Models come in small, medium and large.</b> In Claude today: Haiku, Sonnet, Opus, and Fable on top.</li><li>Bigger is smarter, slower, and uses your limit faster.</li><li>Plan with a large model. Do the work with a medium one.</li></ul></div>
-    <div class="label">Quick check</div>
-    <div class="game" data-game="l6"></div>
-    <div class="label">One thing to try today</div>
-    <p>Look at the model name near the message box. Then paste this.</p>
-    <div class="copy"><div class="copy-bar"><span>Copy and paste</span><button data-copy="l6p">Copy</button></div><pre id="l6p">Which model are you right now? Is that a small, medium or large one? Answer in one sentence.</pre></div>
+    <div class="bl"><ul><li><b>Effort sets how hard Claude thinks before it answers. It is not the same as the model size.</b></li><li>Low for quick, simple jobs. Medium for most work. High for hard questions.</li><li>Got a thin answer to a hard question? Raise the effort before you switch to a bigger model.</li></ul></div>
+    <div class="label">Try it: set the dial</div>
+    <div class="game" id="game6" data-game="l6"></div>
+    <div class="label">One thing to try in Claude today</div>
+    <p>Click the model name next to the send button and look for Effort. Then ask a hard question twice: once on Low, once on High.</p>
+    <div class="copy"><div class="copy-bar"><span>A question to test the dial</span><button data-copy="l6p">Copy</button></div><pre id="l6p">What are 3 risks I am not seeing in this plan, and what would you do about each? PLAN: DESCRIBE IT IN 2 LINES</pre></div>
     <div class="finishrow"><button class="btn" type="button" data-done="l6">I get it. Mark lesson 6 done</button></div>
   </div>
 </section>
 
-<section class="lesson" id="l7" data-id="l7">
-  <div class="lesson-top"><div class="n">7</div><div><h2>The effort dial</h2><div class="tease">There is a dial for how hard it thinks. Most people never touch it.</div></div><span class="state">1 min</span></div>
+<section class="lesson" id="l7" data-id="l7" data-len="20 sec">
+  <div class="lesson-top"><div class="n">7</div><div><h2>What is a token?</h2><div class="tease">You sent five messages and hit a limit. How?</div></div><span class="state">20 sec</span></div>
   <div class="lesson-body">
-    <div class="film" id="film7">
-      <div class="stage" tabindex="0" aria-label="Lesson 7 animation. Press space to play or pause.">
-        <div class="scene" data-dur="8.5"><div class="tagline">Start here</div><div class="bubble me a" data-at="0.3">Fix the typo in this sentence.</div><div class="bubble ai a" data-at="1.5"><span data-type="Thinking... still thinking..." data-at="1.7" data-cps="34"></span></div><div class="clear"></div><div class="bigq a pop" data-at="4.4">Why so slow?</div><div class="capline"><span>A tiny request takes a minute. Or a big question gets a rushed answer. Why?</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">The idea</div><div class="bigtext a" data-at="0.4">Same model.<br><em>Different effort.</em></div><div class="capline"><span>Next to the model there is a second setting: effort. It is how hard Claude thinks before it answers.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">How it works</div><div class="three3" style="grid-template-columns:repeat(3,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Low</b><small>Simple jobs. Fast. Uses little.</small></div><div class="a" data-at="1.9"><i>2</i><b>Medium</b><small>Most daily work.</small></div><div class="a" data-at="3.4"><i>3</i><b>High</b><small>Hard problems. Slower. Uses more.</small></div></div><div class="capline"><span>Low is quick. Medium is a good default. High thinks it through.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">Why it matters</div><div class="bartitle a" data-at="0.3">Time and usage at each effort level</div><div class="note">illustration</div><div class="bars wide"><div class="bar a" data-at="1.2" style="--w:18%"><span>Low</span><i><b></b></i><span></span></div><div class="bar a" data-at="2.7" style="--w:48%"><span>Medium</span><i><b></b></i><span></span></div><div class="bar win a" data-at="4.2" style="--w:90%"><span>High</span><i><b></b></i><span></span></div></div><div class="capline"><span>More effort gives a better answer on hard problems. It also takes longer and uses more of your limit.</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">The tip</div><div class="flow"><div class="fbox a" data-at="0.4">Thin answer?</div><span class="arr a" data-at="1.9">&rarr;</span><div class="fbox a hl" data-at="1.9">First: more effort</div><span class="arr a" data-at="3.4">&rarr;</span><div class="fbox a" data-at="3.4">Then: bigger model</div></div><div class="capline"><span>Anthropic&#x27;s own tip: turn up the effort before you switch to a bigger model.</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">Your rule</div><div class="three3" style="grid-template-columns:repeat(2,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Every day</b><small>Leave it on medium.</small></div><div class="a" data-at="1.9"><i>2</i><b>The answer feels shallow</b><small>Turn the effort up and ask again.</small></div></div><div class="capline"><span>Leave it on medium. Turn it up only when an answer feels shallow.</span></div></div>
-        <div class="scene" data-dur="7.5"><div class="tagline">Next lesson</div><div class="bigtext a" data-at="0.4">Everything you send is counted.<br><em>But in what?</em></div><div class="capline"><span>Next: tokens.</span></div></div>
-        <div class="poster"><div><button class="playbig" type="button">Play lesson 7</button><p>One minute. No sound needed.</p></div></div>
-        <div class="endcard" hidden><div><b>That is the idea.</b><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div>
-      </div>
+    <div class="film ls" id="film7">
+      <div class="stage" tabindex="0" aria-label="Lesson 7 animation, 20 seconds: Claude reads in pieces. Everything counts. Big files cost more. Send only what it needs. Press space to play or pause."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 1/4 · Start here</div><div class="ls-h" data-at="0.3">Claude reads in pieces</div><div class="ls-p ls-t a" data-at="0.9">Small pieces of words.</div></div><div class="ls-vis"><div class="ls-chips"><span class="ls-c a pop x" data-at="0.90">words</span><span class="ls-to a" data-at="1.80">&rarr;</span><span class="ls-c a pop hl" data-at="2.70">tokens</span></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 2/4 · The idea</div><div class="ls-h" data-at="0.3">Everything counts</div></div><div class="ls-vis"><div class="ls-tiles"><div class="ls-tile a" data-at="0.90"><i>1</i><b>What you send</b></div><div class="ls-tile a" data-at="1.35"><i>2</i><b>Files it reads</b></div><div class="ls-tile a" data-at="1.80"><i>3</i><b>What it writes</b></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 3/4 · How it works</div><div class="ls-h" data-at="0.3">Big files cost more</div></div><div class="ls-vis"><div class="ls-bars"><span class="ls-note">Illustration</span><h6 class="a" data-at="0.50">Tokens used</h6><div class="ls-bar a hl" data-at="0.90" style="--w:90%"><span>A 30 page PDF</span><i><b></b></i></div><div class="ls-bar a" data-at="1.40" style="--w:30%"><span>A long email</span><i><b></b></i></div><div class="ls-bar a" data-at="1.90" style="--w:4%"><span>One line</span><i><b></b></i></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 4/4 · Your move</div><div class="ls-h" data-at="0.3">Send only what it needs</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>Whole file</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a" data-at="1.70"><b>The part that matters</b></div><span class="ls-arr a" data-at="2.15"><i></i></span><div class="ls-node a hl" data-at="2.50"><b>Faster, lighter</b></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">Lesson 7 · 20 sec</div><div class="ls-h">What is a token?</div><button class="playbig" type="button">Play lesson 7</button><p>No sound needed.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">That is the idea.</div><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div></div>
       <div class="ctrl"><button class="pp" type="button">Play</button><button class="back hideS" type="button">Back</button><div class="segs"></div><button class="next" type="button">Next</button></div>
     </div>
     <div class="label">The bottom line</div>
-    <div class="bl"><ul><li><b>Effort is how hard Claude thinks before it answers.</b></li><li>More effort helps on hard problems. It is slower and uses more of your limit.</li><li>Leave it on medium. If an answer feels shallow, raise the effort before you change the model.</li></ul></div>
-    <div class="label">Quick check</div>
-    <div class="game" data-game="l7"></div>
-    <div class="label">One thing to try today</div>
-    <p>Find the effort setting near the model name. Ask this once on low and once on high, then compare.</p>
-    <div class="copy"><div class="copy-bar"><span>Copy and paste</span><button data-copy="l7p">Copy</button></div><pre id="l7p">Give me the 3 biggest risks of launching a product in a market we do not know. Be specific.</pre></div>
+    <div class="bl"><ul><li><b>A token is a small piece of a word. Claude counts everything in tokens.</b></li><li>What you send, what it reads and what it writes all count.</li><li>Send the part that matters, not the whole pile.</li></ul></div>
+    <div class="label">Try it: which costs more?</div>
+    <div class="game" id="game7" data-game="l7"></div>
+    <div class="label">One thing to try in Claude today</div>
+    <p>Before you send a big file, ask Claude this.</p>
+    <div class="copy"><div class="copy-bar"><span>Ask before a big read</span><button data-copy="l7p">Copy</button></div><pre id="l7p">I want help with TASK. Before you read anything, tell me which files or which parts you actually need, so you do not read more than necessary.</pre></div>
     <div class="finishrow"><button class="btn" type="button" data-done="l7">I get it. Mark lesson 7 done</button></div>
   </div>
 </section>
 
-<section class="lesson" id="l8" data-id="l8">
-  <div class="lesson-top"><div class="n">8</div><div><h2>What is a token?</h2><div class="tease">You sent five messages and hit a limit. How?</div></div><span class="state">1 min</span></div>
+<section class="lesson" id="l8" data-id="l8" data-len="20 sec">
+  <div class="lesson-top"><div class="n">8</div><div><h2>Limits</h2><div class="tease">Why Claude suddenly says you hit a limit, and how to make that rare.</div></div><span class="state">20 sec</span></div>
   <div class="lesson-body">
-    <div class="film" id="film8">
-      <div class="stage" tabindex="0" aria-label="Lesson 8 animation. Press space to play or pause.">
-        <div class="scene" data-dur="8"><div class="tagline">Start here</div><div class="bigtext a" data-at="0.4">Claude does not count messages.<br><em>It counts tokens.</em></div><div class="capline"><span>Five messages, and you hit a limit. How? Because Claude does not count messages.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">The idea</div><div class="words"><span class="a new" data-at="0.5">Add</span><span class="a new" data-at="1.1">itive</span><span class="a new" data-at="1.7"> manu</span><span class="a new" data-at="2.3">factur</span><span class="a new" data-at="2.9">ing</span><span class="a new" data-at="3.5"> works</span><span class="a new" data-at="4.1">.</span></div><div class="note">illustration</div><div class="capline"><span>A token is a small piece of a word. As a rule of thumb, 100 tokens are about 75 words.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">How it works</div><div class="three3" style="grid-template-columns:repeat(3,1fr)"><div class="a" data-at="0.4"><i>1</i><b>What you type</b><small>Your prompt.</small></div><div class="a" data-at="1.9"><i>2</i><b>Every file it reads</b><small>Each page. Each picture.</small></div><div class="a" data-at="3.4"><i>3</i><b>Everything it writes</b><small>The answer counts too.</small></div></div><div class="capline"><span>Everything Claude reads and everything it writes is counted in tokens.</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">Why it matters</div><div class="bartitle a" data-at="0.3">Tokens used</div><div class="note">illustration</div><div class="bars wide"><div class="bar a" data-at="1.2" style="--w:3%"><span>A short question</span><i><b></b></i><span></span></div><div class="bar a" data-at="2.7" style="--w:12%"><span>A one page email</span><i><b></b></i><span></span></div><div class="bar win a" data-at="4.2" style="--w:92%"><span>A 30 page PDF</span><i><b></b></i><span></span></div></div><div class="capline"><span>A short question costs almost nothing. A long document costs a lot.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">The surprise</div><div class="pile"><div class="a" data-at="0.4">your first message</div><div class="a" data-at="1.1">its answer</div><div class="a" data-at="1.7999999999999998">your second message</div><div class="a" data-at="2.4999999999999996">its answer</div><div class="a hl pop" data-at="3.4">Claude rereads all of it, every time</div></div><div class="capline"><span>And with every new message, Claude reads the whole chat again. So tokens add up fast.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">Your rule</div><div class="three3" style="grid-template-columns:repeat(3,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Be specific</b><small>A clear ask gets it right the first time.</small></div><div class="a" data-at="1.9"><i>2</i><b>Give only what is needed</b><small>One file, not the whole folder.</small></div><div class="a" data-at="3.4"><i>3</i><b>Ask for short answers</b><small>Long answers cost tokens too.</small></div></div><div class="capline"><span>Three ways to spend fewer tokens.</span></div></div>
-        <div class="scene" data-dur="7.5"><div class="tagline">Next lesson</div><div class="bigtext a" data-at="0.4">&ldquo;You have reached<br><em>your limit.</em>&rdquo;</div><div class="capline"><span>Next: the two meters behind that message.</span></div></div>
-        <div class="poster"><div><button class="playbig" type="button">Play lesson 8</button><p>One minute. No sound needed.</p></div></div>
-        <div class="endcard" hidden><div><b>That is the idea.</b><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div>
-      </div>
+    <div class="film ls" id="film8">
+      <div class="stage" tabindex="0" aria-label="Lesson 8 animation, 20 seconds: Every plan has a limit. Long chats get heavy. Claude rereads the whole chat. Three habits. Press space to play or pause."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 1/4 · Start here</div><div class="ls-h" data-at="0.3">Every plan has a limit</div><div class="ls-p ls-t a" data-at="0.9">It refills over time.</div></div><div class="ls-vis"><div class="ls-chips"><span class="ls-c a pop x" data-at="0.90">Unlimited</span><span class="ls-to a" data-at="1.80">&rarr;</span><span class="ls-c a pop hl" data-at="2.70">A budget of tokens</span></div></div></div><div class="scene" data-dur="5.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 2/4 · The idea</div><div class="ls-h" data-at="0.3">Long chats get heavy</div></div><div class="ls-vis"><div class="ls-bars"><span class="ls-note">Illustration</span><h6 class="a" data-at="0.50">Cost of each new message</h6><div class="ls-bar a hl" data-at="0.90" style="--w:90%"><span>Message 40</span><i><b></b></i></div><div class="ls-bar a" data-at="1.40" style="--w:35%"><span>Message 10</span><i><b></b></i></div><div class="ls-bar a" data-at="1.90" style="--w:8%"><span>Message 1</span><i><b></b></i></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 3/4 · How it works</div><div class="ls-h" data-at="0.3">Claude rereads the whole chat</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>Your new message</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a" data-at="1.70"><b>Plus everything before it</b></div><span class="ls-arr a" data-at="2.15"><i></i></span><div class="ls-node a hl" data-at="2.50"><b>Read again</b></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 4/4 · Your move</div><div class="ls-h" data-at="0.3">Three habits</div></div><div class="ls-vis"><div class="ls-tiles"><div class="ls-tile a" data-at="0.90"><i>1</i><b>New task, new chat</b></div><div class="ls-tile a" data-at="1.35"><i>2</i><b>Right size model</b></div><div class="ls-tile a" data-at="1.80"><i>3</i><b>Send less</b></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">Lesson 8 · 20 sec</div><div class="ls-h">Limits</div><button class="playbig" type="button">Play lesson 8</button><p>No sound needed.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">That is the idea.</div><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div></div>
       <div class="ctrl"><button class="pp" type="button">Play</button><button class="back hideS" type="button">Back</button><div class="segs"></div><button class="next" type="button">Next</button></div>
     </div>
     <div class="label">The bottom line</div>
-    <div class="bl"><ul><li><b>Claude counts tokens, not messages.</b> A token is a piece of a word. About 100 tokens are 75 words.</li><li>Everything it reads and everything it writes is counted. Files and pictures too.</li><li>Be specific, give only what is needed, and ask for short answers.</li></ul></div>
-    <div class="label">Quick check</div>
-    <div class="game" data-game="l8"></div>
-    <div class="label">One thing to try today</div>
-    <p>Paste this at the end of any long chat.</p>
-    <div class="copy"><div class="copy-bar"><span>Copy and paste</span><button data-copy="l8p">Copy</button></div><pre id="l8p">Roughly, what in this chat has used the most tokens so far: my messages, your answers, or the files? Answer in two sentences.</pre></div>
+    <div class="bl"><ul><li><b>Each plan has a limit that refills over time. Bigger models and longer chats use it faster.</b></li><li>With every message, Claude reads the whole chat again. A long chat gets heavy.</li><li>New task, new chat. Ask for a summary to carry over what matters.</li></ul></div>
+    <div class="label">Try it: save your limit</div>
+    <div class="game" id="game8" data-game="l8"></div>
+    <div class="label">One thing to try in Claude today</div>
+    <p>When a chat gets long, paste this. Then start a new chat with the answer.</p>
+    <div class="copy"><div class="copy-bar"><span>Carry a long chat into a new one</span><button data-copy="l8p">Copy</button></div><pre id="l8p">Sum up what we decided in this chat in 8 short bullets, so I can paste it into a new chat and continue there.</pre></div>
     <div class="finishrow"><button class="btn" type="button" data-done="l8">I get it. Mark lesson 8 done</button></div>
   </div>
 </section>
 
-<section class="lesson" id="l9" data-id="l9">
-  <div class="lesson-top"><div class="n">9</div><div><h2>Limits</h2><div class="tease">Why Claude suddenly says you hit a limit, and how to make that rare.</div></div><span class="state">1 min</span></div>
+<section class="lesson" id="l9" data-id="l9" data-len="20 sec">
+  <div class="lesson-top"><div class="n">9</div><div><h2>What is a .md file?</h2><div class="tease">Your Claude folder is full of them. Nobody told you what they are.</div></div><span class="state">20 sec</span></div>
   <div class="lesson-body">
-    <div class="film" id="film9">
-      <div class="stage" tabindex="0" aria-label="Lesson 9 animation. Press space to play or pause.">
-        <div class="scene" data-dur="7.5"><div class="tagline">Start here</div><div class="bigtext a" data-at="0.4">&ldquo;You have reached your limit.<br><em>Try again later.</em>&rdquo;</div><div class="capline"><span>It is 11 in the morning, you are in the middle of something, and Claude stops. Why?</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">The idea</div><div class="three3" style="grid-template-columns:repeat(2,1fr)"><div class="a" data-at="0.4"><i>1</i><b>The five hour meter</b><small>Starts with your first message. Resets five hours later.</small></div><div class="a" data-at="1.9"><i>2</i><b>The weekly meter</b><small>Resets once a week.</small></div></div><div class="capline"><span>Paid plans have two meters. One resets about every five hours. One resets every week.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">Why it matters</div><div class="bartitle a" data-at="0.3">What uses up your limit</div><div class="note">illustration</div><div class="bars wide"><div class="bar a" data-at="1.2" style="--w:10%"><span>A short chat</span><i><b></b></i><span></span></div><div class="bar a" data-at="2.7" style="--w:55%"><span>One very long chat</span><i><b></b></i><span></span></div><div class="bar win a" data-at="4.2" style="--w:95%"><span>Long chat, largest model, high effort</span><i><b></b></i><span></span></div></div><div class="capline"><span>So a long chat costs more with every message. A bigger model and more effort cost more too.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">Your rule</div><div class="three3" style="grid-template-columns:repeat(3,1fr)"><div class="a" data-at="0.4"><i>1</i><b>New task, new chat</b><small>Do not keep one chat going all day.</small></div><div class="a" data-at="1.9"><i>2</i><b>Right size for the job</b><small>Small model and low effort for simple chores.</small></div><div class="a" data-at="3.4"><i>3</i><b>Give the file, not everything</b><small>Point to the one file Claude needs.</small></div></div><div class="capline"><span>Three habits make the limit message rare.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">One more thing</div><div class="bigtext a" data-at="0.4">A chat can also get<br><em>too long to remember.</em></div><div class="capline"><span>When a chat gets very long, Claude sums up the early part to make room. Small details can get lost.</span></div></div>
-        <div class="scene" data-dur="7.5"><div class="tagline">Next lesson</div><div class="bigtext a" data-at="0.4">One kind of file costs<br><em>far fewer tokens.</em></div><div class="capline"><span>Next: the .md file, and a trick that saves your limit.</span></div></div>
-        <div class="poster"><div><button class="playbig" type="button">Play lesson 9</button><p>One minute. No sound needed.</p></div></div>
-        <div class="endcard" hidden><div><b>That is the idea.</b><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div>
-      </div>
+    <div class="film ls" id="film9">
+      <div class="stage" tabindex="0" aria-label="Lesson 9 animation, 20 seconds: A plain text note. A few simple marks. Claude reads them fast. You rarely open them. Press space to play or pause."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 1/4 · Start here</div><div class="ls-h" data-at="0.3">A plain text note</div><div class="ls-p ls-t a" data-at="0.9">md means Markdown.</div></div><div class="ls-vis"><div class="ls-files"><div class="ls-file a pop" data-at="0.90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/></svg><span>CLAUDE<b>.md</b></span></div><div class="ls-file a pop" data-at="1.25"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/></svg><span>MEMORY<b>.md</b></span></div><div class="ls-file a pop" data-at="1.60"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/></svg><span>working-profile<b>.md</b></span></div></div></div></div><div class="scene" data-dur="5.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 2/4 · The idea</div><div class="ls-h" data-at="0.3">A few simple marks</div></div><div class="ls-vis"><div class="ls-code"><div class="ls-tab">notes.md</div><div class="ls-body"><div class="ls-l"><span class="ls-mk a" data-at="0.80">#</span><span data-type=" A big title" data-at="0.92" data-cps="30"></span><span class="ls-car a" data-at="0.80"></span></div><div class="ls-l"><span class="ls-mk a" data-at="1.80">##</span><span data-type=" A smaller title" data-at="1.92" data-cps="30"></span><span class="ls-car a" data-at="1.80"></span></div><div class="ls-l"><span class="ls-mk a" data-at="2.80">-</span><span data-type=" A list item" data-at="2.92" data-cps="30"></span><span class="ls-car a" data-at="2.80"></span></div></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 3/4 · How it works</div><div class="ls-h" data-at="0.3">Claude reads them fast</div></div><div class="ls-vis"><div class="ls-cmp"><div class="ls-col a" data-at="0.90"><h4>A PDF</h4><p class="a" data-at="1.70"><i class="ok">&#10003;</i>Words</p><p class="a" data-at="2.40"><i class="no">&#10005;</i>Pictures of pages too</p></div><div class="ls-col a hl" data-at="1.20"><h4>A .md file</h4><p class="a" data-at="2.00"><i class="ok">&#10003;</i>Words</p><p class="a" data-at="2.70"><i class="ok">&#10003;</i>Nothing extra</p></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 4/4 · Your move</div><div class="ls-h" data-at="0.3">You rarely open them</div></div><div class="ls-vis"><div class="ls-chips"><span class="ls-c a pop x" data-at="0.90">Edit by hand</span><span class="ls-to a" data-at="1.80">&rarr;</span><span class="ls-c a pop hl" data-at="2.70">Ask Claude to change it</span></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">Lesson 9 · 20 sec</div><div class="ls-h">What is a .md file?</div><button class="playbig" type="button">Play lesson 9</button><p>No sound needed.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">That is the idea.</div><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div></div>
       <div class="ctrl"><button class="pp" type="button">Play</button><button class="back hideS" type="button">Back</button><div class="segs"></div><button class="next" type="button">Next</button></div>
     </div>
     <div class="label">The bottom line</div>
-    <div class="bl"><ul><li><b>Two meters: one resets about every five hours, one every week.</b></li><li>Claude rereads the whole chat with every message. Long chats, big models and high effort use the most.</li><li>New task, new chat. Use the right size. Give Claude the one file it needs.</li></ul></div>
-    <div class="label">Quick check</div>
-    <div class="game" data-game="l9"></div>
-    <div class="label">One thing to try today</div>
-    <p>When a chat gets long, paste this. Then start a new chat with the summary.</p>
-    <div class="copy"><div class="copy-bar"><span>Copy and paste</span><button data-copy="l9p">Copy</button></div><pre id="l9p">Sum up what we decided in this chat in 8 short bullets, so I can paste it into a new chat and continue there.</pre></div>
+    <div class="bl"><ul><li><b>A .md file is a plain text note with a few simple marks for titles and lists.</b></li><li>Claude reads them quickly and cheaply. That is why your folder uses them.</li><li>You do not need to edit them yourself. Ask Claude to change them for you.</li></ul></div>
+    <div class="label">Try it: read the marks</div>
+    <div class="game" id="game9" data-game="l9"></div>
+    <div class="label">One thing to try in Claude today</div>
+    <p>Paste this in your setup project.</p>
+    <div class="copy"><div class="copy-bar"><span>See your own .md files</span><button data-copy="l9p">Copy</button></div><pre id="l9p">Open working-profile.md and show me what it says, in plain words. Then explain what the # and - marks in it do.</pre></div>
     <div class="finishrow"><button class="btn" type="button" data-done="l9">I get it. Mark lesson 9 done</button></div>
   </div>
 </section>
 
-<section class="lesson" id="l10" data-id="l10">
-  <div class="lesson-top"><div class="n">10</div><div><h2>What is a .md file?</h2><div class="tease">Your Claude folder is full of them. Nobody told you what they are.</div></div><span class="state">1 min</span></div>
+<section class="lesson" id="l10" data-id="l10" data-len="20 sec">
+  <div class="lesson-top"><div class="n">10</div><div><h2>How Claude remembers</h2><div class="tease">It forgets every chat. So how does it know you next time?</div></div><span class="state">20 sec</span></div>
   <div class="lesson-body">
-    <div class="film" id="film10">
-      <div class="stage" tabindex="0" aria-label="Lesson 10 animation. Press space to play or pause.">
-        <div class="scene" data-dur="8.5"><div class="tagline">Start here</div><div class="bubble me a" data-at="0.3">What is a .md file? My folder is full of them.</div><div class="bubble ai a" data-at="1.5"><span data-type="The simplest kind of file there is." data-at="1.7" data-cps="34"></span></div><div class="clear"></div><div class="bigq a pop" data-at="4.4">Just words.</div><div class="capline"><span>Your Claude folder is full of files ending in .md. Nobody ever told you what they are.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">The idea</div><div class="monobox"><div class="a" data-at="0.5"># March webinar</div><div class="a" data-at="1.4">- Audience: small business owners</div><div class="a" data-at="2.3">- Date: 12 March</div><div class="a" data-at="3.2">**Goal:** 200 sign-ups</div></div><div class="capline"><span>A .md file is plain text with a few simple marks. A hash makes a title. A dash makes a list.</span></div></div>
-        <div class="scene" data-dur="9.5"><div class="tagline">Why Claude likes it</div><div class="cmp"><div class="col  a" data-at="0.3"><h4>A PDF or Word file</h4><p class="a" data-at="0.9">Words plus layout and fonts.</p><p class="a" data-at="2.4">Claude also gets every page as a picture.</p><p class="a" data-at="3.9">Costs many tokens.</p></div><div class="col good a" data-at="0.3"><h4>A .md file</h4><p class="a" data-at="1.25">Only the words.</p><p class="a" data-at="2.75">Nothing hidden.</p><p class="a" data-at="4.25">Costs few tokens.</p></div></div><div class="capline"><span>A PDF carries layout, fonts and a picture of every page. A .md file carries only the words.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">Why you will like it</div><div class="bigtext a" data-at="0.4">Claude reads it easily.<br><em>So can you.</em></div><div class="capline"><span>That is why Claude&#x27;s notes about you are .md files. Open one. You can read every word, and fix it.</span></div></div>
-        <div class="scene" data-dur="9.5"><div class="tagline">A trick that saves your limit</div><div class="flow"><div class="fbox a" data-at="0.4">Long PDF or email</div><span class="arr a" data-at="1.9">&rarr;</span><div class="fbox a" data-at="1.9">A free AI tool<small>turns it into Markdown</small></div><span class="arr a" data-at="3.4">&rarr;</span><div class="fbox a" data-at="3.4">Save as .md<small>in 00_Inbox</small></div><span class="arr a" data-at="4.9">&rarr;</span><div class="fbox a" data-at="4.9">Claude<small>reads it for less</small></div></div><div class="capline"><span>Let a free AI tool turn a long PDF or email into Markdown first. Then give that to Claude.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">Your rule</div><div class="three3" style="grid-template-columns:repeat(2,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Use it when</b><small>You only need the words: reports, emails, notes.</small></div><div class="a" data-at="1.9"><i>2</i><b>Skip it when</b><small>The charts, tables or layout matter.</small></div></div><div class="capline"><span>Use the trick when you only need the words. Keep the original when the charts or the layout matter.</span></div></div>
-        <div class="scene" data-dur="7.5"><div class="tagline">Next lesson</div><div class="bigtext a" data-at="0.4">Some apps use Claude with<br><em>no chat window at all.</em></div><div class="capline"><span>Next: what an API is.</span></div></div>
-        <div class="poster"><div><button class="playbig" type="button">Play lesson 10</button><p>One minute. No sound needed.</p></div></div>
-        <div class="endcard" hidden><div><b>That is the whole course.</b><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div>
-      </div>
+    <div class="film ls" id="film10">
+      <div class="stage" tabindex="0" aria-label="Lesson 10 animation, 20 seconds: Every chat starts fresh. Your folder remembers. Teach it once. You stay in charge. Press space to play or pause."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 1/4 · Start here</div><div class="ls-h" data-at="0.3">Every chat starts fresh</div></div><div class="ls-vis"><div class="ls-chat"><div class="ls-b me a" data-at="0.80">Like last time, please.</div><div class="ls-b ai a" data-at="1.70"><span data-type="Can you remind me what we did?" data-at="1.90" data-cps="34"></span></div></div></div></div><div class="scene" data-dur="5.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 2/4 · The idea</div><div class="ls-h" data-at="0.3">Your folder remembers</div><div class="ls-p ls-t a" data-at="0.9">Claude reads them first.</div></div><div class="ls-vis"><div class="ls-files"><div class="ls-file a pop" data-at="0.90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/></svg><span>working-profile<b>.md</b></span></div><div class="ls-file a pop" data-at="1.25"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/></svg><span>MEMORY<b>.md</b></span></div><div class="ls-file a pop" data-at="1.60"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/></svg><span>CLAUDE<b>.md</b></span></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 3/4 · How it works</div><div class="ls-h" data-at="0.3">Teach it once</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>Remember this</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a" data-at="1.70"><b>A dated line in MEMORY.md</b></div><span class="ls-arr a" data-at="2.15"><i></i></span><div class="ls-node a hl" data-at="2.50"><b>Known next time</b></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 4/4 · Your move</div><div class="ls-h" data-at="0.3">You stay in charge</div></div><div class="ls-vis"><div class="ls-tiles"><div class="ls-tile a" data-at="0.90"><i>1</i><b>Read it</b></div><div class="ls-tile a" data-at="1.35"><i>2</i><b>Fix it</b></div><div class="ls-tile a" data-at="1.80"><i>3</i><b>Delete it</b></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">Lesson 10 · 20 sec</div><div class="ls-h">How Claude remembers</div><button class="playbig" type="button">Play lesson 10</button><p>No sound needed.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">That is the idea.</div><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div></div>
       <div class="ctrl"><button class="pp" type="button">Play</button><button class="back hideS" type="button">Back</button><div class="segs"></div><button class="next" type="button">Next</button></div>
     </div>
     <div class="label">The bottom line</div>
-    <div class="bl"><ul><li><b>A .md file is plain text with a few simple marks.</b> .md is short for Markdown. It opens in Notepad.</li><li>Claude reads it easily, and it costs far fewer tokens than a PDF, because a PDF also sends a picture of every page.</li><li>To save your limit: let a free AI tool, such as ChatGPT or Gemini, turn a long PDF or email into Markdown, save it as .md, and give that to Claude.</li></ul></div>
-    <div class="label">Quick check</div>
-    <div class="game" data-game="l10"></div>
-    <div class="label">One thing to try today</div>
-    <p>Paste this in Copilot, ChatGPT or Gemini together with a PDF or a long email. Save the answer in 00_Inbox as a file ending in .md.</p>
-    <div class="copy"><div class="copy-bar"><span>Copy and paste</span><button data-copy="l10p">Copy</button></div><pre id="l10p">Turn this document into clean Markdown. Keep every heading, list and number. Leave out images, page numbers and footers. Give me only the Markdown, in one block.</pre></div>
+    <div class="bl"><ul><li><b>Claude does not keep your chats in its head. Your folder is its memory.</b></li><li>Say "remember this" and Claude writes it in MEMORY.md for next time.</li><li>It is your file. You can read, fix or delete anything in it.</li></ul></div>
+    <div class="label">Try it: what sticks?</div>
+    <div class="game" id="game10" data-game="l10"></div>
+    <div class="label">One thing to try in Claude today</div>
+    <p>Teach Claude one thing about you, then check it stuck.</p>
+    <div class="copy"><div class="copy-bar"><span>Teach Claude one thing</span><button data-copy="l10p">Copy</button></div><pre id="l10p">Remember this: ONE THING ABOUT HOW YOU LIKE TO WORK. Add it to MEMORY.md with today's date, then show me the line you added.</pre></div>
     <div class="finishrow"><button class="btn" type="button" data-done="l10">I get it. Mark lesson 10 done</button></div>
   </div>
 </section>
 
-<section class="lesson" id="l11" data-id="l11">
-  <div class="lesson-top"><div class="n">11</div><div><h2>What an API is</h2><div class="tease">How apps use Claude with no chat window at all.</div></div><span class="state">1 min</span></div>
+<section class="lesson" id="l11" data-id="l11" data-len="20 sec">
+  <div class="lesson-top"><div class="n">11</div><div><h2>Connectors</h2><div class="tease">The plug that lets Claude use your other tools.</div></div><span class="state">20 sec</span></div>
   <div class="lesson-body">
-    <div class="film" id="film11">
-      <div class="stage" tabindex="0" aria-label="Lesson 11 animation. Press space to play or pause.">
-        <div class="scene" data-dur="7.5"><div class="tagline">Start here</div><div class="bigtext a" data-at="0.4">You may have used AI today<br><em>without opening a chat.</em></div><div class="capline"><span>A summary button in an app. A smart reply in your inbox. No chat window. How?</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">The idea</div><div class="flow"><div class="fbox a" data-at="0.4">An app<small>any software</small></div><span class="arr a" data-at="1.9">&rarr;</span><div class="fbox a hl" data-at="1.9">API<small>the doorway</small></div><span class="arr a" data-at="3.4">&rarr;</span><div class="fbox a" data-at="3.4">The AI brain</div></div><div class="capline"><span>The app sends a question to the AI and gets an answer back. That doorway is called an API.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">How it works</div><div class="cmp"><div class="col  a" data-at="0.3"><h4>You, in the chat</h4><p class="a" data-at="0.9">You type the question</p><p class="a" data-at="2.4">You read the answer</p><p class="a" data-at="3.9">You pay a monthly plan</p></div><div class="col  a" data-at="0.3"><h4>An app, through the API</h4><p class="a" data-at="1.25">Code sends the question</p><p class="a" data-at="2.75">Code uses the answer</p><p class="a" data-at="4.25">It pays for each use</p></div></div><div class="capline"><span>It is the same brain. You reach it by typing. Apps reach it with code.</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">In one line</div><div class="bigtext a" data-at="0.4">API =<br><em>apps talking to the AI.</em></div><div class="capline"><span>No chat window. No person typing. Just two programs passing notes.</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">Your rule</div><div class="three3" style="grid-template-columns:repeat(2,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Do you need it?</b><small>No. Not for daily work.</small></div><div class="a" data-at="1.9"><i>2</i><b>Why know it?</b><small>So you understand when a vendor says: it uses the API.</small></div></div><div class="capline"><span>You do not need to use it. You only need to know the word.</span></div></div>
-        <div class="scene" data-dur="7.5"><div class="tagline">Next lesson</div><div class="bigtext a" data-at="0.4">And the plug that connects<br>Claude to <em>your tools?</em></div><div class="capline"><span>Next: connectors and MCP.</span></div></div>
-        <div class="poster"><div><button class="playbig" type="button">Play lesson 11</button><p>One minute. No sound needed.</p></div></div>
-        <div class="endcard" hidden><div><b>That is the idea.</b><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div>
-      </div>
+    <div class="film ls" id="film11">
+      <div class="stage" tabindex="0" aria-label="Lesson 11 animation, 20 seconds: Claude in a box. A connector is a plug. Read is safe, send needs care. Add one at a time. Press space to play or pause."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 1/4 · Start here</div><div class="ls-h" data-at="0.3">Claude in a box</div></div><div class="ls-vis"><div class="ls-chips"><span class="ls-c a pop x" data-at="0.90">Only what you paste</span><span class="ls-to a" data-at="1.80">&rarr;</span><span class="ls-c a pop hl" data-at="2.70">Your other tools too</span></div></div></div><div class="scene" data-dur="5.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 2/4 · The idea</div><div class="ls-h" data-at="0.3">A connector is a plug</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>Claude</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a" data-at="1.70"><b>Connector</b></div><span class="ls-arr a" data-at="2.15"><i></i></span><div class="ls-node a hl" data-at="2.50"><b>Your calendar or files</b></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 3/4 · How it works</div><div class="ls-h" data-at="0.3">Read is safe, send needs care</div></div><div class="ls-vis"><div class="ls-cmp"><div class="ls-col a" data-at="0.90"><h4>Reading</h4><p class="a" data-at="1.70"><i class="ok">&#10003;</i>Changes nothing</p></div><div class="ls-col a hl" data-at="1.20"><h4>Sending or changing</h4><p class="a" data-at="2.00"><i class="no">&#10005;</i>Cannot be undone</p><p class="a" data-at="2.70"><i class="ok">&#10003;</i>Always ask first</p></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 4/4 · Your move</div><div class="ls-h" data-at="0.3">Add one at a time</div></div><div class="ls-vis"><div class="ls-tiles"><div class="ls-tile a" data-at="0.90"><i>1</i><b>Pick one tool</b></div><div class="ls-tile a" data-at="1.35"><i>2</i><b>Read only first</b></div><div class="ls-tile a" data-at="1.80"><i>3</i><b>Then decide</b></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">Lesson 11 · 20 sec</div><div class="ls-h">Connectors</div><button class="playbig" type="button">Play lesson 11</button><p>No sound needed.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">That is the idea.</div><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div></div>
       <div class="ctrl"><button class="pp" type="button">Play</button><button class="back hideS" type="button">Back</button><div class="segs"></div><button class="next" type="button">Next</button></div>
     </div>
     <div class="label">The bottom line</div>
-    <div class="bl"><ul><li><b>An API is how apps talk to an AI with no chat window.</b></li><li>It is the same brain. You type to it. Apps send it code.</li><li>You do not need it for daily work. You only need to know the word.</li></ul></div>
-    <div class="label">Quick check</div>
-    <div class="game" data-game="l11"></div>
-    <div class="label">One thing to try today</div>
-    <p>Paste this in any chat.</p>
-    <div class="copy"><div class="copy-bar"><span>Copy and paste</span><button data-copy="l11p">Copy</button></div><pre id="l11p">Explain what an API is, using a restaurant as the example. Three sentences, no technical words.</pre></div>
+    <div class="bl"><ul><li><b>A connector lets Claude reach another app, like your email, calendar or online files.</b></li><li>Reading is low risk. Sending, deleting or changing needs your OK every time.</li><li>Start with one tool you use daily, and only connect what you trust.</li></ul></div>
+    <div class="label">Try it: which needs your OK?</div>
+    <div class="game" id="game11" data-game="l11"></div>
+    <div class="label">One thing to try in Claude today</div>
+    <p>Ask Claude what it could connect to, before you connect anything.</p>
+    <div class="copy"><div class="copy-bar"><span>Ask about connectors</span><button data-copy="l11p">Copy</button></div><pre id="l11p">Which of the tools I use could you connect to, and what would that let you do for me? I use: LIST YOUR TOOLS. Tell me what you could read, and what you could change. Do not connect anything yet.</pre></div>
     <div class="finishrow"><button class="btn" type="button" data-done="l11">I get it. Mark lesson 11 done</button></div>
   </div>
 </section>
 
-<section class="lesson" id="l12" data-id="l12">
-  <div class="lesson-top"><div class="n">12</div><div><h2>Connectors and MCP</h2><div class="tease">The plug that lets Claude use your other tools.</div></div><span class="state">1 min</span></div>
+<section class="lesson" id="l12" data-id="l12" data-len="20 sec">
+  <div class="lesson-top"><div class="n">12</div><div><h2>Which AI when</h2><div class="tease">Claude, ChatGPT, Gemini, Copilot. A simple way to choose.</div></div><span class="state">20 sec</span></div>
   <div class="lesson-body">
-    <div class="film" id="film12">
-      <div class="stage" tabindex="0" aria-label="Lesson 12 animation. Press space to play or pause.">
-        <div class="scene" data-dur="8.5"><div class="tagline">Start here</div><div class="bubble me a" data-at="0.3">Sum up this week&#x27;s emails from my clients.</div><div class="bubble ai a" data-at="1.5"><span data-type="I cannot see your email." data-at="1.7" data-cps="34"></span></div><div class="clear"></div><div class="bigq a pop" data-at="4.4">Why not?</div><div class="capline"><span>You ask about your email and Claude says it cannot see it. It is not broken. It is not plugged in.</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">The idea</div><div class="flow"><div class="fbox a" data-at="0.4">Claude</div><span class="arr a" data-at="1.9">&rarr;</span><div class="fbox a hl" data-at="1.9">Connector<small>the plug</small></div><span class="arr a" data-at="3.4">&rarr;</span><div class="fbox a" data-at="3.4">Gmail<small>or Drive, or your calendar</small></div></div><div class="capline"><span>A connector is a plug between Claude and one of your tools.</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">The other word</div><div class="bigtext a" data-at="0.4">MCP =<br><em>the shape of the plug.</em></div><div class="capline"><span>MCP is the standard behind the plugs. One shape that every tool can build for.</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">Why it matters</div><div class="three3" style="grid-template-columns:repeat(2,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Read</b><small>Look at your calendar. Find a file. Low risk.</small></div><div class="a" data-at="1.9"><i>2</i><b>Write</b><small>Send an email. Change a record. Needs your OK, every time.</small></div></div><div class="capline"><span>A plug can read, or it can also write. Reading is low risk. Writing needs your OK.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">How to add one</div><div class="three3" style="grid-template-columns:repeat(3,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Open Customize</b><small>Then Connectors.</small></div><div class="a" data-at="1.9"><i>2</i><b>Pick your app</b><small>Gmail, Google Drive and more.</small></div><div class="a" data-at="3.4"><i>3</i><b>Sign in</b><small>Claude tells you what it will be able to do.</small></div></div><div class="capline"><span>To add a plug: open Customize, then Connectors, pick your app and sign in.</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">Your rule</div><div class="flow"><div class="fbox a" data-at="0.4">Download the file</div><span class="arr a" data-at="1.9">&rarr;</span><div class="fbox a" data-at="1.9">Put it in 00_Inbox</div><span class="arr a" data-at="3.4">&rarr;</span><div class="fbox a" data-at="3.4">Ask Claude</div></div><div class="capline"><span>The simple way around it: download the file, put it in your inbox folder, and ask.</span></div></div>
-        <div class="scene" data-dur="7.5"><div class="tagline">Next lesson</div><div class="bigtext a" data-at="0.4">Claude. Copilot. Gemini. ChatGPT.<br><em>Which one, when?</em></div><div class="capline"><span>Last lesson: a simple way to choose.</span></div></div>
-        <div class="poster"><div><button class="playbig" type="button">Play lesson 12</button><p>One minute. No sound needed.</p></div></div>
-        <div class="endcard" hidden><div><b>That is the idea.</b><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div>
-      </div>
+    <div class="film ls" id="film12">
+      <div class="stage" tabindex="0" aria-label="Lesson 12 animation, 20 seconds: They are more alike than different. Go where the information is. Claude&#x27;s strong spot. Use more than one. Press space to play or pause."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 1/4 · Start here</div><div class="ls-h" data-at="0.3">They are more alike than different</div></div><div class="ls-vis"><div class="ls-chips"><span class="ls-c a pop x" data-at="0.90">Which is best?</span><span class="ls-to a" data-at="1.80">&rarr;</span><span class="ls-c a pop hl" data-at="2.70">Which can see my stuff?</span></div></div></div><div class="scene" data-dur="5.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 2/4 · The idea</div><div class="ls-h" data-at="0.3">Go where the information is</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>Where is it?</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a hl" data-at="1.70"><b>Use the AI that can see it</b></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 3/4 · How it works</div><div class="ls-h" data-at="0.3">Claude's strong spot</div></div><div class="ls-vis"><div class="ls-tiles"><div class="ls-tile a" data-at="0.90"><i>1</i><b>Your folder</b></div><div class="ls-tile a" data-at="1.35"><i>2</i><b>Your voice</b></div><div class="ls-tile a" data-at="1.80"><i>3</i><b>Long careful work</b></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">Part 4/4 · Your move</div><div class="ls-h" data-at="0.3">Use more than one</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>One AI finds it</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a" data-at="1.70"><b>You check it</b></div><span class="ls-arr a" data-at="2.15"><i></i></span><div class="ls-node a hl" data-at="2.50"><b>Claude shapes it</b></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">Lesson 12 · 20 sec</div><div class="ls-h">Which AI when</div><button class="playbig" type="button">Play lesson 12</button><p>No sound needed.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">That is the idea.</div><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div></div>
       <div class="ctrl"><button class="pp" type="button">Play</button><button class="back hideS" type="button">Back</button><div class="segs"></div><button class="next" type="button">Next</button></div>
     </div>
     <div class="label">The bottom line</div>
-    <div class="bl"><ul><li><b>A connector is a plug between Claude and one of your tools.</b> MCP is the standard behind the plugs.</li><li>Reading is low risk. Anything that sends or changes something needs your OK.</li><li>No connector for your app? Download the file, put it in 00_Inbox, and ask.</li></ul></div>
-    <div class="label">Quick check</div>
-    <div class="game" data-game="l12"></div>
-    <div class="label">One thing to try today</div>
-    <p>Paste this in Claude to see what is plugged in for you.</p>
-    <div class="copy"><div class="copy-bar"><span>Copy and paste</span><button data-copy="l12p">Copy</button></div><pre id="l12p">Which of my apps can you connect to right now? List them. If none, tell me how I can still give you a file.</pre></div>
+    <div class="bl"><ul><li><b>The big AIs do similar things. The real question is which one can see the information you need.</b></li><li>Claude with your folder is strong at work that needs to know you and your files.</li><li>It is fine to use more than one. Bring the facts to Claude, then let it shape the result.</li></ul></div>
+    <div class="label">Try it: pick the tool</div>
+    <div class="game" id="game12" data-game="l12"></div>
+    <div class="label">One thing to try in Claude today</div>
+    <p>Ask Claude to help you split your work between the AIs you use.</p>
+    <div class="copy"><div class="copy-bar"><span>Split my work</span><button data-copy="l12p">Copy</button></div><pre id="l12p">I use these AI tools: LIST THEM. For each one, tell me in one line what job it is best at for me. Then tell me which jobs I should bring to you, with my folder.</pre></div>
     <div class="finishrow"><button class="btn" type="button" data-done="l12">I get it. Mark lesson 12 done</button></div>
   </div>
 </section>
 
-<section class="lesson" id="l13" data-id="l13">
-  <div class="lesson-top"><div class="n">13</div><div><h2>Which tool when</h2><div class="tease">Claude, Copilot, Gemini, ChatGPT. A simple way to choose.</div></div><span class="state">1 min</span></div>
-  <div class="lesson-body">
-    <div class="film" id="film13">
-      <div class="stage" tabindex="0" aria-label="Lesson 13 animation. Press space to play or pause.">
-        <div class="scene" data-dur="7.5"><div class="tagline">Start here</div><div class="bigtext a" data-at="0.4">Four AI tools on your laptop.<br><em>Which one do you open?</em></div><div class="capline"><span>Most people open whichever tool is closest. There is a better way.</span></div></div>
-        <div class="scene" data-dur="8.5"><div class="tagline">The idea</div><div class="bigtext a" data-at="0.4">Ask one question:<br><em>where is the stuff?</em></div><div class="capline"><span>Do not start with the tool. Start with where the information lives.</span></div></div>
-        <div class="scene" data-dur="10"><div class="tagline">How it works</div><div class="three3" style="grid-template-columns:repeat(4,1fr)"><div class="a" data-at="0.4"><i>1</i><b>In my head</b><small>Claude, a quick chat</small></div><div class="a" data-at="1.9"><i>2</i><b>In my files</b><small>Claude, with your folder</small></div><div class="a" data-at="3.4"><i>3</i><b>In my email and calendar</b><small>Gemini or Copilot</small></div><div class="a" data-at="4.9"><i>4</i><b>On the page I am looking at</b><small>Ask Gemini in Chrome</small></div></div><div class="capline"><span>In your head: a quick chat. In your files: Claude with your folder. In your email and calendar: Gemini or Copilot. On a web page or video: Ask Gemini.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">Better together</div><div class="flow"><div class="fbox a" data-at="0.4">Gemini or Copilot<small>sums up the meeting</small></div><span class="arr a" data-at="1.9">&rarr;</span><div class="fbox a" data-at="1.9">You<small>copy the summary</small></div><span class="arr a" data-at="3.4">&rarr;</span><div class="fbox a" data-at="3.4">Claude<small>writes the deck</small></div></div><div class="capline"><span>The tools also work as a team. One finds the facts. Another does the writing.</span></div></div>
-        <div class="scene" data-dur="9"><div class="tagline">In the browser</div><div class="three3" style="grid-template-columns:repeat(2,1fr)"><div class="a" data-at="0.4"><i>1</i><b>Ask Gemini in Chrome</b><small>A button at the top of Chrome. Sums up the page or video in front of you.</small></div><div class="a" data-at="1.9"><i>2</i><b>Claude in Chrome</b><small>Can click and type on websites for you. It is a Chrome extension.</small></div></div><div class="capline"><span>Ask Gemini reads the page you are on. Claude in Chrome can act on it.</span></div></div>
-        <div class="scene" data-dur="8"><div class="tagline">You made it</div><div class="bigtext a" data-at="0.4">You now understand this better than<br><em>most people who use it daily.</em></div><div class="capline"><span>That is the foundation. The rest is practice.</span></div></div>
-        <div class="poster"><div><button class="playbig" type="button">Play lesson 13</button><p>One minute. No sound needed.</p></div></div>
-        <div class="endcard" hidden><div><b>That is the whole course.</b><button class="playbig again" type="button">Watch again</button><p>Then scroll down and try it yourself.</p></div></div>
-      </div>
-      <div class="ctrl"><button class="pp" type="button">Play</button><button class="back hideS" type="button">Back</button><div class="segs"></div><button class="next" type="button">Next</button></div>
-    </div>
-    <div class="label">The bottom line</div>
-    <div class="bl"><ul><li><b>Start with where the information lives, not with the tool.</b></li><li>In your head: a quick chat with Claude. In your files: Claude with your folder. In your email and calendar: Gemini for Google, Copilot for Microsoft. On a page or video: Ask Gemini in Chrome.</li><li>If you do not see a button, your version or country does not have it yet.</li></ul></div>
-    <div class="label">Quick check</div>
-    <div class="game" data-game="l13"></div>
-    <div class="label">One thing to try today</div>
-    <p>Paste this in a chat and fill in your real tasks.</p>
-    <div class="copy"><div class="copy-bar"><span>Copy and paste</span><button data-copy="l13p">Copy</button></div><pre id="l13p">These are my tasks this week: LIST YOUR TASKS. For each one, tell me which fits best: a quick chat, work on my files, or my email and calendar assistant. One line each.</pre></div>
-    <div class="finishrow"><button class="btn" type="button" data-done="l13">I get it. Mark lesson 13 done</button></div>
-  </div>
-</section>
-
-<footer><span>Made by @itsarisouss, with Claude.</span><button class="btn ghost" id="reset" type="button" style="padding:9px 16px;font-size:.85rem">Clear my progress</button></footer>
+<footer><span>Made by @itsarisouss, with Claude. Next: <a href="Tips-and-Tricks.html"><b>tips and tricks</b></a>, then <a href="AI-Bootcamp-Advanced.html"><b>skills and agents</b></a>.</span><button class="btn ghost" id="reset" type="button" style="padding:9px 16px;font-size:.85rem">Clear my progress</button></footer>
 </div>
 
+<script>
+/* lesson look: split each big headline into words so they rise in one by one */
+(function(){
+  [].forEach.call(document.querySelectorAll('.ls .scene .ls-h[data-at]'),function(h){
+    var at=+h.getAttribute('data-at'),k=0,frag=document.createDocumentFragment();
+    [].slice.call(h.childNodes).forEach(function(n){
+      var parts=n.nodeType===3?n.textContent.split(/(\s+)/):[n];
+      parts.forEach(function(p){
+        if(typeof p==='string'){if(!p)return;if(/^\s+$/.test(p)){frag.appendChild(document.createTextNode(' '));return}}
+        var w=document.createElement('span'),i=document.createElement('i');
+        w.className='ls-w';i.className='a';i.setAttribute('data-at',(at+k*0.09).toFixed(2));k++;
+        if(typeof p==='string')i.textContent=p;else i.appendChild(p);
+        w.appendChild(i);frag.appendChild(w);
+      });
+    });
+    h.textContent='';h.appendChild(frag);h.removeAttribute('data-at');
+  });
+})();
+</script>
 <script>
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
@@ -733,15 +865,8 @@ function Film(root){
 $$('.film').forEach(Film);
 
 /* ---------- the game ---------- */
-var ROUNDS=[
- {q:'Thank you for your <u>&nbsp;</u>',o:[['time',41],['email',33],['patience',19]],
-  fb:'<b>All three fit.</b> There is no single right answer, only likely ones. That is why Claude writes so easily.'},
- {q:'Our customers are mostly cafes, bakeries and <u>&nbsp;</u>',o:[['restaurants',46],['hotels',31],['bananas',0]],
-  fb:'<b>You guessed from what usually comes next.</b> So does Claude. It does not know who your customers really are unless you give it the file.'},
- {q:'The capital of Australia is <u>&nbsp;</u>',o:[['Sydney',0],['Canberra',0],['Melbourne',0]],
-  fb:'<b>It is Canberra.</b> Sydney is the famous one, so it sounds right. Sounding right and being right are two different things. That gap is where mistakes come from.'}
-];
-var GAMES={"l2": [{"q": "Which prompt gets the better post?", "o": [["Write a post about our product", 0], ["A post for small shop owners, to get guide downloads, using this file", 0]], "fb": "The second one names the reader, the goal and the source. Claude has something to work with.", "right": 1}, {"q": "Which is the better instruction?", "o": [["Do not be boring", 0], ["Open with one real customer problem", 0]], "fb": "Say what to do, not only what to avoid. Both Anthropic and OpenAI give this advice.", "right": 1}], "l3": [{"q": "You do not see a Cowork button in Claude. What does that mean?", "o": [["Cowork is built into every chat now", 0], ["Your account is broken", 0], ["You must install something", 0]], "fb": "Anthropic merged the two. If you still see the button, you are on the older layout and can click it.", "right": 0}, {"q": "You want one summary of the 12 PDFs in a folder. What do you do?", "o": [["Paste all 12 in by hand", 0], ["Ask Claude in the app, with your folder connected", 0]], "fb": "Claude opens the files itself and writes the summary. That is what agentic means.", "right": 1}], "l4": [{"q": "You want a brief built from files in your Claude folder. Which one?", "o": [["Claude in the browser", 0], ["The Claude desktop app", 0]], "fb": "Only the desktop app can reach the files on your computer.", "right": 1}, {"q": "You close the Claude app in the middle of a job on your folder. What happens?", "o": [["Claude loses your files until you open the app again", 0], ["Nothing changes", 0], ["Your files are deleted", 0]], "fb": "The task may keep running in the cloud, but your folder is only reachable while the app is open. Nothing is deleted.", "right": 0}, {"q": "Which of these is fine to give Claude?", "o": [["A public brochure", 0], ["Your bank statement", 0], ["Your password", 0]], "fb": "Public material is fine. Bank details and passwords stay out.", "right": 0}], "l5": [{"q": "A new AI tool comes out next month. What is your first question?", "o": [["Is it for talking, working or building?", 0], ["Is it the newest one?", 0], ["What is it called?", 0]], "fb": "The job tells you if you need it. The name tells you nothing.", "right": 0}, {"q": "Codex is closest to which part of Claude?", "o": [["A quick chat", 0], ["Work on your files", 0], ["The Code tab", 0]], "fb": "Both are for building software. Not something you need for everyday work.", "right": 2}], "l6": [{"q": "Turn 40 messy file names into a clean list. Which size?", "o": [["Small", 0], ["Medium", 0], ["Large", 0]], "fb": "A simple chore. A small model does it fast and uses very little.", "right": 0}, {"q": "Plan a product launch across three regions. Which size?", "o": [["Small", 0], ["Medium", 0], ["Large", 0]], "fb": "A hard problem with many parts. This is where a large model earns its cost.", "right": 2}], "l7": [{"q": "Claude gave a thin answer to a hard strategy question. First move?", "o": [["Raise the effort and ask again", 0], ["Start over in a new chat", 0], ["Switch to the largest model", 0]], "fb": "Effort is the cheaper dial. Try it first.", "right": 0}, {"q": "You want 20 subject lines, fast. Which effort?", "o": [["Low", 0], ["Medium", 0], ["High", 0]], "fb": "A quick, simple job. Low effort is fast and uses little.", "right": 0}], "l8": [{"q": "Which uses more tokens?", "o": [["A one line question", 0], ["A 30 page PDF", 0]], "fb": "Claude has to read every page. Reading costs tokens.", "right": 1}, {"q": "Does Claude&#x27;s answer use tokens too?", "o": [["Yes", 0], ["No", 0]], "fb": "Reading and writing both count. A long answer costs more than a short one.", "right": 0}], "l9": [{"q": "You finished the webinar plan. Now you need help with an unrelated email. Best move?", "o": [["Start a new chat", 0], ["Keep going in the same chat", 0], ["Wait five hours", 0]], "fb": "A new chat starts light. The old one would make Claude reread the whole webinar plan first.", "right": 0}, {"q": "Which uses the most of your limit?", "o": [["Ten short chats", 0], ["One very long chat on the largest model", 0]], "fb": "Every new message in a long chat costs more than the one before it.", "right": 1}], "l10": [{"q": "In a .md file, what does a # at the start of a line make?", "o": [["A title", 0], ["A comment", 0], ["A link", 0]], "fb": "One hash is a big title. Two hashes is a smaller one.", "right": 0}, {"q": "Claude needs only the words of a 60 page report. Cheapest way?", "o": [["Upload the PDF as it is", 0], ["Let a free AI tool turn it into Markdown first", 0]], "fb": "The Markdown version has only the words, so Claude reads it for far fewer tokens.", "right": 1}], "l11": [{"q": "A vendor says: our tool uses the Claude API. What does that mean?", "o": [["Their app sends work to Claude behind the scenes", 0], ["You must open Claude yourself", 0], ["It is a different, weaker AI", 0]], "fb": "Their software talks to Claude for you. You never see a chat window.", "right": 0}, {"q": "Do you need an API to use Claude?", "o": [["Yes", 0], ["No", 0]], "fb": "Claude is the app. You just type.", "right": 1}], "l12": [{"q": "Claude says it cannot see a file in your Google Drive. Best move?", "o": [["Download it and put it in 00_Inbox", 0], ["Paste your password so it can log in", 0], ["Give up and do it by hand", 0]], "fb": "Simple and safe. Never share a password.", "right": 0}, {"q": "Which one should need your OK every time?", "o": [["Reading a file", 0], ["Sending an email", 0]], "fb": "Reading changes nothing. Sending cannot be taken back.", "right": 1}], "l13": [{"q": "You need the key points of a 40 minute webinar on YouTube.", "o": [["Ask Gemini in Chrome", 0], ["Claude with your folder", 0], ["Gemini or Copilot", 0]], "fb": "The video is on the page in front of you. Ask Gemini reads what you are looking at.", "right": 0}, {"q": "You need a first draft of a brief from three files in your folder.", "o": [["Ask Gemini in Chrome", 0], ["Claude with your folder", 0], ["Gemini or Copilot", 0]], "fb": "The information is in your files. Open the Claude app with your folder.", "right": 1}, {"q": "What did my client ask me for last week?", "o": [["Claude, a quick chat", 0], ["Claude with your folder", 0], ["Gemini or Copilot", 0]], "fb": "The answer is in your email. Gemini sees Gmail and Copilot sees Outlook. Claude sees neither unless you connect it.", "right": 2}]};GAMES.l1=ROUNDS;
+var ROUNDS=[];
+var GAMES={"l1": [{"q": "See you <u>&nbsp;</u>", "o": [["soon", 44], ["later", 38], ["tomorrow", 15]], "fb": "<b>All three fit.</b> There is no single right answer, only likely ones. That is how Claude writes so fast."}, {"q": "My favourite food is <u>&nbsp;</u>", "o": [["pizza", 0], ["sushi", 0], ["pasta", 0]], "fb": "<b>You guessed, and so would Claude.</b> It cannot know your favourite food unless you tell it. Facts about you have to come from you."}, {"q": "The capital of Australia is <u>&nbsp;</u>", "o": [["Sydney", 0], ["Canberra", 0], ["Melbourne", 0]], "fb": "<b>It is Canberra.</b> Sydney is the famous one, so it sounds right. Sounding right and being right are not the same. That gap is where mistakes come from."}], "l2": [{"q": "Which prompt gets the better post?", "o": [["Write a post about my shop", 0], ["A post for coffee lovers, to bring them in on Saturday, in the style of this example", 0]], "fb": "The second one names the reader, the goal and an example. Claude has something to work with.", "right": 1}, {"q": "Which is the better instruction?", "o": [["Do not be boring", 0], ["Open with one real problem my reader has", 0]], "fb": "Say what to do, not only what to avoid.", "right": 1}], "l3": [{"q": "You want a summary of the 12 PDFs in a folder. What do you do?", "o": [["Paste all 12 in by hand", 0], ["Ask Claude in a project with that folder connected", 0]], "fb": "Claude opens the files itself and writes the summary. You only ask.", "right": 1}, {"q": "You want a quick idea for a birthday message. What do you need?", "o": [["Just a chat", 0], ["A project with a folder", 0]], "fb": "A quick question needs no folder. Just ask.", "right": 0}], "l4": [{"q": "You want a plan built from 3 files in your Claude folder. Where?", "o": [["Claude in the browser", 0], ["The Claude desktop app", 0]], "fb": "Only the desktop app can reach files on your computer.", "right": 1}, {"q": "Which of these is fine to give Claude?", "o": [["A public article", 0], ["Your bank password", 0], ["Your friend's medical details", 0]], "fb": "Public material is fine. Passwords and other people's private details stay out.", "right": 0}], "l5": [{"q": "Turn 40 messy file names into a clean list. Which size?", "o": [["Small", 0], ["Medium", 0], ["Large", 0]], "fb": "A simple chore. A small model does it fast and uses very little.", "right": 0}, {"q": "Plan a 3 month project with many moving parts. Which size?", "o": [["Small", 0], ["Medium", 0], ["Large", 0]], "fb": "A hard problem with many parts. This is where a large model earns its cost.", "right": 2}], "l6": [{"q": "Claude gave a thin answer to a hard question. First move?", "o": [["Raise the effort and ask again", 0], ["Start over in a new chat", 0], ["Give up", 0]], "fb": "Effort is the cheapest dial. Try it first.", "right": 0}, {"q": "You want 20 title ideas, fast. Which effort?", "o": [["Low", 0], ["Medium", 0], ["High", 0]], "fb": "A quick, simple job. Low is fast and uses little.", "right": 0}], "l7": [{"q": "Which uses more tokens?", "o": [["A one line question", 0], ["A 30 page PDF", 0]], "fb": "Claude has to read every page. Reading costs tokens.", "right": 1}, {"q": "Does Claude's own answer use tokens too?", "o": [["Yes", 0], ["No", 0]], "fb": "Reading and writing both count. A long answer costs more than a short one.", "right": 0}], "l8": [{"q": "You finished a trip plan. Now you need help with an email. Best move?", "o": [["Start a new chat", 0], ["Keep going in the same chat", 0]], "fb": "A new chat starts light. The old one would make Claude reread the whole trip plan first.", "right": 0}, {"q": "Which uses more of your limit?", "o": [["Ten short chats", 0], ["One very long chat on the largest model", 0]], "fb": "Every new message in a long chat costs more than the one before it.", "right": 1}], "l9": [{"q": "In a .md file, what does a # at the start of a line make?", "o": [["A title", 0], ["A comment", 0], ["A link", 0]], "fb": "One # is a big title. Two is a smaller one.", "right": 0}, {"q": "Claude needs only the words of a 60 page report. Cheapest way?", "o": [["Upload the PDF as it is", 0], ["Paste just the text, or a .md version", 0]], "fb": "Text alone is far fewer tokens than a PDF with every page as a picture.", "right": 1}], "l10": [{"q": "Claude got something wrong about you. Best move?", "o": [["Correct it and say: remember this", 0], ["Start a new account", 0], ["Live with it", 0]], "fb": "One line fixes it for every future chat.", "right": 0}, {"q": "Where does Claude look first to know you?", "o": [["Your files in the Claude folder", 0], ["Your other apps", 0]], "fb": "The folder is its notebook. That is why the setup builds it.", "right": 0}], "l11": [{"q": "Which one should need your OK every time?", "o": [["Reading a file", 0], ["Sending an email", 0]], "fb": "Reading changes nothing. Sending cannot be taken back.", "right": 1}, {"q": "Claude cannot see a file in another app. Simplest safe move?", "o": [["Download it and put it in 00_Inbox", 0], ["Give Claude your password", 0]], "fb": "Simple and safe. Never share a password.", "right": 0}], "l12": [{"q": "You need a first draft built from three files in your folder.", "o": [["Any AI in a browser", 0], ["Claude with your folder", 0]], "fb": "The information is in your files. Open the Claude app with your folder.", "right": 1}, {"q": "A new AI tool launches next month. Your first question?", "o": [["Is it the newest?", 0], ["Can it see the information I need?", 0]], "fb": "The job and the information decide. The name decides nothing.", "right": 1}]};
 function Game(root){var r=0,ROUNDS=GAMES[root.dataset.game];
   function render(){var R=ROUNDS[r];
     root.innerHTML='<div class="q">'+R.q+'</div><div class="opts">'+R.o.map(function(o,i){return '<button type="button" data-i="'+i+'">'+o[0]+'</button>'}).join('')+'</div><div class="fb"></div>';
@@ -756,7 +881,7 @@ function Game(root){var r=0,ROUNDS=GAMES[root.dataset.game];
 $$('.game').forEach(Game);
 
 /* ---------- lessons, progress, copy ---------- */
-var KEY='ai-bootcamp-v1',saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
+var KEY='kit-basics-v2',saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
 var lessons=$$('.lesson[data-id]');
 function paint(){var c=0;lessons.forEach(function(l){var d=!!saved[l.dataset.id];if(d)c++;l.classList.toggle('done',d);$('.state',l).textContent=d?'Done':'1 min';
   var b=$('[data-done]',l);if(b)b.textContent=d?'Done. Watch it again any time':'I get it. Mark lesson '+l.dataset.id.slice(1)+' done'});
@@ -770,7 +895,7 @@ $$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
   var el=document.getElementById(b.getAttribute('data-copy')),txt=el.textContent,o=b.getAttribute('data-label')||b.textContent;b.setAttribute('data-label',o);
   function done(){b.textContent='Copied. Now paste it.';b.classList.add('ok');clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=o;b.classList.remove('ok')},2200)}
   function execCopy(){var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0';document.body.appendChild(ta);ta.focus();ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){ok=false}document.body.removeChild(ta);return ok}
-  function manual(){var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected. Press Ctrl+C';clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=o},4500)}
+  function manual(){var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected. Press Ctrl+C or Cmd+C';clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=o},4500)}
   if(execCopy()){done();return}
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,manual)}else{manual()}}catch(e){manual()}
 })});
