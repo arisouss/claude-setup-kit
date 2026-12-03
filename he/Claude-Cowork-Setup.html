@@ -425,6 +425,18 @@ html[data-look] .win-bar{background:#f7f4ee}
 html[data-look] .bub.ai{background:#f1ede4}
 html[data-look] .tree{background:#faf8f3}
 
+/* fixes 2 (3 Dec 2026): the top bar fits on laptop screens, so "Download the kit" and the language toggle are not cut off */
+@media (max-width:1200px){
+  html[data-look] .sitenav .brand span{display:none}
+  html[data-look] .sitenav .brand{margin-right:6px}
+  html[data-look] .sitenav a.tabl{padding-left:7px;padding-right:7px;font-size:.84rem}
+  html[data-look] .sitenav a.dlall{padding:7px 12px}
+}
+/* the "learning in public" note, first line of every footer */
+.kit-note{flex-basis:100%;margin:0 0 6px;font-size:.9rem;line-height:1.55;color:var(--mut)}
+.kit-note b{color:var(--ink)}
+.kit-note a{color:var(--acc-ink,#b3151a);font-weight:600}
+
 /* home page only: words left, the moving chat right, the maker on the corner */
 html[data-look] .hero{padding:64px 0 44px}
 html[data-look] .hero-in{max-width:1100px;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
@@ -552,9 +564,10 @@ if(KEEP.test(arrive)&&!/^#(setup|prompts|skills|help)$/.test(arrive)){var done=0
 </header>
 
 <div class="wrap">
+  <div class="u2-note rv" id="hello"><h3>הערה קצרה מארי</h3><p>אני לא חוקר ב-Anthropic ואין לי את כל התשובות. אני לומד את זה יחד איתכם: בודק דברים, שובר את ההגדרות של עצמי ורושם מה באמת עובד. AI זז מהר. אם משהו כאן לא מעודכן, לא ברור או פשוט שגוי, כתבו לי ל-<a href="mailto:itsarisouss@gmail.com"><bdi>itsarisouss@gmail.com</bdi></a> ואני אתקן.</p></div>
   <h2 class="sec-title rv">למה תיקיית Claude?</h2>
   <div class="idea">
-    <div class="rv" style="--c:var(--p1)"><div class="n">1</div><h3>Claude שוכח</h3><p>כל שיחה חדשה מתחילה מאפס. הוא לא מכיר אתכם, את העבודה שלכם או את הסגנון שלכם.</p></div>
+    <div class="rv" style="--c:var(--p1)"><div class="n">1</div><h3>Claude שוכח</h3><p>שיחה חדשה מתחילה כמעט מאפס. הזיכרון המובנה שלו קל. הוא לא באמת מכיר אתכם, את העבודה שלכם או את הסגנון שלכם.</p></div>
     <div class="rv" style="--c:var(--p3)"><div class="n">2</div><h3>התיקייה היא המחברת שלו</h3><p>מי אתם, איך אתם אוהבים לקבל תשובות, על מה אתם עובדים. Claude קורא אותה ראשונה.</p></div>
     <div class="rv" style="--c:var(--p4)"><div class="n">3</div><h3>מסבירים פעם אחת</h3><p>כל פרויקט משתמש באותה תיקייה. תשובות טובות יותר, פחות הקלדה.</p></div>
   </div>
@@ -576,7 +589,7 @@ if(KEEP.test(arrive)&&!/^#(setup|prompts|skills|help)$/.test(arrive)){var done=0
     <div class="step rv" data-id="1a"><div class="step-top"><span class="tag"><bdi dir="ltr">1A</bdi></span><h3>פותחים את אפליקציית Claude</h3><input type="checkbox" class="sx-state" hidden aria-hidden="true" tabindex="-1"></div>
       <p><b>Mac:</b> לוחצים <span class="kc"><kbd>Cmd</kbd> + <kbd>Space</kbd></span> ומקלידים <code>Claude</code>. <b>Windows:</b> לוחצים על מקש Windows ומקלידים <code>Claude</code>. פותחים את האפליקציה שנקראת <b>Claude</b>.</p>
       <p>עוד אין לכם את האפליקציה? נכנסים ל-<code>claude.com/download</code>, בוחרים Mac או Windows, מורידים ומתקינים.</p>
-      <p class="why">למה האפליקציה ולא האתר? רק האפליקציה למחשב יכולה לעבוד עם תיקייה במחשב שלכם. והתיקייה הזאת היא בדיוק מה שהמדריך הזה בונה.</p>
+      <p class="why">למה האפליקציה ולא האתר? האפליקציה למחשב היא זו שפותחת תיקייה במחשב שלכם. גם מהדפדפן ומהטלפון אפשר להגיע לתיקייה, אבל רק כשהאפליקציה פתוחה באותו מחשב. והתיקייה הזאת היא בדיוק מה שהמדריך הזה בונה.</p>
       <p class="see"><span><b>מה אמור להופיע:</b> אפליקציית Claude פתוחה, ולא עמוד בדפדפן.</span></p></div>
 
     <div class="step rv" data-id="1b"><div class="step-top"><span class="tag"><bdi dir="ltr">1B</bdi></span><h3>מתחברים</h3><input type="checkbox" class="sx-state" hidden aria-hidden="true" tabindex="-1"></div>
@@ -587,7 +600,7 @@ if(KEEP.test(arrive)&&!/^#(setup|prompts|skills|help)$/.test(arrive)){var done=0
     <div class="step rv" data-id="1c"><div class="step-top"><span class="tag"><bdi dir="ltr">1C</bdi></span><h3>בוחרים Sonnet 5.5, ברמת Medium</h3><input type="checkbox" class="sx-state" hidden aria-hidden="true" tabindex="-1"></div>
       <p><b>1.</b> לוחצים על שם המודל, ליד כפתור השליחה.</p>
       <div class="mx has-pt" role="img" aria-label="תיבת ההודעה של Claude. שם המודל, Sonnet 5.5 Medium, נמצא ליד כפתור השליחה."><div class="mx-box"><div class="mx-ph">How can I help you today?</div><div class="mx-row"><span class="mx-ic mx-plus"></span><span class="mx-sp"></span><span class="mx-chip hl">Sonnet 5.5 <span>Medium</span><span class="mx-pt" aria-hidden="true"><b>לוחצים כאן</b></span></span><span class="mx-ic"></span><span class="mx-ic mx-send"></span></div></div></div>
-      <p><b>2.</b> בוחרים <b>Sonnet 5.5</b>. אם מופיע <b>Effort</b> (כמה מאמץ Claude משקיע בחשיבה), בוחרים <b>Medium</b>, כלומר בינוני.</p>
+      <p><b>2.</b> בוחרים <b>Sonnet 5.5</b>. אם מופיע <b>Effort</b> (כמה מאמץ Claude משקיע בחשיבה), בודקים שכתוב <b>Medium</b>, כלומר בינוני. אם לא, בוחרים <bdi dir="ltr">Medium</bdi>. כל מודל מסמן בתפריט הזה את ברירת המחדל שלו.</p>
       <div class="mx" role="img" aria-label="התפריט פתוח: Sonnet 5.5 נבחר, ו-Effort על Medium."><div class="mx-menu"><div class="mx-item on">Sonnet 5.5</div><div class="mx-sep"></div><div class="mx-item">Effort <span class="mx-val">Medium</span></div></div><div class="mx-box"><div class="mx-ph">How can I help you today?</div><div class="mx-row"><span class="mx-ic mx-plus"></span><span class="mx-sp"></span><span class="mx-chip hl">Sonnet 5.5 <span>Medium</span></span><span class="mx-ic"></span><span class="mx-ic mx-send"></span></div></div></div>
       <p class="cap">המחשה. המסך אצלכם יכול להיראות קצת אחרת, ושמות המודלים משתנים עם הזמן.</p>
       <p class="why">למה דווקא הוא? זה הגודל האמצעי: טוב ומהיר לעבודה של כל יום. שיעור 5 <a href="AI-Bootcamp.html">ביסודות</a> מסביר את הגדלים.</p>
@@ -807,7 +820,7 @@ if(KEEP.test(arrive)&&!/^#(setup|prompts|skills|help)$/.test(arrive)){var done=0
 כשתסיים, שאל אותי שאלת כן או לא אחת על הצעד הבא.</pre></div><p class="u2-after">מחליפים את מה שבסוגריים המרובעים. שומרים על ארבעת החלקים.</p></div>
     <div class="card rv" data-f="start"><div class="u2-pt"><span>כל AI</span><span>מתחילים</span></div><h3>קודם תוכנית, אחר כך ביצוע</h3><div class="copy short"><div class="copy-bar"><span>פרומפט להעתקה</span><button data-copy="c6">העתקה</button></div><pre id="c6" dir="rtl">לפני שאתה כותב או יוצר משהו, תן לי 3 גישות שונות, 2 שורות לכל אחת: בשביל מי היא, ולמה היא תעבוד. אחר כך חכה שאבחר אחת. רק אחרי שאבחר, כתוב את הגרסה המלאה.</pre></div></div>
     <div class="card rv" data-f="start"><div class="u2-pt"><span>Claude</span><span>מתחילים</span></div><h3>נותנים ל-Claude לראיין אתכם קודם</h3><div class="copy short"><div class="copy-bar"><span>פרומפט להעתקה</span><button data-copy="c7">העתקה</button></div><pre id="c7" dir="rtl">אני רוצה עזרה ב[המשימה]. לפני שמתחילים, שאל אותי את השאלות שאתה צריך תשובות עליהן כדי לעשות את זה טוב. שאלה אחת בכל פעם.</pre></div></div>
-    <div class="card rv" data-f="start"><div class="u2-pt"><span>Claude</span><span>מתחילים</span></div><h3>הופכים משימה שחוזרת על עצמה לסקיל</h3><div class="copy short"><div class="copy-bar"><span>פרומפט להעתקה</span><button data-copy="c8">העתקה</button></div><pre id="c8" dir="rtl">את המשימה הזאת יוצא לי לעשות הרבה: [מתארים את המשימה]. הפוך אותה לסקיל לשימוש חוזר. קודם שאל אותי איך נראית תוצאה טובה וממה להימנע, שאלה אחת בכל פעם. אחר כך כתוב <bdi dir="ltr">SKILL.md</bdi> עם: מתי משתמשים בו, הצעדים, הכללים, רשימת בדיקת איכות ודוגמה אחת. הראה לי אותו לפני שאתה שומר.</pre></div></div>
+    <div class="card rv" data-f="start"><div class="u2-pt"><span>Claude</span><span>מתחילים</span></div><h3>הופכים משימה שחוזרת על עצמה לסקיל</h3><div class="copy short"><div class="copy-bar"><span>פרומפט להעתקה</span><button data-copy="c8">העתקה</button></div><pre id="c8" dir="rtl">את המשימה הזאת יוצא לי לעשות הרבה: [מתארים את המשימה]. הפוך אותה לסקיל לשימוש חוזר. קודם שאל אותי איך נראית תוצאה טובה וממה להימנע, שאלה אחת בכל פעם. אחר כך כתוב <bdi dir="ltr">SKILL.md</bdi> עם: מתי משתמשים בו, הצעדים, הכללים ודוגמה אחת לתוצאה טובה. הראה לי אותו לפני שאתה שומר.</pre></div></div>
     <div class="card rv" data-f="write"><div class="u2-pt"><span>Claude</span><span>כתיבה</span></div><h3>טיוטה עם מקור ודוגמה</h3><div class="bad"><span class="lab">חלש</span>תכתוב פוסט על המוצר החדש שלי.</div><div class="good"><span class="lab">חזק</span>אומר מי הקורא, מה המטרה, מה המקור ומה הדוגמה. ואז מבקש מ-Claude לבדוק את העבודה של עצמו.</div><div class="copy short"><div class="copy-bar"><span>פרומפט להעתקה</span><button data-copy="c9">העתקה</button></div><pre id="c9" dir="rtl">כתוב [פוסט, מייל או עמוד] בשביל [מי שקורא את זה] על [הנושא]. המטרה: [מה הם צריכים לעשות או לחשוב]. השתמש רק בעובדות מתוך [שם הקובץ]. התאם לסגנון של הדוגמאות שלי ב-<bdi dir="ltr">02_Brand</bdi>. לפני שאתה מראה לי, בדוק כל עובדה מול הקובץ ותגיד לי מה לא הצלחת לבדוק.</pre></div></div>
     <div class="card rv" data-f="write"><div class="u2-pt"><span>Claude</span><span>כתיבה</span></div><h3>שיישמע כמוכם</h3><div class="copy short"><div class="copy-bar"><span>פרומפט להעתקה</span><button data-copy="c10">העתקה</button></div><pre id="c10" dir="rtl">קרא את הדוגמאות ב-<bdi dir="ltr">02_Brand</bdi>. כתוב מחדש את הטיוטה שלמטה כך שתישמע כמוני: אותן עובדות, הטון שלי, המילים שלי. אחר כך כתוב את 3 השינויים הגדולים שעשית.
 
@@ -849,14 +862,14 @@ if(KEEP.test(arrive)&&!/^#(setup|prompts|skills|help)$/.test(arrive)){var done=0
 
     <div class="card skill rv"><span class="name">plain-rewrite</span><h3>כתיבה פשוטה</h3><p>כותב טיוטה מחדש כך שתישמע כאילו אדם כתב אותה. קצר, פשוט ועובדתי. כל עובדה נשארת. ההייפ יוצא.</p>
       <div class="dl"><div class="ico"></div><div class="t"><b><bdi dir="ltr">plain-rewrite.zip</bdi></b><span>למיילים, פוסטים, הודעות ותסריטים</span></div><a class="btn c" href="../downloads/skills/plain-rewrite.zip" download>הורדה</a></div>
-      <div class="copy short"><div class="copy-bar"><span>נסו את זה</span><button data-copy="c22">העתקה</button></div><pre id="c22" dir="rtl">השתמש בסקיל <bdi dir="ltr">plain-rewrite</bdi> על הטיוטה הזאת: [מדביקים כאן את הטיוטה]</pre></div>
-      </div>
+      <div class="copy short"><div class="copy-bar"><span>נסו את זה</span><button data-copy="c23">העתקה</button></div><pre id="c23" dir="rtl">השתמש בסקיל <bdi dir="ltr">plain-rewrite</bdi> על הטיוטה הזאת: [מדביקים כאן את הטיוטה]</pre></div>
+      <details><summary>לא מצליחים להוריד? Claude יבנה את זה בשבילכם</summary><div class="copy short"><div class="copy-bar"><span>פרומפט לבנייה</span><button data-copy="c22">העתקה</button></div><pre id="c22" dir="rtl">בנה לי סקיל לשימוש חוזר בשם "<bdi dir="ltr">plain-rewrite</bdi>". כשאתן לו טיוטה, הוא קודם רושם כל עובדה שיש בה: מספרים, שמות, תאריכים וטענות. אחר כך הוא כותב את הטיוטה מחדש במשפטים קצרים ופשוטים, רעיון אחד בכל משפט, ומתחיל בשורה התחתונה. הוא מוריד מילות הייפ, מילים מיותרות וקווים מפרידים ארוכים. הוא בודק את הגרסה החדשה מול רשימת העובדות, כך שכל עובדה נשארת בלי שינוי, ואף פעם לא מוסיף עובדה. הוא מראה קודם את הגרסה החדשה, ואחר כך 3 שורות על מה שהוא שינה. ביטויים שמפעילים אותו: "תכתוב את זה פשוט", "שיישמע אנושי", "תהדק את זה". הראה לי את הסקיל לפני שאתה שומר אותו.</pre></div></details></div>
 
 
     <div class="card skill rv"><span class="name">fresh-angles</span><h3>זוויות חדשות</h3><p>זורק את הרעיונות הראשונים והצפויים. נותן זוויות לפוסט, למודעה, לקמפיין או לפתיח, שהן לא אלה שיש לכולם.</p>
       <div class="dl"><div class="ico"></div><div class="t"><b><bdi dir="ltr">fresh-angles.zip</bdi></b><span>לסיעור מוחות</span></div><a class="btn c" href="../downloads/skills/fresh-angles.zip" download>הורדה</a></div>
-      <div class="copy short"><div class="copy-bar"><span>נסו את זה</span><button data-copy="c23">העתקה</button></div><pre id="c23" dir="rtl">השתמש בסקיל <bdi dir="ltr">fresh-angles</bdi>: תן לי זוויות על [הנושא] בשביל [מי שקורא את זה].</pre></div>
-      </div>
+      <div class="copy short"><div class="copy-bar"><span>נסו את זה</span><button data-copy="c25">העתקה</button></div><pre id="c25" dir="rtl">השתמש בסקיל <bdi dir="ltr">fresh-angles</bdi>: תן לי זוויות על [הנושא] בשביל [מי שקורא את זה].</pre></div>
+      <details><summary>לא מצליחים להוריד? Claude יבנה את זה בשבילכם</summary><div class="copy short"><div class="copy-bar"><span>פרומפט לבנייה</span><button data-copy="c24">העתקה</button></div><pre id="c24" dir="rtl">בנה לי סקיל לשימוש חוזר בשם "<bdi dir="ltr">fresh-angles</bdi>". כשאתן לו נושא, הוא שואל בשביל מי זה ומה הם צריכים לעשות או להרגיש, אם לא אמרתי. הוא כותב את 8 הזוויות הכי צפויות ושם אותן בצד. אחר כך הוא מחפש זוויות חדשות מארבעה מקומות: הרגע הכי גרוע של הקורא עם הבעיה, ההפך הכן ממה שכולם אומרים, פרט קטן אחד שרק מי שמבפנים שם לב אליו, והמחיר של לא לעשות כלום. הוא מוריד כל זווית שקרובה לאחת הצפויות, ומראה את 5 הטובות, לכל אחת כותרת, למה היא לא צפויה ומה החולשה שלה. אחר כך הוא מציג את 8 הזוויות שזרק. הוא אף פעם לא ממציא מספר או תוצאה. ביטויים שמפעילים אותו: "תן לי זוויות על", "סיעור מוחות", "שיהיה פחות גנרי". הראה לי את הסקיל לפני שאתה שומר אותו.</pre></div></details></div>
 
   </div>
   <div class="cards">
@@ -888,7 +901,7 @@ if(KEEP.test(arrive)&&!/^#(setup|prompts|skills|help)$/.test(arrive)){var done=0
 </div>
 </main>
 
-<div class="wrap"><footer><span>נבנה על ידי <bdi>@itsarisouss</bdi>, עם <bdi dir="ltr">Claude</bdi>. הבא בתור: <a href="AI-Bootcamp.html"><b>היסודות</b></a>, שיעורים קצרים על איך זה עובד. אחר כך <a href="Tips-and-Tricks.html"><b>טיפים וטריקים</b></a>, <a href="AI-Bootcamp-Advanced.html"><b>סקילים וסוכנים</b></a> ו-<a href="Claude-Code.html"><b>Claude Code</b></a>.</span><button class="btn ghost" id="reset" style="padding:9px 16px;font-size:.85rem">ניקוי הסימונים</button></footer></div>
+<div class="wrap"><footer><p class="kit-note" id="kit-note"><b>לומדים בפומבי.</b> אני לא עובד ב-Anthropic ואין לי את כל התשובות. אני לומד את זה יחד איתכם. ראיתם משהו לא מעודכן, לא ברור או שגוי? כתבו לי ל-<a href="mailto:itsarisouss@gmail.com"><bdi>itsarisouss@gmail.com</bdi></a> ואני אתקן.</p><span>נבנה על ידי <bdi>@itsarisouss</bdi>, עם <bdi dir="ltr">Claude</bdi>. הבא בתור: <a href="AI-Bootcamp.html"><b>2 היסודות</b></a>, שיעורים קצרים על איך זה עובד. אחר כך <a href="Tips-and-Tricks.html"><b>3 טיפים</b></a>, <a href="AI-Bootcamp-Advanced.html"><b>4 סקילים וסוכנים</b></a> ו-<a href="Claude-Code.html"><b><bdi>5 Claude Code</bdi></b></a>.</span><button class="btn ghost" id="reset" style="padding:9px 16px;font-size:.85rem">ניקוי הסימונים</button></footer></div>
 <div class="toast" id="toast"></div>
 
 <script>

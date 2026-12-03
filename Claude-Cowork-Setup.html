@@ -372,6 +372,18 @@ html[data-look] .win-bar{background:#f7f4ee}
 html[data-look] .bub.ai{background:#f1ede4}
 html[data-look] .tree{background:#faf8f3}
 
+/* fixes 2 (3 Dec 2026): the top bar fits on laptop screens, so "Download the kit" and the language toggle are not cut off */
+@media (max-width:1200px){
+  html[data-look] .sitenav .brand span{display:none}
+  html[data-look] .sitenav .brand{margin-right:6px}
+  html[data-look] .sitenav a.tabl{padding-left:7px;padding-right:7px;font-size:.84rem}
+  html[data-look] .sitenav a.dlall{padding:7px 12px}
+}
+/* the "learning in public" note, first line of every footer */
+.kit-note{flex-basis:100%;margin:0 0 6px;font-size:.9rem;line-height:1.55;color:var(--mut)}
+.kit-note b{color:var(--ink)}
+.kit-note a{color:var(--acc-ink,#b3151a);font-weight:600}
+
 /* home page only: words left, the moving chat right, the maker on the corner */
 html[data-look] .hero{padding:64px 0 44px}
 html[data-look] .hero-in{max-width:1100px;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
@@ -491,9 +503,10 @@ if(KEEP.test(arrive)&&!/^#(setup|prompts|skills|help)$/.test(arrive)){var done=0
 </header>
 
 <div class="wrap">
+  <div class="u2-note rv" id="hello"><h3>A quick note from Ari</h3><p>I am not a researcher at Anthropic and I do not have all the answers. I am learning this alongside you: testing things, breaking my own setup and writing down what works. AI moves fast. If something here is out of date, unclear or wrong, email me at <a href="mailto:itsarisouss@gmail.com">itsarisouss@gmail.com</a> and I will fix it.</p></div>
   <h2 class="sec-title rv">Why a Claude folder?</h2>
   <div class="idea">
-    <div class="rv" style="--c:var(--p1)"><div class="n">1</div><h3>Claude forgets</h3><p>Every new chat starts from zero. It does not know you, your work or your style.</p></div>
+    <div class="rv" style="--c:var(--p1)"><div class="n">1</div><h3>Claude forgets</h3><p>A new chat starts mostly fresh. Its built-in memory is light. It does not really know you, your work or your style.</p></div>
     <div class="rv" style="--c:var(--p3)"><div class="n">2</div><h3>The folder is its notebook</h3><p>Who you are, how you like answers, what you are working on. Claude reads it first.</p></div>
     <div class="rv" style="--c:var(--p4)"><div class="n">3</div><h3>You explain once</h3><p>Every project uses the same folder. Better answers, less typing.</p></div>
   </div>
@@ -514,7 +527,7 @@ if(KEEP.test(arrive)&&!/^#(setup|prompts|skills|help)$/.test(arrive)){var done=0
     <div class="step rv" data-id="1a"><div class="step-top"><span class="tag">1A</span><h3>Open the Claude app</h3><input type="checkbox" class="sx-state" hidden aria-hidden="true" tabindex="-1"></div>
       <p><b>Mac:</b> press <kbd>Cmd</kbd> + <kbd>Space</kbd> and type <code>Claude</code>. <b>Windows:</b> press the Windows key and type <code>Claude</code>. Open the app called <b>Claude</b>.</p>
       <p>No app yet? Go to <code>claude.com/download</code>, pick Mac or Windows, download it and install it.</p>
-      <p class="why">Why the app and not the website? Only the desktop app can work with a folder on your computer. That folder is what this whole guide builds.</p>
+      <p class="why">Why the app and not the website? The desktop app is what opens a folder on your computer. The web and phone apps can reach that folder too, but only while the desktop app is open on that computer. That folder is what this whole guide builds.</p>
       <p class="see"><span><b>You should see:</b> the Claude app open, not a page in your browser.</span></p></div>
 
     <div class="step rv" data-id="1b"><div class="step-top"><span class="tag">1B</span><h3>Sign in</h3><input type="checkbox" class="sx-state" hidden aria-hidden="true" tabindex="-1"></div>
@@ -525,7 +538,7 @@ if(KEEP.test(arrive)&&!/^#(setup|prompts|skills|help)$/.test(arrive)){var done=0
     <div class="step rv" data-id="1c"><div class="step-top"><span class="tag">1C</span><h3>Pick Sonnet 5.5, Medium</h3><input type="checkbox" class="sx-state" hidden aria-hidden="true" tabindex="-1"></div>
       <p><b>1.</b> Click the model name, next to the send button.</p>
       <div class="mx has-pt" role="img" aria-label="The Claude message box. The model name, Sonnet 5.5 Medium, is next to the send button."><div class="mx-box"><div class="mx-ph">How can I help you today?</div><div class="mx-row"><span class="mx-ic mx-plus"></span><span class="mx-sp"></span><span class="mx-chip hl">Sonnet 5.5 <span>Medium</span><span class="mx-pt" aria-hidden="true"><b>Click here</b></span></span><span class="mx-ic"></span><span class="mx-ic mx-send"></span></div></div></div>
-      <p><b>2.</b> Pick <b>Sonnet 5.5</b>. If you see <b>Effort</b>, set it to <b>Medium</b>.</p>
+      <p><b>2.</b> Pick <b>Sonnet 5.5</b>. If you see <b>Effort</b>, check that it says <b>Medium</b>. If it does not, pick Medium. Each model marks its own default in that menu.</p>
       <div class="mx" role="img" aria-label="The open menu: Sonnet 5.5 is picked and Effort is set to Medium."><div class="mx-menu"><div class="mx-item on">Sonnet 5.5</div><div class="mx-sep"></div><div class="mx-item">Effort <span class="mx-val">Medium</span></div></div><div class="mx-box"><div class="mx-ph">How can I help you today?</div><div class="mx-row"><span class="mx-ic mx-plus"></span><span class="mx-sp"></span><span class="mx-chip hl">Sonnet 5.5 <span>Medium</span></span><span class="mx-ic"></span><span class="mx-ic mx-send"></span></div></div></div>
       <p class="cap">Illustration. Your screen may look a little different, and model names change over time.</p>
       <p class="why">Why this one? It is the middle size: good and quick for everyday work. Lesson 5 in <a href="AI-Bootcamp.html">the basics</a> explains the sizes.</p>
@@ -743,7 +756,7 @@ Do not: invent numbers or quotes, or change any file.
 When you finish, ask me one yes or no question about the next step.</pre></div><p class="u2-after">Change the words in capitals. Keep the four parts.</p></div>
     <div class="card rv" data-f="start"><div class="u2-pt"><span>Any AI</span><span>Get started</span></div><h3>Plan before action</h3><div class="copy short"><div class="copy-bar"><span>Copy prompt</span><button data-copy="c6">Copy</button></div><pre id="c6">Before you write or make anything, give me 3 different approaches, 2 lines each: who it is for, and why it would work. Then wait for me to pick one. Only after I pick, write the full version.</pre></div></div>
     <div class="card rv" data-f="start"><div class="u2-pt"><span>Claude</span><span>Get started</span></div><h3>Let Claude interview you first</h3><div class="copy short"><div class="copy-bar"><span>Copy prompt</span><button data-copy="c7">Copy</button></div><pre id="c7">I want help with YOUR TASK. Before you start, ask me the questions you need answered to do it well. One question at a time.</pre></div></div>
-    <div class="card rv" data-f="start"><div class="u2-pt"><span>Claude</span><span>Get started</span></div><h3>Turn a task you repeat into a skill</h3><div class="copy short"><div class="copy-bar"><span>Copy prompt</span><button data-copy="c8">Copy</button></div><pre id="c8">I repeat this task often: DESCRIBE THE TASK. Turn it into a reusable skill. First ask me what good looks like and what to avoid, one question at a time. Then write a SKILL.md with: when to use it, the steps, the rules, a quality checklist and one example. Show it to me before you save it.</pre></div></div>
+    <div class="card rv" data-f="start"><div class="u2-pt"><span>Claude</span><span>Get started</span></div><h3>Turn a task you repeat into a skill</h3><div class="copy short"><div class="copy-bar"><span>Copy prompt</span><button data-copy="c8">Copy</button></div><pre id="c8">I repeat this task often: DESCRIBE THE TASK. Turn it into a reusable skill. First ask me what good looks like and what to avoid, one question at a time. Then write a SKILL.md with: when to use it, the steps, the rules and one example of a good result. Show it to me before you save it.</pre></div></div>
     <div class="card rv" data-f="write"><div class="u2-pt"><span>Claude</span><span>Writing</span></div><h3>Draft with a source and an example</h3><div class="bad"><span class="lab">Weak</span>Write a post about my new product.</div><div class="good"><span class="lab">Strong</span>Names the reader, the goal, the source and the example. Then asks Claude to check its own work.</div><div class="copy short"><div class="copy-bar"><span>Copy prompt</span><button data-copy="c9">Copy</button></div><pre id="c9">Write a POST, EMAIL OR PAGE for WHO READS IT about TOPIC. The goal is WHAT THEY SHOULD DO OR THINK. Use the facts in FILE NAME only. Match the style of my samples in 02_Brand. Before you show me, check every fact against the file and tell me what you could not check.</pre></div></div>
     <div class="card rv" data-f="write"><div class="u2-pt"><span>Claude</span><span>Writing</span></div><h3>Make it sound like you</h3><div class="copy short"><div class="copy-bar"><span>Copy prompt</span><button data-copy="c10">Copy</button></div><pre id="c10">Read the samples in 02_Brand. Rewrite the draft below so it sounds like me: same facts, my tone, my kind of words. Then list the 3 biggest changes you made.
 
@@ -785,14 +798,14 @@ DRAFT: PASTE IT HERE</pre></div></div>
 
     <div class="card skill rv"><span class="name">plain-rewrite</span><h3>Plain rewrite</h3><p>Rewrites a draft so it reads like a person wrote it. Short, plain and factual. Every fact stays. The hype goes.</p>
       <div class="dl"><div class="ico"></div><div class="t"><b>plain-rewrite.zip</b><span>For emails, posts, announcements and scripts</span></div><a class="btn c" href="downloads/skills/plain-rewrite.zip" download>Download</a></div>
-      <div class="copy short"><div class="copy-bar"><span>Try it</span><button data-copy="c22">Copy</button></div><pre id="c22">Make this plain: PASTE YOUR DRAFT HERE</pre></div>
-      </div>
+      <div class="copy short"><div class="copy-bar"><span>Try it</span><button data-copy="c23">Copy</button></div><pre id="c23">Make this plain: PASTE YOUR DRAFT HERE</pre></div>
+      <details><summary>No download? Let Claude build it</summary><div class="copy short"><div class="copy-bar"><span>Build prompt</span><button data-copy="c22">Copy</button></div><pre id="c22">Build me a reusable skill called "plain-rewrite". When I give it a draft, it first lists every fact in it: numbers, names, dates and claims. Then it rewrites the draft in short, plain sentences, one idea each, starting with the bottom line. It cuts hype words, filler and em dashes. It checks the rewrite against the fact list so every fact stays, unchanged, and it never adds a fact. It shows the rewrite first, then 3 lines on what it changed. Trigger phrases: "make this plain", "make this sound human", "tighten this". Show me the skill before you save it.</pre></div></details></div>
 
 
     <div class="card skill rv"><span class="name">fresh-angles</span><h3>Fresh angles</h3><p>Throws away the obvious first ideas. Gives you angles for a post, an ad, a campaign or a hook that are not the ones everyone has.</p>
       <div class="dl"><div class="ico"></div><div class="t"><b>fresh-angles.zip</b><span>For brainstorming</span></div><a class="btn c" href="downloads/skills/fresh-angles.zip" download>Download</a></div>
-      <div class="copy short"><div class="copy-bar"><span>Try it</span><button data-copy="c23">Copy</button></div><pre id="c23">Give me angles on TOPIC for WHO READS IT.</pre></div>
-      </div>
+      <div class="copy short"><div class="copy-bar"><span>Try it</span><button data-copy="c25">Copy</button></div><pre id="c25">Give me angles on TOPIC for WHO READS IT.</pre></div>
+      <details><summary>No download? Let Claude build it</summary><div class="copy short"><div class="copy-bar"><span>Build prompt</span><button data-copy="c24">Copy</button></div><pre id="c24">Build me a reusable skill called "fresh-angles". When I give it a topic, it asks who it is for and what they should do or feel, if I have not said. It writes the 8 most obvious angles and keeps them aside. Then it finds new angles from four places: the worst moment the reader has with the problem, the honest opposite of what everyone says, one small detail only an insider would notice, and the cost of doing nothing. It cuts any angle close to an obvious one and shows the best 5, each with a headline, why it is not obvious and its weakest point. Then it lists the 8 it threw away. It never invents a number or a result. Trigger phrases: "give me angles on", "brainstorm", "make this less generic". Show me the skill before you save it.</pre></div></details></div>
 
   </div>
   <div class="cards">
@@ -824,7 +837,7 @@ DRAFT: PASTE IT HERE</pre></div></div>
 </div>
 </main>
 
-<div class="wrap"><footer><span>Made by @itsarisouss, with Claude. Next: <a href="AI-Bootcamp.html"><b>the basics</b></a>, short lessons on how this works. Then <a href="Tips-and-Tricks.html"><b>tips and tricks</b></a>, <a href="AI-Bootcamp-Advanced.html"><b>skills and agents</b></a> and <a href="Claude-Code.html"><b>Claude Code</b></a>.</span><button class="btn ghost" id="reset" style="padding:9px 16px;font-size:.85rem">Clear my ticks</button></footer></div>
+<div class="wrap"><footer><p class="kit-note" id="kit-note"><b>Learning in public.</b> I am not from Anthropic and I do not have all the answers. I am figuring this out alongside you. Spot something out of date, unclear or wrong? Email me at <a href="mailto:itsarisouss@gmail.com">itsarisouss@gmail.com</a> and I will fix it.</p><span>Made by @itsarisouss, with Claude. Next: <a href="AI-Bootcamp.html"><b>2 The basics</b></a>, short lessons on how this works. Then <a href="Tips-and-Tricks.html"><b>3 Tips</b></a>, <a href="AI-Bootcamp-Advanced.html"><b>4 Skills and agents</b></a> and <a href="Claude-Code.html"><b>5 Claude Code</b></a>.</span><button class="btn ghost" id="reset" style="padding:9px 16px;font-size:.85rem">Clear my ticks</button></footer></div>
 <div class="toast" id="toast"></div>
 
 <script>
