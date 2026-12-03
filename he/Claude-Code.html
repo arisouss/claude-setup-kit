@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-look="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code: ערכת פתיחה</title>
+<style>
+/* Same calm look as the setup page. One accent. The animation is the star. */
+:root{--paper:#e9e4d8;--card:#f6f2e9;--bd:#d8d2c4;--ink:#141413;--text:#3d3a34;--mut:#77736a;--acc:#e5262b;--acc-ink:#b3151a;--tint:#f6e7e4;--ok:#2f7d32;--oktint:#e3eddc;--okbd:#c3d6ba;--bad:#b3401f;--badtint:#f4e1d9;--code:#e6e1d4;
+--font:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--mono:Consolas,"Cascadia Mono","SF Mono",Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--text);font:18px/1.7 var(--font);-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:0 24px}
+h1,h2,h3{color:var(--ink);margin:0;letter-spacing:-.02em}
+p{margin:0 0 16px}b{color:var(--ink)}
+[hidden]{display:none!important}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(233,228,216,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.top-in{max-width:980px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px}
+.logo{font-weight:800;font-size:.95rem;color:var(--ink);display:flex;align-items:center;gap:9px;white-space:nowrap}
+.logo i{width:20px;height:20px;border-radius:6px;background:var(--acc);display:block}
+.top a{margin-left:auto;font:600 .9rem var(--font);color:var(--text);text-decoration:none;border:1px solid #bdb9ae;border-radius:999px;padding:7px 16px}
+.top a:hover{color:var(--ink);border-color:var(--ink)}
+.prog{font:600 .82rem var(--font);color:var(--mut);white-space:nowrap}
+
+header.hero{padding:84px 0 20px}
+.kicker{font:700 .78rem var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--acc-ink);margin-bottom:18px}
+h1{font-size:clamp(2.3rem,5.6vw,3.4rem);line-height:1.08;font-weight:800;letter-spacing:-.03em}
+h1 em{font-style:normal;background:linear-gradient(transparent 64%,var(--acc) 64%,var(--acc) 94%,transparent 94%)}
+.lede{font-size:1.2rem;line-height:1.6;max-width:36em;margin:22px 0 0}
+
+/* lessons */
+.lesson{scroll-margin-top:76px;background:var(--card);border:1px solid var(--bd);border-radius:18px;margin-top:22px;box-shadow:0 2px 12px rgba(20,20,19,.04)}
+.lesson-top{display:flex;align-items:center;gap:16px;padding:22px 26px;cursor:pointer}
+.lesson .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--acc);color:var(--ink);font-weight:800;display:grid;place-items:center}
+.lesson h2{font-size:1.3rem;font-weight:700;line-height:1.25}
+.lesson .tease{font-size:.98rem;color:var(--mut);margin-top:2px}
+.lesson .state{margin-left:auto;flex:none;font:700 .72rem var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);background:var(--code);border-radius:999px;padding:5px 12px}
+.lesson.done .state{background:var(--oktint);color:var(--ok)}
+.lesson.soon{background:transparent;box-shadow:none}
+.lesson.soon .lesson-top{cursor:default}
+.lesson.soon .n{background:var(--code);color:var(--mut)}
+.lesson.soon h2{color:var(--mut)}
+.lesson.open{border:2px solid var(--ink)}
+.lesson-body{display:none;padding:4px 26px 30px}
+.lesson.open .lesson-body{display:block}
+.label{font:700 .76rem var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--acc-ink);margin:38px 0 12px}
+
+/* the little film */
+.film{border:1px solid #cfc9ba;border-radius:16px;overflow:hidden;background:#efeadf}
+.stage{position:relative;aspect-ratio:16/10;container-type:inline-size;overflow:hidden;cursor:pointer;background:#f3efe5;user-select:none}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s;padding:5cqw 6cqw 17cqw}
+.scene.on{opacity:1;visibility:visible}
+.capline{position:absolute;left:6cqw;right:6cqw;bottom:4cqw;font-size:3.5cqw;line-height:1.3;font-weight:700;color:var(--ink);min-height:9cqw;display:flex;align-items:flex-end}
+.capline span{background:rgba(243,239,229,.9);padding:.4cqw 0}
+.tagline{font:700 1.7cqw var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--acc-ink);margin-bottom:2.5cqw}
+.a{opacity:0;transform:translateY(2cqw);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.9,.2,1)}
+.a.in{opacity:1;transform:none}
+.a.pop{transform:scale(.6)}.a.pop.in{transform:none;transition:opacity .3s,transform .45s cubic-bezier(.3,1.7,.5,1)}
+.bubble{display:inline-block;max-width:78%;padding:1.6cqw 2.4cqw;border-radius:2cqw;font-size:2.7cqw;line-height:1.35;margin-bottom:1.8cqw}
+.bubble.me{background:var(--ink);color:#fff;float:right;clear:both;border-bottom-right-radius:.5cqw}
+.bubble.ai{background:#fff;color:var(--ink);border:1px solid var(--bd);float:left;clear:both;border-bottom-left-radius:.5cqw;min-width:40%}
+.clear{clear:both}
+.bigq{position:absolute;left:50%;top:57%;translate:-50% -50%;background:var(--acc);color:var(--ink);font-weight:800;font-size:4.6cqw;padding:2cqw 4cqw;border-radius:2.4cqw;white-space:nowrap;box-shadow:0 1.5cqw 4cqw rgba(20,20,19,.18);rotate:-2deg}
+.search{display:flex;align-items:center;gap:1.6cqw;border:.3cqw solid #b9b5aa;border-radius:6cqw;padding:1.4cqw 3cqw;font-size:2.7cqw;color:var(--mut);background:#fff;width:70%}
+.search i{width:2.4cqw;height:2.4cqw;border:.4cqw solid var(--mut);border-radius:50%;display:block;flex:none}
+.quote{position:relative;margin-top:3cqw;background:#fff;border:1px solid var(--bd);border-radius:2cqw;padding:2.6cqw 3cqw;width:78%}
+.quote q{display:block;font-size:3.6cqw;font-weight:700;color:var(--ink);line-height:1.25;quotes:"\201C" "\201D"}
+.quote small{display:block;margin-top:1cqw;font-size:2.2cqw;color:var(--mut)}
+.stamp{position:absolute;right:-12cqw;bottom:-4cqw;border:.6cqw solid var(--bad);color:var(--bad);font-weight:900;font-size:3.4cqw;letter-spacing:.14em;padding:.8cqw 2cqw;border-radius:1.2cqw;background:rgba(246,242,233,.95);rotate:8deg;white-space:nowrap}
+.sentence{font-size:5.4cqw;font-weight:800;color:var(--ink);line-height:1.2}
+.blank{display:inline-block;min-width:16cqw;border-bottom:.7cqw solid var(--ink);text-align:center;color:transparent;transition:color .3s,border-color .3s}
+.blank.in{color:var(--acc-ink);border-color:var(--acc-ink);opacity:1;transform:none}
+.bars{margin-top:3.4cqw;display:grid;gap:1.6cqw;width:86%}
+.bar{display:grid;grid-template-columns:11cqw 1fr 9cqw;align-items:center;gap:2cqw;font-size:2.8cqw;font-weight:700;color:var(--ink)}
+.bar i{display:block;height:3.4cqw;border-radius:2cqw;background:#ddd7c9;overflow:hidden}
+.bar i b{display:block;height:100%;width:0;background:var(--ink);border-radius:2cqw;transition:width .9s cubic-bezier(.2,.9,.2,1)}
+.bar.win i b{background:var(--acc)}
+.bar.in i b{width:var(--w)}
+.bar span:last-child{text-align:right;color:var(--mut);font-weight:600}
+.words{font-size:4.6cqw;font-weight:800;color:var(--ink);line-height:1.5;display:flex;flex-wrap:wrap;gap:1cqw 1.6cqw}
+.words span{background:#fff;border:1px solid var(--bd);border-radius:1.4cqw;padding:.2cqw 1.8cqw}
+.words span.new.in{background:var(--acc);border-color:var(--acc)}
+.counter{margin-top:4cqw;font-size:3cqw;font-weight:700;color:var(--mut)}
+.counter b{font-size:5.4cqw;color:var(--ink);font-variant-numeric:tabular-nums}
+.venn{position:relative;height:30cqw;width:74cqw;margin:1cqw auto 0}
+.venn div{position:absolute;top:0;width:44cqw;height:30cqw;border-radius:50%;display:grid;place-items:center;font-size:2.8cqw;font-weight:800;color:var(--ink);text-align:center;line-height:1.2}
+.venn .l{left:0;background:rgba(229,38,43,.30);padding-right:16cqw}
+.venn .r{right:0;background:rgba(47,125,50,.28);padding-left:16cqw}
+.venn .mid{left:50%;translate:-50% 0;width:20cqw;background:none;font-size:2.2cqw;font-weight:700;color:var(--text)}
+.venn .gap{left:-1cqw;top:auto;bottom:-3cqw;width:auto;height:auto;border-radius:1.4cqw;background:var(--badtint);border:.3cqw solid var(--bad);color:var(--bad);font-size:2.4cqw;padding:.8cqw 2cqw;white-space:nowrap}
+.three3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw;margin-top:1cqw}
+.three3 div{background:#fff;border:1px solid var(--bd);border-radius:2.2cqw;padding:2.6cqw 2.2cqw}
+.three3 i{width:5.4cqw;height:5.4cqw;border-radius:50%;background:var(--acc);color:var(--ink);font:800 2.8cqw var(--font);display:grid;place-items:center;margin-bottom:1.6cqw}
+.three3 b{display:block;font-size:2.9cqw;line-height:1.2}
+.three3 small{display:block;font-size:2.1cqw;color:var(--mut);margin-top:.8cqw;line-height:1.3}
+.doors{display:flex;gap:4cqw;justify-content:center;margin-top:2cqw}
+.door{width:17cqw;height:25cqw;border:.5cqw solid var(--ink);border-radius:1.6cqw 1.6cqw 0 0;background:#fff;position:relative;display:grid;place-items:end center;padding-bottom:2cqw;font-size:2.8cqw;font-weight:800;color:var(--ink)}
+.door::after{content:"";position:absolute;right:2cqw;top:50%;width:1.6cqw;height:1.6cqw;border-radius:50%;background:var(--ink)}
+.door.hl{background:var(--acc)}
+.note{position:absolute;right:3cqw;top:3cqw;font-size:1.7cqw;color:var(--mut)}
+
+.poster,.endcard{position:absolute;inset:0;display:grid;place-items:center;background:rgba(243,239,229,.9);text-align:center;z-index:3}
+.poster[hidden],.endcard[hidden]{display:none}
+.playbig{display:inline-flex;align-items:center;gap:1.6cqw;background:var(--ink);color:#fff;border:0;border-radius:99cqw;font:700 3cqw var(--font);padding:2.2cqw 4.4cqw;cursor:pointer}
+.playbig::before{content:"";border-left:2.2cqw solid #fff;border-top:1.4cqw solid transparent;border-bottom:1.4cqw solid transparent}
+.poster p,.endcard p{font-size:2.3cqw;color:var(--mut);margin:2cqw 0 0}
+.endcard b{display:block;font-size:4cqw;margin-bottom:2.4cqw}
+.ctrl{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#e4dfd2;border-top:1px solid #d3cdbf}
+.ctrl button{font:700 .86rem var(--font);background:var(--card);color:var(--ink);border:1px solid #bdb9ae;border-radius:9px;padding:8px 14px;cursor:pointer;min-height:38px;white-space:nowrap}
+.ctrl button:hover{border-color:var(--ink)}
+.ctrl .pp{background:var(--ink);color:#fff;border-color:var(--ink);min-width:86px}
+.segs{flex:1;display:flex;gap:4px}
+.segs i{flex:1;height:6px;border-radius:3px;background:#cfc9ba;overflow:hidden;display:block}
+.segs i b{display:block;height:100%;width:0;background:var(--ink)}
+
+/* bottom line, game, try */
+.bl{background:var(--tint);border:1px solid #e6c9c4;border-radius:14px;padding:22px 24px}
+.bl ul{margin:0;padding-left:22px}.bl li{margin:8px 0;color:var(--ink)}
+.game{border:1px solid var(--bd);border-radius:14px;padding:24px;background:#efeadf}
+.game .q{font-size:1.5rem;font-weight:800;color:var(--ink);line-height:1.3;margin-bottom:18px}
+.game .q u{text-decoration:none;display:inline-block;min-width:110px;border-bottom:4px solid var(--ink)}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{font:700 1rem var(--font);background:var(--card);color:var(--ink);border:2px solid #bdb9ae;border-radius:12px;padding:12px 20px;cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--ink)}
+.opts button.pick{border-color:var(--ink);background:var(--ink);color:#fff}
+.opts button small{font-weight:600;opacity:.75;margin-left:8px}
+.fb{margin-top:18px;font-size:1rem;color:var(--text);min-height:1.7em}
+.fb b{color:var(--ink)}
+.game .nextq{margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 1rem var(--font);border:0;border-radius:12px;padding:13px 22px;cursor:pointer;background:var(--ink);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #bdb9ae}
+.copy{margin:8px 0 0;border:1px solid #cfcbc0;border-radius:14px;overflow:hidden;background:#efeadf}
+.copy-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 18px;background:#e4dfd2;border-bottom:1px solid #d3cdbf;font:600 .86rem var(--font)}
+.copy button{font:700 .9rem var(--font);background:var(--ink);color:#fff;border:0;border-radius:9px;padding:10px 20px;cursor:pointer;min-height:40px}
+.copy button.ok{background:var(--ok)}
+.copy pre{margin:0;padding:18px;font:14px/1.65 var(--mono);white-space:pre-wrap;word-break:break-word;color:#2b2823}
+.finishrow{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:34px;padding-top:26px;border-top:1px solid var(--bd)}
+.finishrow span{color:var(--mut);font-size:.98rem}
+footer{margin:100px 0 70px;padding-top:28px;border-top:1px solid var(--bd);color:var(--mut);font-size:.92rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc-ink);outline-offset:3px}
+@media (max-width:560px){.lesson-top{padding:18px}.lesson-body{padding:4px 16px 24px}.lesson .state{display:none}.ctrl .hideS{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media print{.top,.ctrl,.poster,.endcard,footer{display:none!important}body{background:#fff}.lesson-body{display:block}}
+
+/* extra scene pieces for lessons 2 to 10 */
+.three3 div.hl{background:var(--acc);border-color:var(--acc)}.three3 div.hl i{background:#fff}.three3 div.hl small{color:var(--ink)}
+.flow{display:flex;align-items:center;justify-content:center;gap:1.8cqw;margin-top:5cqw}
+.fbox{background:#fff;border:1px solid var(--bd);border-radius:2cqw;padding:2.4cqw 2.4cqw;font-size:2.7cqw;font-weight:800;color:var(--ink);text-align:center;line-height:1.2;max-width:24cqw}
+.fbox small{display:block;font-weight:600;color:var(--mut);font-size:2cqw;margin-top:.6cqw}
+.fbox.hl{background:var(--acc);border-color:var(--acc)}.fbox.hl small{color:var(--ink)}
+.arr{font-size:4cqw;font-weight:800;color:var(--ink)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
+.col{background:#fff;border:1px solid var(--bd);border-radius:2.2cqw;padding:2.4cqw 2.6cqw}
+.col h4{margin:0 0 1.6cqw;font-size:3cqw;color:var(--ink)}
+.col p{font-size:2.5cqw;line-height:1.3;margin:0 0 1.2cqw;color:var(--text);font-weight:600}
+.col.good{background:var(--oktint);border-color:var(--okbd)}
+.bigtext{font-size:5.6cqw;font-weight:800;color:var(--ink);line-height:1.2;margin-top:4cqw}
+.bigtext em{font-style:normal;background:linear-gradient(transparent 62%,var(--acc) 62%,var(--acc) 94%,transparent 94%)}
+.smalltext{font-size:2.8cqw;color:var(--mut);margin-top:2.4cqw;font-weight:600}
+.bartitle{font-size:3.4cqw;font-weight:800;color:var(--ink);margin-bottom:1cqw}
+.bars.wide{width:100%;margin-top:2.4cqw}.bars.wide .bar{grid-template-columns:34cqw 1fr 1cqw;font-size:2.5cqw}
+.sizes{display:flex;align-items:flex-end;justify-content:center;gap:6cqw;margin-top:1cqw}
+.sz{text-align:center;font-size:2.8cqw;font-weight:800;color:var(--ink)}
+.sz i{display:block;border-radius:50%;background:#fff;border:.5cqw solid var(--ink);margin:0 auto 1.6cqw}
+.sz.s i{width:9cqw;height:9cqw}.sz.m i{width:15cqw;height:15cqw}.sz.l i{width:22cqw;height:22cqw}
+.sz.hl i{background:var(--acc)}.sz small{display:block;color:var(--mut);font-weight:600;font-size:2.1cqw}
+.pile{display:grid;gap:1.1cqw;width:64%}
+.pile div{background:#fff;border:1px solid var(--bd);border-radius:1.3cqw;padding:.9cqw 2.2cqw;font-size:2.4cqw;font-weight:700;color:var(--ink)}
+.pile div.hl{background:var(--acc);border-color:var(--acc);margin-top:1cqw;font-size:2.7cqw}
+.opts button.right{border-color:var(--ok);background:var(--oktint);color:var(--ok)}
+.monobox{font:2.7cqw/1.7 var(--mono);background:#fff;border:1px solid var(--bd);border-radius:2cqw;padding:2.2cqw 3.2cqw;color:var(--ink);width:72%}
+.col.bad{background:var(--badtint);border-color:#e3bfb2}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 6px}
+.chips button{font:600 .92rem var(--font);color:var(--text);background:var(--card);border:1px solid #bdb9ae;border-radius:999px;padding:8px 16px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.group{font-size:1.5rem;font-weight:800;color:var(--ink);margin:64px 0 6px;letter-spacing:-.02em}
+.tip{background:var(--card);border:1px solid var(--bd);border-radius:16px;margin-top:16px;scroll-margin-top:76px}
+.tip-top{display:flex;align-items:center;gap:14px;padding:20px 24px;cursor:pointer}
+.tip h3{font-size:1.2rem;font-weight:700;line-height:1.3;flex:1}
+.tip .hook{font-size:.98rem;color:var(--mut);margin-top:3px;font-weight:400}
+.badge{flex:none;font:700 .7rem var(--font);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:5px 11px;white-space:nowrap}
+.badge.now{background:var(--oktint);color:var(--ok)}.badge.it{background:#f3e9c4;color:#7a5d00}
+.tip-body{display:none;padding:0 24px 26px}
+.tip.open{border:2px solid var(--ink)}.tip.open .tip-body{display:block}
+.get{background:var(--tint);border:1px solid #e6c9c4;border-radius:12px;padding:14px 16px;margin:0 0 18px;color:var(--ink)}
+.tip ol{margin:0 0 6px;padding-left:24px}.tip li{margin:9px 0}
+.gtk{font-size:.95rem;color:var(--mut);border-left:3px solid var(--acc);padding-left:14px;margin:18px 0 0}
+code{font-family:var(--mono);font-size:.9em;background:var(--code);padding:2px 7px;border-radius:6px;color:var(--ink)}
+.top .links{margin-left:auto;display:flex;gap:8px}.top .links a{margin-left:0}
+@media (max-width:560px){.badge{display:none}.tip-top{padding:16px}.tip-body{padding:0 16px 22px}}
+@media print{.tip-body{display:block}.chips{display:none}}
+</style><style>
+/* personal look: black, white, one red accent */
+:root{--paper:#f1efea;--card:#fbfaf7;--bd:#dcd8cf;--acc:#e5262b;--acc-ink:#b3151a;--tint:#f6e7e4;--code:#e9e6de}
+.part-head,.dl,.bl,.get,.finish{border-color:#e6c9c4!important}
+.lesson .n,.part-head .num,.idea .n,.three .n,.three3 i,.logo i{color:#fff}
+.fbox.hl,.fbox.hl small,.three3 div.hl,.three3 div.hl b,.three3 div.hl small,.door.hl,.pile div.hl,.words span.new.in,.bigq{color:#fff}
+.three3 div.hl i{background:#fff;color:#141413}
+.dl .ico svg{stroke:#fff}
+.field.hl{box-shadow:0 0 0 3px #f6e7e4}
+</style>
+<style>
+.dl{display:flex;gap:18px;align-items:center;flex-wrap:wrap;border:1px solid #e6c9c4;border-radius:14px;padding:22px;margin:30px 0 6px;background:var(--tint)}
+.dl .ico{flex:none;width:52px;height:52px;border-radius:13px;background:var(--acc);display:grid;place-items:center}
+.dl .t{flex:1;min-width:200px}.dl .t b{display:block;font-size:1.1rem;color:var(--ink)}.dl .t span{font-size:.95rem}
+.dl a.btn{display:inline-flex;font:700 1rem var(--font);text-decoration:none;border-radius:12px;padding:13px 22px;background:var(--ink);color:#fff}
+.tip a{color:var(--acc-ink);font-weight:600}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 0}
+.vs div{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:22px}
+.vs h3{font-size:1.15rem;margin-bottom:8px}.vs p{margin:0;font-size:.98rem}.vs .pick{border:2px solid var(--ink)}
+@media (max-width:640px){.vs{grid-template-columns:1fr}}
+</style><style>
+.sitenav{background:#141413;color:#fff}
+.sitenav-in{max-width:980px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}
+.sitenav .brand{font:800 .9rem var(--font);white-space:nowrap;margin-right:14px;padding:14px 0;color:#fff;text-decoration:none}
+.sitenav .brand span{color:#ff6b61}
+.sitenav a.tabl{font:600 .88rem var(--font);color:#c9c7c1;text-decoration:none;white-space:nowrap;padding:14px 12px;border-bottom:3px solid transparent}
+.sitenav a.tabl:hover{color:#fff}
+.sitenav a.tabl.cur{color:#fff;border-bottom-color:#e5262b}
+.sitenav a.dlall{margin-left:auto;color:#fff}
+.top .links,.top-in>a{display:none!important}
+@media print{.sitenav{display:none}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style id="he-rtl">
+/* Hebrew: Heebo for Hebrew and Latin, right-to-left fixes for every rule that used left/right */
+html[dir=rtl]{--font:"Heebo","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+html[dir=rtl] body{font-family:var(--font)}
+html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{letter-spacing:0}
+html[dir=rtl] .kicker,html[dir=rtl] .eyebrow,html[dir=rtl] .label,html[dir=rtl] .state,html[dir=rtl] .ls-k,html[dir=rtl] .tag,html[dir=rtl] .time,html[dir=rtl] .group{letter-spacing:0}
+html[dir=rtl] h1{line-height:1.12}
+/* code, keys, URLs, file names: always left-to-right, inside the Hebrew line */
+html[dir=rtl] code,html[dir=rtl] kbd,html[dir=rtl] .kc,html[dir=rtl] bdi{direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] pre{unicode-bidi:plaintext;text-align:start}
+/* Hebrew copy boxes: every line right to left (Latin names are isolated by bidi_fix) */
+html[dir=rtl] pre[dir=rtl]{unicode-bidi:isolate;text-align:right}
+html[dir=rtl] bdi[dir=ltr]{unicode-bidi:isolate}
+html[dir=rtl] .mx,html[dir=rtl] .mq{direction:ltr}
+html[dir=rtl] .mx-pt b{font-family:var(--font)}
+/* lines and indents that sat on the left now sit on the right */
+html[dir=rtl] .why{border-left:0;padding-left:0;border-right:3px solid var(--accbd,#f1cdc8);padding-right:14px}
+html[dir=rtl] .gtk{border-left:0;padding-left:0;border-right:3px solid var(--acc);padding-right:14px}
+html[dir=rtl] .u2-note{border-left:1px solid var(--bd);border-right:6px solid var(--acc)}
+html[dir=rtl] ol,html[dir=rtl] ul{padding-left:0;padding-right:24px}
+html[dir=rtl] .tree small{margin-left:0;margin-right:12px}
+html[dir=rtl] .win-bar span{margin-left:0;margin-right:8px}
+html[dir=rtl] .sitenav .brand{margin-right:0;margin-left:14px}
+html[dir=rtl] .pg-panel{right:auto;left:0}
+html[dir=rtl] .lesson .state{margin-left:0;margin-right:auto}
+html[dir=rtl] .top a{margin-left:0!important;margin-right:auto}
+html[dir=rtl] .top a+a{margin-right:8px}
+html[dir=rtl] .top .links{margin-left:0;margin-right:auto}
+html[dir=rtl] .top .links a{margin:0;margin-inline-start:14px}
+html[dir=rtl] .opts button small{margin-left:0;margin-right:8px}
+html[dir=rtl] .bar span:last-child{text-align:left}
+html[dir=rtl] .ls-post{text-align:right}
+html[dir=rtl] .tag::before{content:"צעד "}
+html[dir=rtl] .side{left:auto;right:18px}
+/* arrows point the reading way */
+html[dir=rtl] svg:has(path[d="M5 12h14M13 6l6 6-6 6"]){transform:scaleX(-1)}
+/* lesson film: chat tails, the strike line, the typing caret, the note, the arrows */
+html[dir=rtl] .ls-b.me{border-bottom-right-radius:1.6cqw;border-bottom-left-radius:.4cqw}
+html[dir=rtl] .ls-b.ai{border-bottom-left-radius:1.6cqw;border-bottom-right-radius:.4cqw}
+html[dir=rtl] .ls-c.x::after{transform-origin:100% 50%}
+html[dir=rtl] .ls-car{margin-left:0;margin-right:.08em}
+html[dir=rtl] .ls-note{right:auto;left:0}
+html[dir=rtl] .ls-arr{scale:-1 1}
+html[dir=rtl] .ls-body{font-family:var(--font);letter-spacing:0;word-spacing:0}
+html[dir=rtl] .copy pre{font-family:var(--font);font-size:.98rem;line-height:1.7;letter-spacing:0}
+html[dir=rtl] .ls-tab{direction:ltr;text-align:right}
+@media (max-width:560px){
+  html[dir=rtl] .ls-b.me{border-bottom-right-radius:2.6cqw}
+  html[dir=rtl] .ls-b.ai{border-bottom-left-radius:2.6cqw}
+}
+</style>
+<meta name="description" content="מתחילים לעבוד עם Claude Code בלי טרמינל: מורידים תיקייה מוכנה, פותחים אותה בלשונית Code ו-Claude מגדיר את עצמו. ערכת פתיחה חינמית.">
+<link rel="canonical" href="https://arisouss.github.io/claude-setup-kit/he/Claude-Code.html">
+<link rel="alternate" hreflang="en" href="https://arisouss.github.io/claude-setup-kit/Claude-Code.html">
+<link rel="alternate" hreflang="he" href="https://arisouss.github.io/claude-setup-kit/he/Claude-Code.html">
+<link rel="alternate" hreflang="x-default" href="https://arisouss.github.io/claude-setup-kit/Claude-Code.html">
+<script type="application/ld+json" id="kit-data">{"@context": "https://schema.org", "name": "Claude Code: תיקייה אחת, שורה אחת.", "description": "מתחילים לעבוד עם Claude Code בלי טרמינל: מורידים תיקייה מוכנה, פותחים אותה בלשונית Code ו-Claude מגדיר את עצמו. ערכת פתיחה חינמית.", "url": "https://arisouss.github.io/claude-setup-kit/he/Claude-Code.html", "inLanguage": "he", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Ari", "url": "https://arisouss.github.io/"}, "publisher": {"@type": "Person", "name": "Ari", "url": "https://arisouss.github.io/"}, "isPartOf": {"@type": "WebSite", "name": "ערכת ההתקנה של Claude", "url": "https://arisouss.github.io/claude-setup-kit/he/Claude-Cowork-Setup.html"}, "translationOfWork": {"@id": "https://arisouss.github.io/claude-setup-kit/Claude-Code.html"}, "@type": "HowTo", "step": [{"@type": "HowToStep", "position": 1, "name": "מורידים את תיקיית הפתיחה"}, {"@type": "HowToStep", "position": 2, "name": "פותחים את התיקייה בלשונית Code"}, {"@type": "HowToStep", "position": 3, "name": "כותבים שורה אחת"}, {"@type": "HowToStep", "position": 4, "name": "מסתכלים על מה שיש לכם"}]}</script>
+<style id="look">
+/* the look: warm paper, white cards, one red accent used very little */
+html[data-look]{--acc:#e5262b;--acc-ink:#b3151a;--tint:#fbeceb;--wash:#f8e9da;--accbd:#f1cdc8;
+  --paper:#f4f1ea;--card:#ffffff;--bd:#e8e2d5;--ink:#2e2b25;--text:#4a463e;--mut:#8c8576;--code:#f1ede4;
+  --lift:0 1px 2px rgba(40,30,10,.05),0 10px 24px rgba(40,30,10,.07)}
+html[data-look] body{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32  0 0 0 0 .27  0 0 0 0 .2  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,var(--wash) 0,var(--paper) 100%);
+  background-repeat:repeat,no-repeat;background-size:180px 180px,100% 640px}
+
+/* top bars: light */
+html[data-look] .sitenav{background:transparent;color:var(--ink)}
+html[data-look] .sitenav .brand{color:var(--ink)}
+html[data-look] .sitenav .brand span{color:var(--acc-ink)}
+html[data-look] .sitenav a.tabl{color:var(--mut)}
+html[data-look] .sitenav a.tabl:hover{color:var(--ink)}
+html[data-look] .sitenav a.tabl.cur{color:var(--ink);border-bottom-color:var(--acc)}
+html[data-look] .sitenav a.homel{color:var(--ink);padding-left:0;margin-right:6px}
+html[data-look] .sitenav a.dlall{color:var(--ink);border:1px solid #cfc8b8;border-radius:999px;padding:7px 16px;margin:8px 0 8px auto;background:rgba(255,255,255,.6)}
+html[data-look] .top{background:rgba(255,255,255,.78);border-bottom-color:var(--bd)}
+html[data-look] .tabs{background:rgba(255,255,255,.7)}
+html[data-look] .seg{background:#e3ddcf}
+
+/* headline and the one red button */
+html[data-look] .kicker{color:var(--mut)}
+html[data-look] h1 em{background:none;color:var(--acc)}
+html[data-look] .hero .btn{background:var(--acc);box-shadow:0 3px 0 var(--acc-ink);border-radius:14px;padding:15px 26px}
+html[data-look] .hero .btn:hover{background:var(--acc-ink)}
+html[data-look] .btn:hover{background:#1d1b17}
+
+/* cards: white, thin warm line, soft shadow underneath */
+html[data-look] .step,html[data-look] .card,html[data-look] .idea div,html[data-look] .three div,html[data-look] .fix div,html[data-look] .lesson,html[data-look] .tip{border-radius:20px;box-shadow:var(--lift)}
+html[data-look] .idea .n,html[data-look] .three .n{background:#f1ede4;color:var(--ink);box-shadow:none;border-radius:50%;padding:0}
+html[data-look] .lesson .n{background:var(--tint);color:var(--acc-ink)}
+html[data-look] .lesson.soon .n{background:var(--code);color:var(--mut)}
+html[data-look] .part-head{background:#fff;border-color:var(--bd)!important;box-shadow:var(--lift);border-radius:24px}
+html[data-look] .part-head .num{background:var(--tint);color:var(--acc-ink)}
+html[data-look] .eyebrow{color:var(--mut)}
+html[data-look] .why{border-left-color:var(--accbd)}
+html[data-look] .dl{background:#fff;border-color:var(--bd)!important;box-shadow:var(--lift);border-radius:20px}
+html[data-look] .dl .ico{background:var(--tint)}
+html[data-look] .dl .ico svg{stroke:var(--acc-ink)}
+html[data-look] .bl,html[data-look] .get,html[data-look] .finish{border-color:var(--accbd)!important}
+html[data-look] .field.hl{box-shadow:0 0 0 3px var(--tint)}
+html[data-look] .copy{background:#faf8f3;border-color:var(--bd)}
+html[data-look] .copy-bar{background:#f3efe6;border-bottom-color:var(--bd)}
+html[data-look] .win-bar{background:#f7f4ee}
+html[data-look] .bub.ai{background:#f1ede4}
+html[data-look] .tree{background:#faf8f3}
+
+/* Hebrew: the light top bar and the maker's picture, mirrored */
+html[data-look][dir=rtl] .sitenav a.homel{padding-left:12px;padding-right:0;margin-right:0;margin-left:6px}
+html[data-look][dir=rtl] .sitenav a.dlall{margin:8px auto 8px 0}
+html[data-look][dir=rtl] .why{border-right-color:var(--accbd)}
+html[data-look][dir=rtl] .maker{right:auto;left:-14px}
+html[data-look][dir=rtl] .maker::after{right:auto;left:9px}
+@media (max-width:900px){html[data-look][dir=rtl] .maker{right:auto;left:10px}}
+</style>
+<style id="lang-css">
+/* language toggle: one pill, the current language in black, the other plain */
+.langsw{display:inline-flex;flex:none;gap:2px;border:1px solid #cfc8b8;border-radius:999px;padding:3px;margin:8px 0;margin-inline-start:8px;
+  background:#fff;position:sticky;inset-inline-end:0;z-index:2;box-shadow:0 0 0 6px var(--paper,#f4f1ea)}
+.langsw a,.langsw span{font:700 .8rem/1 "Heebo","Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif;padding:6px 12px;border-radius:999px;
+  color:var(--mut,#8c8576);text-decoration:none;white-space:nowrap;letter-spacing:0}
+.langsw a:hover{color:var(--ink,#2e2b25);background:#f1ede4}
+.langsw [aria-current]{background:var(--ink,#2e2b25);color:#fff}
+@media (min-width:900px){.sitenav-in{max-width:1180px}.sitenav a.tabl{padding-left:10px;padding-right:10px}}
+.langsw a:focus-visible{outline:2px solid var(--acc,#e5262b);outline-offset:1px}
+</style>
+</head><body>
+<nav class="sitenav" aria-label="עמודי הערכה"><div class="sitenav-in"><a class="tabl homel" href="https://arisouss.github.io/">&rarr; דף הבית</a><a class="brand" href="Claude-Cowork-Setup.html">ערכת Claude <span><bdi>@itsarisouss</bdi></span></a><a class="tabl" href="Claude-Cowork-Setup.html">1 הגדרה</a><a class="tabl" href="AI-Bootcamp.html">2 היסודות</a><a class="tabl" href="Tips-and-Tricks.html">3 טיפים</a><a class="tabl" href="AI-Bootcamp-Advanced.html">4 סקילים וסוכנים</a><a class="tabl cur" href="Claude-Code.html">5 Claude Code</a><a class="tabl dlall" href="../claude-setup-kit.zip" download title="הקבצים בערכה באנגלית">הורדת הערכה</a><div class="langsw" role="group" aria-label="שפה"><a href="../Claude-Code.html" hreflang="en" lang="en" title="English">EN</a><span aria-current="true" lang="he">עברית</span></div></div></nav>
+<script id="lang-js">/* language toggle: keep the reader on the same part, lesson or tip, and remember the choice */
+(function(){var KEEP=/^#(p[1-4]|l[0-9]+|c[0-9]+|tip[0-9]+|setup|prompts|skills|help)$/,arrive=location.hash;
+/* the part, lesson or tip the reader is in: the last one whose top has passed the top bar, else the first one on screen */
+function spot(){var at=null,first=null;document.querySelectorAll('.part[id],.lesson[id],.tip[id]').forEach(function(e){if(e.offsetParent===null)return;var r=e.getBoundingClientRect();
+  if(r.top<=140&&r.bottom>140)at=e.id;if(!first&&r.bottom>90&&r.top<innerHeight*.6)first=e.id});return at||first}
+function tab(){var t=document.querySelector('.tabs [aria-selected="true"]');return t&&t.dataset.go!=='setup'?t.dataset.go:null}
+document.querySelectorAll('.langsw a[hreflang]').forEach(function(a){a.addEventListener('click',function(){
+  try{localStorage.setItem('kit-lang',a.getAttribute('hreflang'))}catch(e){}
+  var s=tab()||spot(),h=s?'#'+s:location.hash;a.href=a.getAttribute('href').split('#')[0]+(h||'')})});
+/* arriving from the toggle: the page scripts may change the address, so scroll there once the page is ready */
+if(KEEP.test(arrive)&&!/^#(setup|prompts|skills|help)$/.test(arrive)){var done=0;
+  function go(){var e=document.querySelector(arrive);if(!e)return;
+    if(!done){done=1;if(e.classList.contains('tip'))e.classList.add('open');var t=e.querySelector('.lesson-top');if(t&&!e.classList.contains('open'))t.click()}
+    e.scrollIntoView({block:'start',behavior:'instant'})}
+  /* once the page scripts have run, and again when the web font has loaded and the page has its final height */
+  setTimeout(go,60);addEventListener('load',function(){setTimeout(go,120)})}
+})();</script>
+
+<div class="top"><div class="top-in">
+  <div class="logo"><i></i><span>Claude Code: ערכת פתיחה</span></div>
+  <div class="links"><a href="Claude-Cowork-Setup.html">הגדרה</a><a href="AI-Bootcamp.html">היסודות</a><a href="Tips-and-Tricks.html">טיפים</a></div>
+</div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">ערכת ההתקנה של Claude · רמה 3</div>
+  <h1>Claude Code: <em>תיקייה אחת, שורה אחת.</em></h1>
+  <p class="lede">Claude Code הוא הלשונית Code שבתוך אפליקציית <bdi dir="ltr">Claude</bdi>. הוא קורא לבד את הכללים שלו מהתיקייה שלכם, ולכן ההגדרה קצרה יותר: מורידים תיקייה, פותחים אותה וכותבים שורה אחת.</p>
+</header>
+<div class="dl"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg></div>
+  <div class="t"><b><bdi dir="ltr">claude-code-starter.zip</bdi></b><span>תיקייה מוכנה: ספר הכללים, ארבעה סקילים ושני סוכנים עוזרים. הקבצים להורדה באנגלית. זה לא מפריע: אפשר לכתוב ל-Claude בעברית, והוא עונה בעברית.</span></div>
+  <a class="btn" href="../downloads/claude-code-starter.zip" download>הורדה</a></div>
+<div class="vs">
+  <div><h3>נשארים בשיחה הרגילה של Claude אם</h3><p>רוצים את הדרך הכי פשוטה, עובדים בעיקר עם מסמכים ומצגות, ומספיק לכם לעשות דבר אחד בכל פעם.</p></div>
+  <div class="pick"><h3>עוברים ל-Claude Code אם</h3><p>רוצים ש-Claude יזכור את הכללים שלו בלי שיגידו לו, יריץ כמה עבודות במקביל ויעביר עבודה לסוכנים עוזרים.</p></div>
+</div>
+<div class="chips" id="chips"><button data-f="all" aria-pressed="true">הכול</button><button data-f="setup" aria-pressed="false">מגדירים ב-5 דקות</button><button data-f="habits" aria-pressed="false">הרגלים יומיים</button><button data-f="delegate" aria-pressed="false">מעבירים עבודה לסוכנים אחרים</button><button data-f="more" aria-pressed="false">עוד סקילים</button></div>
+<h2 class="group" data-g="setup">מגדירים ב-5 דקות</h2>
+<article class="tip" data-g="setup" id="c1"><div class="tip-top"><div style="flex:1"><h3>צעד 1. מורידים את תיקיית הפתיחה</h3><div class="hook">תיקייה מוכנה, ובתוכה כללים, ארבעה סקילים ושני סוכנים עוזרים.</div></div></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> הכול במקום עוד לפני שמקלידים מילה. בלי טרמינל, בלי הגדרות.</p><ol><li>לוחצים על <b>הורדה</b> בראש העמוד.</li><li>פותחים את קובץ ה-<bdi dir="ltr">zip</bdi>. מקבלים תיקייה בשם <code>My-Claude</code></li><li>מעבירים את התיקייה לשולחן העבודה (Desktop).</li></ol><p class="gtk"><b>טוב לדעת:</b> צריך את אפליקציית Claude למחשב ומנוי בתשלום ל-<bdi dir="ltr">Claude</bdi>. את האפליקציה מורידים מ-<bdi dir="ltr">claude.com/download</bdi>.</p></div></article>
+<article class="tip" data-g="setup" id="c2"><div class="tip-top"><div style="flex:1"><h3>צעד 2. פותחים את התיקייה בלשונית Code</h3><div class="hook">Claude Code נמצא בתוך אותה אפליקציה של <bdi dir="ltr">Claude</bdi>. זו הלשונית שנקראת <bdi dir="ltr">Code</bdi>.</div></div></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> Claude שעובד ישר בתוך התיקייה שלכם.</p><ol><li>פותחים את אפליקציית Claude ולוחצים על הלשונית <b>Code</b>.</li><li>לוחצים על <b>+ New</b> (חדש) בסרגל הצד.</li><li>מתחת לתיבת ההודעה לוחצים על הכפתור של <b>תיקיית הפרויקט</b> ובוחרים את <code>My-Claude</code> בשולחן העבודה.</li><li>מעבירים את מצב ההרשאות ל-<b>Manual</b> (ידני). ככה Claude שואל לפני שהוא משנה משהו.</li></ol><p class="gtk"><b>טוב לדעת:</b> כשתרגישו בנוח, Accept edits (אישור עריכות) נותן ל-Claude לשנות קבצים בלי לשאול כל פעם. את Bypass permissions (עקיפת ההרשאות) לא מפעילים.</p></div></article>
+<article class="tip" data-g="setup" id="c3"><div class="tip-top"><div style="flex:1"><h3>צעד 3. כותבים שורה אחת</h3><div class="hook">אין פרומפט ארוך להדביק. התיקייה כבר אומרת ל-Claude מה לעשות.</div></div></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> Claude מראיין אתכם, שאלה אחרי שאלה, ורושם מי אתם ואיך אתם עובדים.</p><ol><li>מעתיקים את השורה שלמטה, מדביקים אותה ולוחצים <bdi dir="ltr">Enter</bdi>.</li><li>עונים על 7 השאלות. הראיון בתיקייה כתוב באנגלית, אבל בזכות השורה הזאת Claude שואל בעברית. תשובות קצרות זה בסדר.</li><li>כש-Claude שואל אם לשמור את מה שלמד, עונים כן.</li></ol><div class="copy"><div class="copy-bar"><span>מדביקים את זה</span><button data-copy="cp3">העתקה</button></div><pre id="cp3" dir="rtl"><bdi dir="ltr">Set me up</bdi>. דבר איתי בעברית. לפני הכול, שאל אותי איך לפנות אליי בעברית: בלשון זכר, בלשון נקבה או ברבים, ותשתמש בזה מעכשיו.</pre></div><p class="gtk"><b>טוב לדעת:</b> בתחילת כל סשן Claude קורא קובץ בשם <bdi dir="ltr">CLAUDE.md</bdi> שבתיקייה שלכם. ככה הוא יודע מה לעשות.</p></div></article>
+<article class="tip" data-g="setup" id="c4"><div class="tip-top"><div style="flex:1"><h3>צעד 4. מסתכלים על מה שיש לכם</h3><div class="hook">מעכשיו, כל סשן חדש בתיקייה הזאת מתחיל כש-Claude כבר מכיר אתכם.</div></div></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> בית לעבודה שלכם, ש-Claude מבין.</p><ol><li><code>CLAUDE.md</code> הוא ספר הכללים ש-Claude קורא ראשון, בכל פעם.</li><li><code>working-profile.md</code> הוא מי שאתם. פותחים אותו ומתקנים כל מה שצריך.</li><li><code>00_Inbox</code> הוא המקום שבו זורקים קבצים. ב-<code>01_Projects</code> יש תיקייה לכל פרויקט.</li><li>ארבעה סקילים ושני סוכנים עוזרים כבר נמצאים בפנים. מקלידים <b>/</b> בתיבת ההודעה כדי לראות את הסקילים.</li></ol><div class="copy"><div class="copy-bar"><span>נסו את זה קודם</span><button data-copy="cp4">העתקה</button></div><pre id="cp4" dir="rtl">מה אתה יודע עליי, ואילו סקילים וסוכנים עוזרים יש לך בתיקייה הזאת?</pre></div></div></article>
+<h2 class="group" data-g="habits">הרגלים יומיים</h2>
+<article class="tip" data-g="habits" id="c5"><div class="tip-top"><div style="flex:1"><h3>משימה חדשה? מקלידים <bdi dir="ltr">/clear</bdi></h3><div class="hook">העבודה של אתמול עדיין בשיחה. Claude קורא אותה מחדש עם כל הודעה, ואתם משלמים על זה.</div></div></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> התחלה נקייה. תשובות טובות יותר, ופחות ממכסת השימוש שלכם מתבזבז.</p><ol><li>כשעוברים למשימה שאין לה קשר לקודמת, מקלידים <code>/clear</code></li><li>התיקייה, הכללים והסקילים שלכם נשארים. רק היסטוריית השיחה נמחקת.</li></ol><div class="copy"><div class="copy-bar"><span>מקלידים את זה</span><button data-copy="cp5">העתקה</button></div><pre id="cp5" dir="rtl"><bdi dir="ltr">/clear</bdi></pre></div><p class="gtk"><b>טוב לדעת:</b> העצה של Anthropic עצמה: <bdi dir="ltr">/clear</bdi> בין משימות שאין ביניהן קשר לא עולה כלום, והמשימה הבאה לא ממשיכה לשלם על הקודמת.</p></div></article>
+<article class="tip" data-g="habits" id="c6"><div class="tip-top"><div style="flex:1"><h3>עבודה ארוכה? מקלידים <bdi dir="ltr">/compact</bdi> עם מיקוד</h3><div class="hook">אתם עמוק בתוך עבודה ארוכה אחת, והשיחה נהיית כבדה. אבל אי אפשר להתחיל מחדש.</div></div></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> Claude מסכם את השיחה עד עכשיו וממשיך עם עומס קל יותר.</p><ol><li>מקלידים <code>/compact</code> ואומרים מה חייב להישאר.</li></ol><div class="copy"><div class="copy-bar"><span>מקלידים את זה</span><button data-copy="cp6">העתקה</button></div><pre id="cp6" dir="rtl"><bdi dir="ltr">/compact</bdi> שמור את ההחלטות שקיבלנו ואת שמות הקבצים</pre></div><p class="gtk"><b>טוב לדעת:</b> Claude עושה את זה גם לבד כשהשיחה נהיית ארוכה מאוד. <bdi dir="ltr">/clear</bdi> כשהמשימה הסתיימה, ו-<bdi dir="ltr">/compact</bdi> כשהיא עוד לא הסתיימה.</p></div></article>
+<article class="tip" data-g="habits" id="c7"><div class="tip-top"><div style="flex:1"><h3>שני תיקונים לא עזרו? מתחילים מחדש</h3><div class="hook">תיקנתם את Claude פעמיים, והוא עדיין טועה. תיקון שלישי כמעט אף פעם לא עוזר.</div></div></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> פרומפט נקי אחד עם מה שלמדתם, במקום שיחה מלאה בניסיונות שנכשלו.</p><ol><li>מקלידים <code>/clear</code></li><li>כותבים פרומפט חדש אחד, שאומר מה עכשיו ברור לכם שאתם רוצים.</li></ol><p class="gtk"><b>טוב לדעת:</b> זה מתוך ההמלצות של Anthropic: אחרי שני תיקונים שלא עזרו, מנקים את השיחה וכותבים פרומפט טוב יותר.</p></div></article>
+<article class="tip" data-g="habits" id="c8"><div class="tip-top"><div style="flex:1"><h3>עבודה גדולה? מבקשים קודם תוכנית</h3><div class="hook">Claude עבד עשר דקות ובנה את הדבר הלא נכון.</div></div></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> רואים את הדרך לפני שנוגעים בקובץ כלשהו.</p><ol><li>בבחירת המצב שמתחת לתיבת ההודעה, בוחרים <b>Plan</b> (תוכנית).</li><li>מתארים את העבודה. Claude מסתכל מסביב ומציע תוכנית, בלי לשנות שום דבר.</li><li>אומרים כן, או אומרים מה לשנות. אחר כך חוזרים ל-<bdi dir="ltr">Manual</bdi>.</li></ol></div></article>
+<article class="tip" data-g="habits" id="c9"><div class="tip-top"><div style="flex:1"><h3>אומרים ל-Claude איך לבדוק את העבודה שלו</h3><div class="hook">Claude אומר שהוא סיים. הוא לא ממש סיים.</div></div></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> תוצאה שמגיעה עם הוכחה.</p><ol><li>בסוף הבקשה כותבים איך נראית עבודה גמורה, ואיך בודקים את זה.</li></ol><div class="copy"><div class="copy-bar"><span>מוסיפים את זה לבקשה</span><button data-copy="cp9">העתקה</button></div><pre id="cp9" dir="rtl">לפני שאתה אומר שסיימת: תבדוק כל מספר מול קובץ המקור, תפתח את הקובץ המוכן כדי לוודא שהוא עובד, ותגיד לי מה לא הצלחת לבדוק.</pre></div></div></article>
+<article class="tip" data-g="habits" id="c10"><div class="tip-top"><div style="flex:1"><h3>עוצרים אותו ברגע שהוא סוטה</h3><div class="hook">אתם רואים ש-Claude הולך לכיוון הלא נכון, ומחכים בנימוס שיסיים.</div></div></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> מפסידים שניות, לא דקות.</p><ol><li>לוחצים <b>Esc</b> כדי לעצור את Claude מיד. אחר כך אומרים מה לעשות אחרת.</li><li>כדי לבטל, מקלידים <code>/rewind</code> (חזרה אחורה) ובוחרים נקודה מוקדמת יותר בשיחה.</li></ol></div></article>
+<article class="tip" data-g="habits" id="c11"><div class="tip-top"><div style="flex:1"><h3>מלמדים פעם אחת, ב-<bdi dir="ltr">CLAUDE.md</bdi></h3><div class="hook">אתם מתקנים את אותו הדבר כל שבוע.</div></div></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> כלל ש-Claude קורא בתחילת כל סשן.</p><ol><li>כשתיקנתם את Claude פעמיים על אותו דבר, מדביקים את השורה שלמטה.</li></ol><div class="copy"><div class="copy-bar"><span>מדביקים את זה</span><button data-copy="cp11">העתקה</button></div><pre id="cp11" dir="rtl">תוסיף את הכלל הזה ל-<bdi dir="ltr">CLAUDE.md</bdi> כדי שתזכור אותו בכל פעם: [מה <bdi dir="ltr">Claude</bdi> צריך לעשות].</pre></div><p class="gtk"><b>טוב לדעת:</b> שומרים על <bdi dir="ltr">CLAUDE.md</bdi> קצר. ב-Anthropic ממליצים על פחות מ-200 שורות. ספר כללים ארוך מקבל פחות תשומת לב.</p></div></article>
+<article class="tip" data-g="habits" id="c12"><div class="tip-top"><div style="flex:1"><h3>בודקים לאן הולכת מכסת השימוש</h3><div class="hook">הגעתם לסוף מכסת השימוש, ואין לכם מושג למה.</div></div></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> פירוט של מה ניצל אותה: שיחות ארוכות, סקילים, סוכנים עוזרים.</p><ol><li>מקלידים <code>/usage</code></li></ol><div class="copy"><div class="copy-bar"><span>מקלידים את זה</span><button data-copy="cp12">העתקה</button></div><pre id="cp12" dir="rtl"><bdi dir="ltr">/usage</bdi></pre></div></div></article>
+<h2 class="group" data-g="delegate">מעבירים עבודה לסוכנים אחרים</h2>
+<article class="tip" data-g="delegate" id="c13"><div class="tip-top"><div style="flex:1"><h3>שולחים עבודה לסוכן עוזר ומקבלים דיווח</h3><div class="hook">אתם רוצים מחקר רקע, אבל לא רוצים ש-40 עמודי אינטרנט ייזרקו לשיחה הראשית שלכם.</div></div></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> סוכן עוזר חופר ברקע. לשיחה שלכם מגיעה רק התשובה.</p><ol><li>מבקשים במילים פשוטות סוכן משנה, ואומרים כמה קצר צריך להיות הדיווח.</li><li>ממשיכים בעבודה. הסוכן מדווח כשהוא מסיים.</li><li>כדי לעקוב אחריו, פותחים את <b>Background tasks</b> (משימות ברקע) מהתפריט <b>⋮</b> בשורת הכותרת.</li></ol><div class="copy"><div class="copy-bar"><span>מדביקים את זה</span><button data-copy="cp13">העתקה</button></div><pre id="cp13" dir="rtl">השתמש בסוכן המשנה <bdi dir="ltr">researcher</bdi> כדי לברר [מה צריך לדעת]. תחזיר דיווח ב-10 שורות, עם מקורות.</pre></div><p class="gtk"><b>טוב לדעת:</b> סוכן עוזר משתמש ביותר טוקנים, כי הוא קורא בעצמו. משתמשים בו לחפירה אמיתית, לא לשאלות קטנות.</p></div></article>
+<article class="tip" data-g="delegate" id="c14"><div class="tip-top"><div style="flex:1"><h3>זוג עיניים רעננות על טיוטה</h3><div class="hook">Claude כתב את הטיוטה, אז Claude חושב שהטיוטה טובה.</div></div></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> ביקורת של סוכן עוזר שלא ראה את השיחה שלכם, ולכן היא לא משפיעה עליו.</p><ol><li>כשטיוטה מוכנה, מדביקים את השורה שלמטה.</li></ol><div class="copy"><div class="copy-bar"><span>מדביקים את זה</span><button data-copy="cp14">העתקה</button></div><pre id="cp14" dir="rtl">תפעיל את סוכן המשנה <bdi dir="ltr">reviewer</bdi> על הטיוטה הזאת. תן לו את הטיוטה ואת הבקשה המקורית שלי, ותו לא. תראה לי את הציון שלו ואת 3 התיקונים החשובים ביותר שלו.</pre></div><p class="gtk"><b>טוב לדעת:</b> סוכן הביקורת (reviewer) שבתיקיית הפתיחה שלכם יכול רק לקרוא קבצים. הוא לא יכול לשנות כלום.</p></div></article>
+<article class="tip" data-g="delegate" id="c15"><div class="tip-top"><div style="flex:1"><h3>מריצים שתי עבודות בו זמנית</h3><div class="hook">עבודה אחת רצה ואתם מחכים. ויש לכם עוד עבודה להתחיל.</div></div></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> שני סשנים או יותר שעובדים זה לצד זה, ולכל אחד שיחה משלו.</p><ol><li>לוחצים על <b>+ New</b> בסרגל הצד כדי לפתוח סשן שני באותה תיקייה.</li><li>לכל סשן יש היסטוריה משלו. עוברים ביניהם בסרגל הצד.</li><li>מחזיקים <b>Alt</b> (ב-Mac: <b>Option</b>) ולוחצים על סשן כדי לפתוח אותו ליד הראשון.</li></ol></div></article>
+<article class="tip" data-g="delegate" id="c16"><div class="tip-top"><div style="flex:1"><h3>שיחה אחת מעבירה עבודה לאחרת, ומקבלת דיווח</h3><div class="hook">באמצע עבודה אתם מגלים עבודה נוספת. ולא רוצים לאבד את המקום.</div></div></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> העבודה השנייה רצה בסשן משלה. השיחה הראשית שומעת איך זה הלך.</p><ol><li>כש-Claude מזהה עבודה מחוץ למשימה הנוכחית, הוא מציע משימה. לוחצים <b>Start</b> (התחלה). היא נפתחת בסשן חדש, שמופיע מתחת לסשן הזה.</li><li>או מבקשים את זה בעצמכם, עם השורה שלמטה.</li><li>אחר כך שואלים את השיחה הראשית מה הסשן השני מצא.</li></ol><div class="copy"><div class="copy-bar"><span>מדביקים את זה</span><button data-copy="cp16">העתקה</button></div><pre id="cp16" dir="rtl">זו עבודה נפרדת. תציע אותה כמשימה משלה, כדי שתרוץ בסשן אחר: [מתארים כאן את העבודה]. כשהיא מסתיימת, תגיד לי מה היא מצאה.</pre></div><p class="gtk"><b>טוב לדעת:</b> Claude יכול לקרוא מה עשו הסשנים האחרים שלכם באפליקציה, ולשלוח להם הודעות. שאלו אותו: למה הגיע סשן המחקר?</p></div></article>
+<article class="tip" data-g="delegate" id="c17"><div class="tip-top"><div style="flex:1"><h3>בונים סוכן עוזר משלכם</h3><div class="hook">אתם נותנים לסוכן עוזר את אותן הוראות שוב ושוב.</div></div></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> סוכן עוזר עם שם, שאפשר לקרוא לו מתי שרוצים, ורק עם ההרשאות שנתתם לו.</p><ol><li>מדביקים את השורה שלמטה ומתארים את הסוכן.</li><li>Claude כותב קובץ קטן בתיקייה שלכם, תחת <code>.claude/agents</code></li><li>לסוכן שרק בודק דברים נותנים רק את כלי הקריאה. ככה הוא לא יכול לשנות את הקבצים שלכם.</li></ol><div class="copy"><div class="copy-bar"><span>מדביקים את זה</span><button data-copy="cp17">העתקה</button></div><pre id="cp17" dir="rtl">תיצור סוכן משנה בשם [שם]. התפקיד שלו: [מה הוא עושה]. תן לו רק את הכלים שהוא צריך. אם הוא רק בודק או קורא, תן לו רק <bdi dir="ltr">Read</bdi>, <bdi dir="ltr">Grep</bdi> ו-<bdi dir="ltr">Glob</bdi>. תראה לי את הקובץ לפני שאתה שומר אותו.</pre></div></div></article>
+<h2 class="group" data-g="more">עוד סקילים</h2>
+<article class="tip" data-g="more" id="c18"><div class="tip-top"><div style="flex:1"><h3>עורכים סרטונים: הסקיל edit-like-a-pro</h3><div class="hook">מצלמים בטלפון סרטון שבו מדברים למצלמה. העריכה לוקחת יותר זמן מהצילום.</div></div></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> עריכה הדוקה עם כתוביות של מילה אחת, זומים, גרפיקה על המילה שנאמרת ועיצוב סאונד, בצבעים שלכם. אתם מאשרים סטוריבורד לפני שמשהו מרונדר.</p><ol><li>מורידים את הסקיל מ-GitHub: <a href="https://github.com/arisouss/edit-like-a-pro"><bdi dir="ltr">github.com/arisouss/edit-like-a-pro</bdi></a>. לוחצים <b>Code</b>, ואז <b>Download ZIP</b> (הורדת ZIP).</li><li>פותחים את ה-zip ושמים את התיקייה ב-<code>~/.claude/skills</code>, בשם <code>edit-like-a-pro</code></li><li>מדביקים את השורה שלמטה. Claude מתקין בשבילכם את כלי הווידאו החינמיים, ושואל לפני כל התקנה.</li><li>אחר כך אומרים: <code>edit this video</code> (תערוך את הסרטון הזה), עם הנתיב לקובץ שלכם.</li></ol><div class="copy"><div class="copy-bar"><span>מדביקים את זה</span><button data-copy="cp18">העתקה</button></div><pre id="cp18" dir="rtl">תקרא את ה-<bdi dir="ltr">README</bdi> של הסקיל <bdi dir="ltr">edit-like-a-pro</bdi> ותכין לי את תיקיית כלי הווידאו. תשאל לפני שאתה מתקין משהו.</pre></div><p class="gtk"><b>טוב לדעת:</b> זו גרסה מוקדמת. צריך Python, Node ובערך 20 דקות של התקנה. Remotion, תוכנת הרינדור שהסקיל משתמש בה, חינמית לאנשים פרטיים ולחברות עם עד 3 עובדים.</p></div></article>
+
+<footer><span>נבנה על ידי <bdi>@itsarisouss</bdi>, עם <bdi dir="ltr">Claude</bdi>. נבדק מול התיעוד של Anthropic עצמה על Claude <bdi dir="ltr">Code</bdi>.</span></footer>
+</div>
+
+<script>
+(function(){
+var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+$$('.tip').forEach(function(t){t.querySelector('.tip-top').addEventListener('click',function(){var o=t.classList.contains('open');$$('.tip.open').forEach(function(x){x.classList.remove('open')});if(!o)t.classList.add('open')})});
+$$('#chips button').forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.f;$$('#chips button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  $$('[data-g]').forEach(function(el){el.hidden=!(f==='all'||el.dataset.g===f)})})});
+$$('[data-copy]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();
+  var el=document.getElementById(b.getAttribute('data-copy')),txt=el.textContent,o=b.getAttribute('data-label')||b.textContent;b.setAttribute('data-label',o);
+  function done(){b.textContent='הועתק. עכשיו מדביקים.';b.classList.add('ok');clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=o;b.classList.remove('ok')},2200)}
+  function execCopy(){var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0';document.body.appendChild(ta);ta.focus();ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){ok=false}document.body.removeChild(ta);return ok}
+  function manual(){var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='הטקסט מסומן. לוחצים Ctrl+C או Cmd+C';clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=o},4500)}
+  if(execCopy()){done();return}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,manual)}else{manual()}}catch(e){manual()}
+})});
+})();
+</script>
+
+</body></html>

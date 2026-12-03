@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-look="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>טיפים וטריקים ל-Claude</title>
+<style>
+/* Same calm look as the setup page. One accent. The animation is the star. */
+:root{--paper:#e9e4d8;--card:#f6f2e9;--bd:#d8d2c4;--ink:#141413;--text:#3d3a34;--mut:#77736a;--acc:#e5262b;--acc-ink:#b3151a;--tint:#f6e7e4;--ok:#2f7d32;--oktint:#e3eddc;--okbd:#c3d6ba;--bad:#b3401f;--badtint:#f4e1d9;--code:#e6e1d4;
+--font:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--mono:Consolas,"Cascadia Mono","SF Mono",Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--text);font:18px/1.7 var(--font);-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:0 24px}
+h1,h2,h3{color:var(--ink);margin:0;letter-spacing:-.02em}
+p{margin:0 0 16px}b{color:var(--ink)}
+[hidden]{display:none!important}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(233,228,216,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.top-in{max-width:980px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px}
+.logo{font-weight:800;font-size:.95rem;color:var(--ink);display:flex;align-items:center;gap:9px;white-space:nowrap}
+.logo i{width:20px;height:20px;border-radius:6px;background:var(--acc);display:block}
+.top a{margin-left:auto;font:600 .9rem var(--font);color:var(--text);text-decoration:none;border:1px solid #bdb9ae;border-radius:999px;padding:7px 16px}
+.top a:hover{color:var(--ink);border-color:var(--ink)}
+.prog{font:600 .82rem var(--font);color:var(--mut);white-space:nowrap}
+
+header.hero{padding:84px 0 20px}
+.kicker{font:700 .78rem var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--acc-ink);margin-bottom:18px}
+h1{font-size:clamp(2.3rem,5.6vw,3.4rem);line-height:1.08;font-weight:800;letter-spacing:-.03em}
+h1 em{font-style:normal;background:linear-gradient(transparent 64%,var(--acc) 64%,var(--acc) 94%,transparent 94%)}
+.lede{font-size:1.2rem;line-height:1.6;max-width:36em;margin:22px 0 0}
+
+/* lessons */
+.lesson{scroll-margin-top:76px;background:var(--card);border:1px solid var(--bd);border-radius:18px;margin-top:22px;box-shadow:0 2px 12px rgba(20,20,19,.04)}
+.lesson-top{display:flex;align-items:center;gap:16px;padding:22px 26px;cursor:pointer}
+.lesson .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--acc);color:var(--ink);font-weight:800;display:grid;place-items:center}
+.lesson h2{font-size:1.3rem;font-weight:700;line-height:1.25}
+.lesson .tease{font-size:.98rem;color:var(--mut);margin-top:2px}
+.lesson .state{margin-left:auto;flex:none;font:700 .72rem var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);background:var(--code);border-radius:999px;padding:5px 12px}
+.lesson.done .state{background:var(--oktint);color:var(--ok)}
+.lesson.soon{background:transparent;box-shadow:none}
+.lesson.soon .lesson-top{cursor:default}
+.lesson.soon .n{background:var(--code);color:var(--mut)}
+.lesson.soon h2{color:var(--mut)}
+.lesson.open{border:2px solid var(--ink)}
+.lesson-body{display:none;padding:4px 26px 30px}
+.lesson.open .lesson-body{display:block}
+.label{font:700 .76rem var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--acc-ink);margin:38px 0 12px}
+
+/* the little film */
+.film{border:1px solid #cfc9ba;border-radius:16px;overflow:hidden;background:#efeadf}
+.stage{position:relative;aspect-ratio:16/10;container-type:inline-size;overflow:hidden;cursor:pointer;background:#f3efe5;user-select:none}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s;padding:5cqw 6cqw 17cqw}
+.scene.on{opacity:1;visibility:visible}
+.capline{position:absolute;left:6cqw;right:6cqw;bottom:4cqw;font-size:3.5cqw;line-height:1.3;font-weight:700;color:var(--ink);min-height:9cqw;display:flex;align-items:flex-end}
+.capline span{background:rgba(243,239,229,.9);padding:.4cqw 0}
+.tagline{font:700 1.7cqw var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--acc-ink);margin-bottom:2.5cqw}
+.a{opacity:0;transform:translateY(2cqw);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.9,.2,1)}
+.a.in{opacity:1;transform:none}
+.a.pop{transform:scale(.6)}.a.pop.in{transform:none;transition:opacity .3s,transform .45s cubic-bezier(.3,1.7,.5,1)}
+.bubble{display:inline-block;max-width:78%;padding:1.6cqw 2.4cqw;border-radius:2cqw;font-size:2.7cqw;line-height:1.35;margin-bottom:1.8cqw}
+.bubble.me{background:var(--ink);color:#fff;float:right;clear:both;border-bottom-right-radius:.5cqw}
+.bubble.ai{background:#fff;color:var(--ink);border:1px solid var(--bd);float:left;clear:both;border-bottom-left-radius:.5cqw;min-width:40%}
+.clear{clear:both}
+.bigq{position:absolute;left:50%;top:57%;translate:-50% -50%;background:var(--acc);color:var(--ink);font-weight:800;font-size:4.6cqw;padding:2cqw 4cqw;border-radius:2.4cqw;white-space:nowrap;box-shadow:0 1.5cqw 4cqw rgba(20,20,19,.18);rotate:-2deg}
+.search{display:flex;align-items:center;gap:1.6cqw;border:.3cqw solid #b9b5aa;border-radius:6cqw;padding:1.4cqw 3cqw;font-size:2.7cqw;color:var(--mut);background:#fff;width:70%}
+.search i{width:2.4cqw;height:2.4cqw;border:.4cqw solid var(--mut);border-radius:50%;display:block;flex:none}
+.quote{position:relative;margin-top:3cqw;background:#fff;border:1px solid var(--bd);border-radius:2cqw;padding:2.6cqw 3cqw;width:78%}
+.quote q{display:block;font-size:3.6cqw;font-weight:700;color:var(--ink);line-height:1.25;quotes:"\201C" "\201D"}
+.quote small{display:block;margin-top:1cqw;font-size:2.2cqw;color:var(--mut)}
+.stamp{position:absolute;right:-12cqw;bottom:-4cqw;border:.6cqw solid var(--bad);color:var(--bad);font-weight:900;font-size:3.4cqw;letter-spacing:.14em;padding:.8cqw 2cqw;border-radius:1.2cqw;background:rgba(246,242,233,.95);rotate:8deg;white-space:nowrap}
+.sentence{font-size:5.4cqw;font-weight:800;color:var(--ink);line-height:1.2}
+.blank{display:inline-block;min-width:16cqw;border-bottom:.7cqw solid var(--ink);text-align:center;color:transparent;transition:color .3s,border-color .3s}
+.blank.in{color:var(--acc-ink);border-color:var(--acc-ink);opacity:1;transform:none}
+.bars{margin-top:3.4cqw;display:grid;gap:1.6cqw;width:86%}
+.bar{display:grid;grid-template-columns:11cqw 1fr 9cqw;align-items:center;gap:2cqw;font-size:2.8cqw;font-weight:700;color:var(--ink)}
+.bar i{display:block;height:3.4cqw;border-radius:2cqw;background:#ddd7c9;overflow:hidden}
+.bar i b{display:block;height:100%;width:0;background:var(--ink);border-radius:2cqw;transition:width .9s cubic-bezier(.2,.9,.2,1)}
+.bar.win i b{background:var(--acc)}
+.bar.in i b{width:var(--w)}
+.bar span:last-child{text-align:right;color:var(--mut);font-weight:600}
+.words{font-size:4.6cqw;font-weight:800;color:var(--ink);line-height:1.5;display:flex;flex-wrap:wrap;gap:1cqw 1.6cqw}
+.words span{background:#fff;border:1px solid var(--bd);border-radius:1.4cqw;padding:.2cqw 1.8cqw}
+.words span.new.in{background:var(--acc);border-color:var(--acc)}
+.counter{margin-top:4cqw;font-size:3cqw;font-weight:700;color:var(--mut)}
+.counter b{font-size:5.4cqw;color:var(--ink);font-variant-numeric:tabular-nums}
+.venn{position:relative;height:30cqw;width:74cqw;margin:1cqw auto 0}
+.venn div{position:absolute;top:0;width:44cqw;height:30cqw;border-radius:50%;display:grid;place-items:center;font-size:2.8cqw;font-weight:800;color:var(--ink);text-align:center;line-height:1.2}
+.venn .l{left:0;background:rgba(50,200,255,.45);padding-right:16cqw}
+.venn .r{right:0;background:rgba(47,125,50,.28);padding-left:16cqw}
+.venn .mid{left:50%;translate:-50% 0;width:20cqw;background:none;font-size:2.2cqw;font-weight:700;color:var(--text)}
+.venn .gap{left:-1cqw;top:auto;bottom:-3cqw;width:auto;height:auto;border-radius:1.4cqw;background:var(--badtint);border:.3cqw solid var(--bad);color:var(--bad);font-size:2.4cqw;padding:.8cqw 2cqw;white-space:nowrap}
+.three3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw;margin-top:1cqw}
+.three3 div{background:#fff;border:1px solid var(--bd);border-radius:2.2cqw;padding:2.6cqw 2.2cqw}
+.three3 i{width:5.4cqw;height:5.4cqw;border-radius:50%;background:var(--acc);color:var(--ink);font:800 2.8cqw var(--font);display:grid;place-items:center;margin-bottom:1.6cqw}
+.three3 b{display:block;font-size:2.9cqw;line-height:1.2}
+.three3 small{display:block;font-size:2.1cqw;color:var(--mut);margin-top:.8cqw;line-height:1.3}
+.doors{display:flex;gap:4cqw;justify-content:center;margin-top:2cqw}
+.door{width:17cqw;height:25cqw;border:.5cqw solid var(--ink);border-radius:1.6cqw 1.6cqw 0 0;background:#fff;position:relative;display:grid;place-items:end center;padding-bottom:2cqw;font-size:2.8cqw;font-weight:800;color:var(--ink)}
+.door::after{content:"";position:absolute;right:2cqw;top:50%;width:1.6cqw;height:1.6cqw;border-radius:50%;background:var(--ink)}
+.door.hl{background:var(--acc)}
+.note{position:absolute;right:3cqw;top:3cqw;font-size:1.7cqw;color:var(--mut)}
+
+.poster,.endcard{position:absolute;inset:0;display:grid;place-items:center;background:rgba(243,239,229,.9);text-align:center;z-index:3}
+.poster[hidden],.endcard[hidden]{display:none}
+.playbig{display:inline-flex;align-items:center;gap:1.6cqw;background:var(--ink);color:#fff;border:0;border-radius:99cqw;font:700 3cqw var(--font);padding:2.2cqw 4.4cqw;cursor:pointer}
+.playbig::before{content:"";border-left:2.2cqw solid #fff;border-top:1.4cqw solid transparent;border-bottom:1.4cqw solid transparent}
+.poster p,.endcard p{font-size:2.3cqw;color:var(--mut);margin:2cqw 0 0}
+.endcard b{display:block;font-size:4cqw;margin-bottom:2.4cqw}
+.ctrl{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#e4dfd2;border-top:1px solid #d3cdbf}
+.ctrl button{font:700 .86rem var(--font);background:var(--card);color:var(--ink);border:1px solid #bdb9ae;border-radius:9px;padding:8px 14px;cursor:pointer;min-height:38px;white-space:nowrap}
+.ctrl button:hover{border-color:var(--ink)}
+.ctrl .pp{background:var(--ink);color:#fff;border-color:var(--ink);min-width:86px}
+.segs{flex:1;display:flex;gap:4px}
+.segs i{flex:1;height:6px;border-radius:3px;background:#cfc9ba;overflow:hidden;display:block}
+.segs i b{display:block;height:100%;width:0;background:var(--ink)}
+
+/* bottom line, game, try */
+.bl{background:var(--tint);border:1px solid #f1cdc8;border-radius:14px;padding:22px 24px}
+.bl ul{margin:0;padding-left:22px}.bl li{margin:8px 0;color:var(--ink)}
+.game{border:1px solid var(--bd);border-radius:14px;padding:24px;background:#efeadf}
+.game .q{font-size:1.5rem;font-weight:800;color:var(--ink);line-height:1.3;margin-bottom:18px}
+.game .q u{text-decoration:none;display:inline-block;min-width:110px;border-bottom:4px solid var(--ink)}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{font:700 1rem var(--font);background:var(--card);color:var(--ink);border:2px solid #bdb9ae;border-radius:12px;padding:12px 20px;cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--ink)}
+.opts button.pick{border-color:var(--ink);background:var(--ink);color:#fff}
+.opts button small{font-weight:600;opacity:.75;margin-left:8px}
+.fb{margin-top:18px;font-size:1rem;color:var(--text);min-height:1.7em}
+.fb b{color:var(--ink)}
+.game .nextq{margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 1rem var(--font);border:0;border-radius:12px;padding:13px 22px;cursor:pointer;background:var(--ink);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #bdb9ae}
+.copy{margin:8px 0 0;border:1px solid #cfcbc0;border-radius:14px;overflow:hidden;background:#efeadf}
+.copy-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 18px;background:#e4dfd2;border-bottom:1px solid #d3cdbf;font:600 .86rem var(--font)}
+.copy button{font:700 .9rem var(--font);background:var(--ink);color:#fff;border:0;border-radius:9px;padding:10px 20px;cursor:pointer;min-height:40px}
+.copy button.ok{background:var(--ok)}
+.copy pre{margin:0;padding:18px;font:14px/1.65 var(--mono);white-space:pre-wrap;word-break:break-word;color:#2b2823}
+.finishrow{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:34px;padding-top:26px;border-top:1px solid var(--bd)}
+.finishrow span{color:var(--mut);font-size:.98rem}
+footer{margin:100px 0 70px;padding-top:28px;border-top:1px solid var(--bd);color:var(--mut);font-size:.92rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc-ink);outline-offset:3px}
+@media (max-width:560px){.lesson-top{padding:18px}.lesson-body{padding:4px 16px 24px}.lesson .state{display:none}.ctrl .hideS{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media print{.top,.ctrl,.poster,.endcard,footer{display:none!important}body{background:#fff}.lesson-body{display:block}}
+
+/* extra scene pieces for lessons 2 to 10 */
+.three3 div.hl{background:var(--acc);border-color:var(--acc)}.three3 div.hl i{background:#fff}.three3 div.hl small{color:var(--ink)}
+.flow{display:flex;align-items:center;justify-content:center;gap:1.8cqw;margin-top:5cqw}
+.fbox{background:#fff;border:1px solid var(--bd);border-radius:2cqw;padding:2.4cqw 2.4cqw;font-size:2.7cqw;font-weight:800;color:var(--ink);text-align:center;line-height:1.2;max-width:24cqw}
+.fbox small{display:block;font-weight:600;color:var(--mut);font-size:2cqw;margin-top:.6cqw}
+.fbox.hl{background:var(--acc);border-color:var(--acc)}.fbox.hl small{color:var(--ink)}
+.arr{font-size:4cqw;font-weight:800;color:var(--ink)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
+.col{background:#fff;border:1px solid var(--bd);border-radius:2.2cqw;padding:2.4cqw 2.6cqw}
+.col h4{margin:0 0 1.6cqw;font-size:3cqw;color:var(--ink)}
+.col p{font-size:2.5cqw;line-height:1.3;margin:0 0 1.2cqw;color:var(--text);font-weight:600}
+.col.good{background:var(--oktint);border-color:var(--okbd)}
+.bigtext{font-size:5.6cqw;font-weight:800;color:var(--ink);line-height:1.2;margin-top:4cqw}
+.bigtext em{font-style:normal;background:linear-gradient(transparent 62%,var(--acc) 62%,var(--acc) 94%,transparent 94%)}
+.smalltext{font-size:2.8cqw;color:var(--mut);margin-top:2.4cqw;font-weight:600}
+.bartitle{font-size:3.4cqw;font-weight:800;color:var(--ink);margin-bottom:1cqw}
+.bars.wide{width:100%;margin-top:2.4cqw}.bars.wide .bar{grid-template-columns:34cqw 1fr 1cqw;font-size:2.5cqw}
+.sizes{display:flex;align-items:flex-end;justify-content:center;gap:6cqw;margin-top:1cqw}
+.sz{text-align:center;font-size:2.8cqw;font-weight:800;color:var(--ink)}
+.sz i{display:block;border-radius:50%;background:#fff;border:.5cqw solid var(--ink);margin:0 auto 1.6cqw}
+.sz.s i{width:9cqw;height:9cqw}.sz.m i{width:15cqw;height:15cqw}.sz.l i{width:22cqw;height:22cqw}
+.sz.hl i{background:var(--acc)}.sz small{display:block;color:var(--mut);font-weight:600;font-size:2.1cqw}
+.pile{display:grid;gap:1.1cqw;width:64%}
+.pile div{background:#fff;border:1px solid var(--bd);border-radius:1.3cqw;padding:.9cqw 2.2cqw;font-size:2.4cqw;font-weight:700;color:var(--ink)}
+.pile div.hl{background:var(--acc);border-color:var(--acc);margin-top:1cqw;font-size:2.7cqw}
+.opts button.right{border-color:var(--ok);background:var(--oktint);color:var(--ok)}
+.monobox{font:2.7cqw/1.7 var(--mono);background:#fff;border:1px solid var(--bd);border-radius:2cqw;padding:2.2cqw 3.2cqw;color:var(--ink);width:72%}
+.col.bad{background:var(--badtint);border-color:#e3bfb2}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 6px}
+.chips button{font:600 .92rem var(--font);color:var(--text);background:var(--card);border:1px solid #bdb9ae;border-radius:999px;padding:8px 16px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.group{font-size:1.5rem;font-weight:800;color:var(--ink);margin:64px 0 6px;letter-spacing:-.02em}
+.tip{background:var(--card);border:1px solid var(--bd);border-radius:16px;margin-top:16px;scroll-margin-top:76px}
+.tip-top{display:flex;align-items:center;gap:14px;padding:20px 24px;cursor:pointer}
+.tip h3{font-size:1.2rem;font-weight:700;line-height:1.3;flex:1}
+.tip .hook{font-size:.98rem;color:var(--mut);margin-top:3px;font-weight:400}
+.badge{flex:none;font:700 .7rem var(--font);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:5px 11px;white-space:nowrap}
+.badge.now{background:var(--oktint);color:var(--ok)}.badge.it{background:#f3e9c4;color:#7a5d00}
+.tip-body{display:none;padding:0 24px 26px}
+.tip.open{border:2px solid var(--ink)}.tip.open .tip-body{display:block}
+.get{background:var(--tint);border:1px solid #f1cdc8;border-radius:12px;padding:14px 16px;margin:0 0 18px;color:var(--ink)}
+.tip ol{margin:0 0 6px;padding-left:24px}.tip li{margin:9px 0}
+.gtk{font-size:.95rem;color:var(--mut);border-left:3px solid var(--acc);padding-left:14px;margin:18px 0 0}
+code{font-family:var(--mono);font-size:.9em;background:var(--code);padding:2px 7px;border-radius:6px;color:var(--ink)}
+.top .links{margin-left:auto;display:flex;gap:8px}.top .links a{margin-left:0}
+@media (max-width:560px){.badge{display:none}.tip-top{padding:16px}.tip-body{padding:0 16px 22px}}
+@media print{.tip-body{display:block}.chips{display:none}}
+
+/* 2 Dec release: top bar fits a 390 px phone */
+@media (max-width:560px){.top-in{gap:8px;padding:10px 12px}.top .logo span{display:none}.top .prog{font-size:.75rem}.top a{padding:5px 9px;font-size:.78rem}.top a[style]{margin-left:0!important}.top .links{gap:6px}}
+</style><style>
+.sitenav{background:#141413;color:#fff}
+.sitenav-in{max-width:980px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}
+.sitenav .brand{font:800 .9rem var(--font);white-space:nowrap;margin-right:14px;padding:14px 0;color:#fff;text-decoration:none}
+.sitenav .brand span{color:#ff6b61}
+.sitenav a.tabl{font:600 .88rem var(--font);color:#c9c7c1;text-decoration:none;white-space:nowrap;padding:14px 12px;border-bottom:3px solid transparent}
+.sitenav a.tabl:hover{color:#fff}
+.sitenav a.tabl.cur{color:#fff;border-bottom-color:#e5262b}
+.sitenav a.dlall{margin-left:auto;color:#fff}
+.top .links,.top-in>a{display:none!important}
+@media print{.sitenav{display:none}}
+</style>
+<style>/* kit: white text on the red buttons */.playbig,.ctrl .pp,.ls .ls-c.hl{color:#fff!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style id="he-rtl">
+/* Hebrew: Heebo for Hebrew and Latin, right-to-left fixes for every rule that used left/right */
+html[dir=rtl]{--font:"Heebo","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+html[dir=rtl] body{font-family:var(--font)}
+html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{letter-spacing:0}
+html[dir=rtl] .kicker,html[dir=rtl] .eyebrow,html[dir=rtl] .label,html[dir=rtl] .state,html[dir=rtl] .ls-k,html[dir=rtl] .tag,html[dir=rtl] .time,html[dir=rtl] .group{letter-spacing:0}
+html[dir=rtl] h1{line-height:1.12}
+/* code, keys, URLs, file names: always left-to-right, inside the Hebrew line */
+html[dir=rtl] code,html[dir=rtl] kbd,html[dir=rtl] .kc,html[dir=rtl] bdi{direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] pre{unicode-bidi:plaintext;text-align:start}
+/* Hebrew copy boxes: every line right to left (Latin names are isolated by bidi_fix) */
+html[dir=rtl] pre[dir=rtl]{unicode-bidi:isolate;text-align:right}
+html[dir=rtl] bdi[dir=ltr]{unicode-bidi:isolate}
+html[dir=rtl] .mx,html[dir=rtl] .mq{direction:ltr}
+html[dir=rtl] .mx-pt b{font-family:var(--font)}
+/* lines and indents that sat on the left now sit on the right */
+html[dir=rtl] .why{border-left:0;padding-left:0;border-right:3px solid var(--accbd,#f1cdc8);padding-right:14px}
+html[dir=rtl] .gtk{border-left:0;padding-left:0;border-right:3px solid var(--acc);padding-right:14px}
+html[dir=rtl] .u2-note{border-left:1px solid var(--bd);border-right:6px solid var(--acc)}
+html[dir=rtl] ol,html[dir=rtl] ul{padding-left:0;padding-right:24px}
+html[dir=rtl] .tree small{margin-left:0;margin-right:12px}
+html[dir=rtl] .win-bar span{margin-left:0;margin-right:8px}
+html[dir=rtl] .sitenav .brand{margin-right:0;margin-left:14px}
+html[dir=rtl] .pg-panel{right:auto;left:0}
+html[dir=rtl] .lesson .state{margin-left:0;margin-right:auto}
+html[dir=rtl] .top a{margin-left:0!important;margin-right:auto}
+html[dir=rtl] .top a+a{margin-right:8px}
+html[dir=rtl] .top .links{margin-left:0;margin-right:auto}
+html[dir=rtl] .top .links a{margin:0;margin-inline-start:14px}
+html[dir=rtl] .opts button small{margin-left:0;margin-right:8px}
+html[dir=rtl] .bar span:last-child{text-align:left}
+html[dir=rtl] .ls-post{text-align:right}
+html[dir=rtl] .tag::before{content:"צעד "}
+html[dir=rtl] .side{left:auto;right:18px}
+/* arrows point the reading way */
+html[dir=rtl] svg:has(path[d="M5 12h14M13 6l6 6-6 6"]){transform:scaleX(-1)}
+/* lesson film: chat tails, the strike line, the typing caret, the note, the arrows */
+html[dir=rtl] .ls-b.me{border-bottom-right-radius:1.6cqw;border-bottom-left-radius:.4cqw}
+html[dir=rtl] .ls-b.ai{border-bottom-left-radius:1.6cqw;border-bottom-right-radius:.4cqw}
+html[dir=rtl] .ls-c.x::after{transform-origin:100% 50%}
+html[dir=rtl] .ls-car{margin-left:0;margin-right:.08em}
+html[dir=rtl] .ls-note{right:auto;left:0}
+html[dir=rtl] .ls-arr{scale:-1 1}
+html[dir=rtl] .ls-body{font-family:var(--font);letter-spacing:0;word-spacing:0}
+html[dir=rtl] .copy pre{font-family:var(--font);font-size:.98rem;line-height:1.7;letter-spacing:0}
+html[dir=rtl] .ls-tab{direction:ltr;text-align:right}
+@media (max-width:560px){
+  html[dir=rtl] .ls-b.me{border-bottom-right-radius:2.6cqw}
+  html[dir=rtl] .ls-b.ai{border-bottom-left-radius:2.6cqw}
+}
+</style>
+<meta name="description" content="טיפים וטריקים קטנים שהופכים את Claude לשימושי יותר כל יום, עם פרומפטים להעתקה. בחינם, למתחילים.">
+<link rel="canonical" href="https://arisouss.github.io/claude-setup-kit/he/Tips-and-Tricks.html">
+<link rel="alternate" hreflang="en" href="https://arisouss.github.io/claude-setup-kit/Tips-and-Tricks.html">
+<link rel="alternate" hreflang="he" href="https://arisouss.github.io/claude-setup-kit/he/Tips-and-Tricks.html">
+<link rel="alternate" hreflang="x-default" href="https://arisouss.github.io/claude-setup-kit/Tips-and-Tricks.html">
+<script type="application/ld+json" id="kit-data">{"@context": "https://schema.org", "name": "צעדים קטנים שחוסכים לכם שעות.", "description": "טיפים וטריקים קטנים שהופכים את Claude לשימושי יותר כל יום, עם פרומפטים להעתקה. בחינם, למתחילים.", "url": "https://arisouss.github.io/claude-setup-kit/he/Tips-and-Tricks.html", "inLanguage": "he", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Ari", "url": "https://arisouss.github.io/"}, "publisher": {"@type": "Person", "name": "Ari", "url": "https://arisouss.github.io/"}, "isPartOf": {"@type": "WebSite", "name": "ערכת ההתקנה של Claude", "url": "https://arisouss.github.io/claude-setup-kit/he/Claude-Cowork-Setup.html"}, "translationOfWork": {"@id": "https://arisouss.github.io/claude-setup-kit/Tips-and-Tricks.html"}, "@type": "LearningResource", "learningResourceType": "lesson", "educationalLevel": "beginner", "hasPart": [{"@type": "LearningResource", "name": "חוסכים במכסת השימוש"}, {"@type": "LearningResource", "name": "תשובות טובות יותר"}, {"@type": "LearningResource", "name": "וידאו, קול ומסכים"}]}</script>
+<style id="look">
+/* the look: warm paper, white cards, one red accent used very little */
+html[data-look]{--acc:#e5262b;--acc-ink:#b3151a;--tint:#fbeceb;--wash:#f8e9da;--accbd:#f1cdc8;
+  --paper:#f4f1ea;--card:#ffffff;--bd:#e8e2d5;--ink:#2e2b25;--text:#4a463e;--mut:#8c8576;--code:#f1ede4;
+  --lift:0 1px 2px rgba(40,30,10,.05),0 10px 24px rgba(40,30,10,.07)}
+html[data-look] body{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32  0 0 0 0 .27  0 0 0 0 .2  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,var(--wash) 0,var(--paper) 100%);
+  background-repeat:repeat,no-repeat;background-size:180px 180px,100% 640px}
+
+/* top bars: light */
+html[data-look] .sitenav{background:transparent;color:var(--ink)}
+html[data-look] .sitenav .brand{color:var(--ink)}
+html[data-look] .sitenav .brand span{color:var(--acc-ink)}
+html[data-look] .sitenav a.tabl{color:var(--mut)}
+html[data-look] .sitenav a.tabl:hover{color:var(--ink)}
+html[data-look] .sitenav a.tabl.cur{color:var(--ink);border-bottom-color:var(--acc)}
+html[data-look] .sitenav a.homel{color:var(--ink);padding-left:0;margin-right:6px}
+html[data-look] .sitenav a.dlall{color:var(--ink);border:1px solid #cfc8b8;border-radius:999px;padding:7px 16px;margin:8px 0 8px auto;background:rgba(255,255,255,.6)}
+html[data-look] .top{background:rgba(255,255,255,.78);border-bottom-color:var(--bd)}
+html[data-look] .tabs{background:rgba(255,255,255,.7)}
+html[data-look] .seg{background:#e3ddcf}
+
+/* headline and the one red button */
+html[data-look] .kicker{color:var(--mut)}
+html[data-look] h1 em{background:none;color:var(--acc)}
+html[data-look] .hero .btn{background:var(--acc);box-shadow:0 3px 0 var(--acc-ink);border-radius:14px;padding:15px 26px}
+html[data-look] .hero .btn:hover{background:var(--acc-ink)}
+html[data-look] .btn:hover{background:#1d1b17}
+
+/* cards: white, thin warm line, soft shadow underneath */
+html[data-look] .step,html[data-look] .card,html[data-look] .idea div,html[data-look] .three div,html[data-look] .fix div,html[data-look] .lesson,html[data-look] .tip{border-radius:20px;box-shadow:var(--lift)}
+html[data-look] .idea .n,html[data-look] .three .n{background:#f1ede4;color:var(--ink);box-shadow:none;border-radius:50%;padding:0}
+html[data-look] .lesson .n{background:var(--tint);color:var(--acc-ink)}
+html[data-look] .lesson.soon .n{background:var(--code);color:var(--mut)}
+html[data-look] .part-head{background:#fff;border-color:var(--bd)!important;box-shadow:var(--lift);border-radius:24px}
+html[data-look] .part-head .num{background:var(--tint);color:var(--acc-ink)}
+html[data-look] .eyebrow{color:var(--mut)}
+html[data-look] .why{border-left-color:var(--accbd)}
+html[data-look] .dl{background:#fff;border-color:var(--bd)!important;box-shadow:var(--lift);border-radius:20px}
+html[data-look] .dl .ico{background:var(--tint)}
+html[data-look] .dl .ico svg{stroke:var(--acc-ink)}
+html[data-look] .bl,html[data-look] .get,html[data-look] .finish{border-color:var(--accbd)!important}
+html[data-look] .field.hl{box-shadow:0 0 0 3px var(--tint)}
+html[data-look] .copy{background:#faf8f3;border-color:var(--bd)}
+html[data-look] .copy-bar{background:#f3efe6;border-bottom-color:var(--bd)}
+html[data-look] .win-bar{background:#f7f4ee}
+html[data-look] .bub.ai{background:#f1ede4}
+html[data-look] .tree{background:#faf8f3}
+
+/* Hebrew: the light top bar and the maker's picture, mirrored */
+html[data-look][dir=rtl] .sitenav a.homel{padding-left:12px;padding-right:0;margin-right:0;margin-left:6px}
+html[data-look][dir=rtl] .sitenav a.dlall{margin:8px auto 8px 0}
+html[data-look][dir=rtl] .why{border-right-color:var(--accbd)}
+html[data-look][dir=rtl] .maker{right:auto;left:-14px}
+html[data-look][dir=rtl] .maker::after{right:auto;left:9px}
+@media (max-width:900px){html[data-look][dir=rtl] .maker{right:auto;left:10px}}
+</style>
+<style id="lang-css">
+/* language toggle: one pill, the current language in black, the other plain */
+.langsw{display:inline-flex;flex:none;gap:2px;border:1px solid #cfc8b8;border-radius:999px;padding:3px;margin:8px 0;margin-inline-start:8px;
+  background:#fff;position:sticky;inset-inline-end:0;z-index:2;box-shadow:0 0 0 6px var(--paper,#f4f1ea)}
+.langsw a,.langsw span{font:700 .8rem/1 "Heebo","Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif;padding:6px 12px;border-radius:999px;
+  color:var(--mut,#8c8576);text-decoration:none;white-space:nowrap;letter-spacing:0}
+.langsw a:hover{color:var(--ink,#2e2b25);background:#f1ede4}
+.langsw [aria-current]{background:var(--ink,#2e2b25);color:#fff}
+@media (min-width:900px){.sitenav-in{max-width:1180px}.sitenav a.tabl{padding-left:10px;padding-right:10px}}
+.langsw a:focus-visible{outline:2px solid var(--acc,#e5262b);outline-offset:1px}
+</style>
+</head><body>
+<nav class="sitenav" aria-label="עמודי הערכה"><div class="sitenav-in"><a class="tabl homel" href="https://arisouss.github.io/">&rarr; דף הבית</a><a class="brand" href="Claude-Cowork-Setup.html">ערכת Claude <span><bdi>@itsarisouss</bdi></span></a><a class="tabl" href="Claude-Cowork-Setup.html">1 הגדרה</a><a class="tabl" href="AI-Bootcamp.html">2 היסודות</a><a class="tabl cur" href="Tips-and-Tricks.html">3 טיפים</a><a class="tabl" href="AI-Bootcamp-Advanced.html">4 סקילים וסוכנים</a><a class="tabl" href="Claude-Code.html">5 Claude Code</a><a class="tabl dlall" href="../claude-setup-kit.zip" download title="הקבצים בערכה באנגלית">הורדת הערכה</a><div class="langsw" role="group" aria-label="שפה"><a href="../Tips-and-Tricks.html" hreflang="en" lang="en" title="English">EN</a><span aria-current="true" lang="he">עברית</span></div></div></nav>
+<script id="lang-js">/* language toggle: keep the reader on the same part, lesson or tip, and remember the choice */
+(function(){var KEEP=/^#(p[1-4]|l[0-9]+|c[0-9]+|tip[0-9]+|setup|prompts|skills|help)$/,arrive=location.hash;
+/* the part, lesson or tip the reader is in: the last one whose top has passed the top bar, else the first one on screen */
+function spot(){var at=null,first=null;document.querySelectorAll('.part[id],.lesson[id],.tip[id]').forEach(function(e){if(e.offsetParent===null)return;var r=e.getBoundingClientRect();
+  if(r.top<=140&&r.bottom>140)at=e.id;if(!first&&r.bottom>90&&r.top<innerHeight*.6)first=e.id});return at||first}
+function tab(){var t=document.querySelector('.tabs [aria-selected="true"]');return t&&t.dataset.go!=='setup'?t.dataset.go:null}
+document.querySelectorAll('.langsw a[hreflang]').forEach(function(a){a.addEventListener('click',function(){
+  try{localStorage.setItem('kit-lang',a.getAttribute('hreflang'))}catch(e){}
+  var s=tab()||spot(),h=s?'#'+s:location.hash;a.href=a.getAttribute('href').split('#')[0]+(h||'')})});
+/* arriving from the toggle: the page scripts may change the address, so scroll there once the page is ready */
+if(KEEP.test(arrive)&&!/^#(setup|prompts|skills|help)$/.test(arrive)){var done=0;
+  function go(){var e=document.querySelector(arrive);if(!e)return;
+    if(!done){done=1;if(e.classList.contains('tip'))e.classList.add('open');var t=e.querySelector('.lesson-top');if(t&&!e.classList.contains('open'))t.click()}
+    e.scrollIntoView({block:'start',behavior:'instant'})}
+  /* once the page scripts have run, and again when the web font has loaded and the page has its final height */
+  setTimeout(go,60);addEventListener('load',function(){setTimeout(go,120)})}
+})();</script>
+<div class="top"><div class="top-in">
+  <div class="logo"><i></i><span>טיפים וטריקים</span></div>
+  <div class="links"><a href="Claude-Cowork-Setup.html">עמוד ההגדרה</a><a href="AI-Bootcamp.html">היסודות</a><a href="AI-Bootcamp-Advanced.html">שלב 2</a></div>
+</div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">ערכת ההתקנה של Claude · טיפים וטריקים</div>
+  <h1>צעדים קטנים <em>שחוסכים לכם שעות.</em></h1>
+  <p class="lede">13 טיפים שעובדים כבר היום. כל אחד מתחיל בבעיה אמיתית, ואז נותן לכם את הצעדים ופרומפט להעתקה. לוחצים על טיפ כדי לפתוח אותו.</p>
+</header>
+<div class="chips" id="chips"><button data-f="all" aria-pressed="true">כל הטיפים</button><button data-f="save" aria-pressed="false">חוסכים במכסת השימוש</button><button data-f="better" aria-pressed="false">תשובות טובות יותר</button><button data-f="media" aria-pressed="false">וידאו, קול ומסכים</button></div>
+<h2 class="group" data-g="save">חוסכים במכסת השימוש</h2>
+<article class="tip" data-g="save" id="tip1"><div class="tip-top"><div style="flex:1"><h3>משימה חדשה, שיחה חדשה</h3><div class="hook">בכל הודעה Claude קורא מחדש את כל השיחה. שיחה שנמשכת כל היום נהיית כבדה.</div></div><span class="badge now">עובד כבר היום</span></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> התחלה חדשה וקלה, בלי לאבד את מה שהחלטתם.</p><ol><li>כשהשיחה מתארכת, מדביקים את הפרומפט שלמטה.</li><li>מעתיקים את הסיכום.</li><li>פותחים שיחה חדשה ומדביקים אותו כהודעה הראשונה.</li></ol><div class="copy"><div class="copy-bar"><span>מדביקים בשיחה הארוכה</span><button data-copy="tp1">העתקה</button></div><pre id="tp1" dir="rtl">סכם את מה שהחלטנו בשיחה הזאת ב-8 נקודות קצרות, כדי שאוכל להדביק את זה בשיחה חדשה ולהמשיך שם.</pre></div></div></article>
+<article class="tip" data-g="save" id="tip2"><div class="tip-top"><div style="flex:1"><h3>שולחים את המילים, לא את כל הקובץ</h3><div class="hook">קובץ PDF ארוך יכול לאכול חלק גדול ממכסת השימוש בבת אחת.</div></div><span class="badge now">עובד כבר היום</span></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> אותן מילים, בהרבה פחות טוקנים. Claude קורא PDF כמילים ועוד תמונה של כל עמוד. טקסט פשוט הוא רק המילים.</p><ol><li>פותחים את ה-<bdi dir="ltr">PDF</bdi>. מסמנים את כל הטקסט ומעתיקים.</li><li>מדביקים בקובץ טקסט, ושומרים אותו ב-<code>00_Inbox</code> בשם שנגמר ב-<code>.md</code></li><li>כותבים ל-Claude: <code style="direction:rtl">קרא את קובץ ה-<bdi dir="ltr">md</bdi> שבתיקייה <bdi dir="ltr">00_Inbox</bdi>.</code></li></ol><p class="gtk"><b>טוב לדעת:</b> עושים את זה כשצריך רק את המילים. כשהגרפים, הטבלאות או העימוד חשובים, נשארים עם ה-<bdi dir="ltr">PDF</bdi>.</p></div></article>
+<article class="tip" data-g="save" id="tip3"><div class="tip-top"><div style="flex:1"><h3>מתאימים את המודל לעבודה</h3><div class="hook">המודל הכי גדול לכל שאלה קטנה גומר את מכסת השימוש מהר.</div></div><span class="badge now">עובד כבר היום</span></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> עבודות קטנות נגמרות מהר, ונשאר מקום לקשות.</p><ol><li>לוחצים על שם המודל, ליד כפתור השליחה.</li><li>עבודות קטנות (רשימות, שינוי שמות, תשובות קצרות): המודל הקטן. רוב העבודה: הבינוני. בעיות קשות עם הרבה צעדים: הגדול.</li></ol><p class="gtk"><b>טוב לדעת:</b> שיעור 5 <a href="AI-Bootcamp.html">ביסודות</a> מסביר את הגדלים.</p></div></article>
+<h2 class="group" data-g="better">תשובות טובות יותר</h2>
+<article class="tip" data-g="better" id="tip4"><div class="tip-top"><div style="flex:1"><h3>המתכון לפרומפט ברור</h3><div class="hook">כתבתם פרומפט ארוך, ו-Claude עדיין עושה את הדבר הלא נכון.</div></div><span class="badge now">עובד כבר היום</span></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> Claude קורא את הקבצים הנכונים, עושה כל משימה, לא נוגע בשאר, ובודק איתכם לפני שהוא ממשיך.</p><ol><li><b>קודם קבצים.</b> כותבים אילו קבצים לקרוא, לפי הסדר.</li><li><b>משימות ממוספרות.</b> עבודה אחת בכל שורה.</li><li><b>מה לא לעשות.</b> כותבים במה לא לגעת.</li><li><b>שאלת כן או לא אחת.</b> מבקשים מ-Claude לסיים בשאלה כזאת.</li></ol><div class="copy"><div class="copy-bar"><span>דוגמה: מחליפים את מה שבסוגריים המרובעים</span><button data-copy="tp4">העתקה</button></div><pre id="tp4" dir="rtl">קרא קודם את הקבצים האלה, לפי הסדר:
+1. <bdi dir="ltr">working-profile.md</bdi>
+2. הרשימות שב-<bdi dir="ltr">00_Inbox</bdi>
+
+אחר כך:
+1. כתוב [מה צריך] בשביל [מי יקרא את זה].
+2. השתמש רק בעובדות מהרשימות.
+3. פרט כל עובדה שהשתמשת בה, ואיפה מצאת אותה.
+
+אל תמציא מספרים או ציטוטים, ואל תשנה שום קובץ.
+
+כשתסיים, שאל אותי שאלת כן או לא אחת על הצעד הבא.</pre></div><p class="gtk"><b>טוב לדעת:</b> שאלת הכן או לא משאירה אתכם בשליטה. קוראים שורה אחת ועונים כן, או אומרים מה לשנות.</p></div></article>
+<article class="tip" data-g="better" id="tip5"><div class="tip-top"><div style="flex:1"><h3>נותנים ל-Claude לראיין אתכם קודם</h3><div class="hook">אתם לא יודעים מה לכתוב בפרומפט. אז אתם כותבים ארבע מילים.</div></div><span class="badge now">עובד כבר היום</span></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> Claude שואל את מה שהוא צריך. אתם רק עונים.</p><ol><li>מדביקים את הפרומפט שלמטה וכותבים בו את המשימה שלכם.</li><li>עונים על השאלות, אחת בכל פעם.</li></ol><div class="copy"><div class="copy-bar"><span>מדביקים ב-Claude</span><button data-copy="tp5">העתקה</button></div><pre id="tp5" dir="rtl">אני רוצה עזרה עם [כאן כותבים את המשימה]. לפני שאתה מתחיל, שאל אותי את השאלות שאתה צריך כדי לעשות את זה טוב. שאלה אחת בכל פעם.</pre></div></div></article>
+<article class="tip" data-g="better" id="tip6"><div class="tip-top"><div style="flex:1"><h3>מראים דוגמה לעבודה טובה</h3><div class="hook">אתם מתארים את הסגנון שאתם רוצים, ו-Claude עדיין מפספס.</div></div><span class="badge now">עובד כבר היום</span></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> Claude מעתיק את התחושה של משהו אמיתי, לא את התיאור שלכם.</p><ol><li>מוצאים דבר אחד שאתם אוהבים: פוסט שלכם, מייל, עמוד.</li><li>שמים אותו ב-<code>02_Brand</code>, או מדביקים אותו בשיחה.</li><li>מדביקים את הפרומפט שלמטה.</li></ol><div class="copy"><div class="copy-bar"><span>מדביקים ב-Claude</span><button data-copy="tp6">העתקה</button></div><pre id="tp6" dir="rtl">הנה דוגמה לסגנון שאני רוצה: [הדוגמה או שם הקובץ]. כתוב [המשימה] באותו סגנון. אל תעתיק את המילים או העובדות שלה, רק את הטון, האורך והמבנה.</pre></div></div></article>
+<article class="tip" data-g="better" id="tip7"><div class="tip-top"><div style="flex:1"><h3>מבקשים מ-Claude לבדוק את עצמו</h3><div class="hook">הוא נשמע בטוח. אבל האם כל עובדה נכונה?</div></div><span class="badge now">עובד כבר היום</span></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> מבט שני לפני שסומכים על התשובה, ורשימה של מה שהוא לא הצליח לבדוק.</p><ol><li>מדביקים את זה מיד אחרי ש-Claude נותן לכם טיוטה.</li></ol><div class="copy"><div class="copy-bar"><span>מדביקים ב-Claude</span><button data-copy="tp7">העתקה</button></div><pre id="tp7" dir="rtl">בדוק את התשובה האחרונה שלך. פרט כל עובדה, מספר ושם שיש בה. לכל אחד, כתוב מאיפה הוא הגיע: מהקבצים שלי, מהאינטרנט, או מניחוש שלך. סמן כל דבר שלא הצלחת לבדוק.</pre></div></div></article>
+<article class="tip" data-g="better" id="tip8"><div class="tip-top"><div style="flex:1"><h3>מבקשים קודם תוכנית</h3><div class="hook">Claude מכין את כל הדבר, וזה הדבר הלא נכון.</div></div><span class="badge now">עובד כבר היום</span></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> אתם מכוונים לפני העבודה, לא אחריה.</p><div class="copy"><div class="copy-bar"><span>מדביקים ב-Claude</span><button data-copy="tp8">העתקה</button></div><pre id="tp8" dir="rtl">לפני שאתה מכין משהו, הראה לי את התוכנית שלך ב-5 נקודות קצרות. חכה לאישור שלי לפני שאתה מתחיל.</pre></div></div></article>
+<article class="tip" data-g="better" id="tip9"><div class="tip-top"><div style="flex:1"><h3>אומרים מה לא בסדר, לא מתחילים מחדש</h3><div class="hook">התשובה קרובה, אבל לא מדויקת. אז אתם פותחים שיחה חדשה ומאבדים הכול.</div></div><span class="badge now">עובד כבר היום</span></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> ניסיון שני טוב יותר, באותה שיחה.</p><div class="copy"><div class="copy-bar"><span>מדביקים ב-Claude</span><button data-copy="tp9">העתקה</button></div><pre id="tp9" dir="rtl">זה עוד לא זה. הבעיה היא [מה לא בסדר]. שאל אותי עד 3 שאלות שאתה צריך תשובה עליהן, ואז נסה שוב.</pre></div></div></article>
+<article class="tip" data-g="better" id="tip10"><div class="tip-top"><div style="flex:1"><h3>מלמדים את Claude פעם אחת</h3><div class="hook">כל שבוע אתם מתקנים את אותו הדבר.</div></div><span class="badge now">עובד כבר היום</span></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> Claude שומר את זה לפעם הבאה, בקובץ <bdi dir="ltr">MEMORY.md</bdi> שלכם.</p><div class="copy"><div class="copy-bar"><span>מדביקים ב-Claude</span><button data-copy="tp10">העתקה</button></div><pre id="tp10" dir="rtl">תזכור את זה: [מה <bdi dir="ltr">Claude</bdi> צריך לדעת]. הוסף את זה ל-<bdi dir="ltr">MEMORY.md</bdi> עם התאריך של היום.</pre></div></div></article>
+<h2 class="group" data-g="media">וידאו, קול ומסכים</h2>
+<article class="tip" data-g="media" id="tip11"><div class="tip-top"><div style="flex:1"><h3>מדברים במקום להקליד</h3><div class="hook">פרומפטים טובים ארוכים יותר ממה שנוח לנו להקליד.</div></div><span class="badge now">עובד כבר היום</span></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> תדריך מלא וטבעי ב-30 שניות. אנשים אומרים הרבה יותר ממה שהם מקלידים.</p><ol><li>לוחצים בתוך תיבת ההודעה של <bdi dir="ltr">Claude</bdi>.</li><li><b>Windows:</b> לוחצים על מקש Windows + <bdi dir="ltr">H</bdi>. <b>Mac:</b> מפעילים את Dictation (הכתבה) ב-System Settings (הגדרות המערכת), תחת Keyboard (מקלדת), ואז משתמשים בקיצור המקשים שלה.</li><li>מדברים כאילו אתם מתדרכים חבר. ואז לוחצים <bdi dir="ltr">Enter</bdi>.</li></ol><p class="gtk"><b>טוב לדעת:</b> להכתבה צריך מיקרופון. אומרים מה אתם רוצים, בשביל מי זה, ואיך נראית תוצאה טובה.</p></div></article>
+<article class="tip" data-g="media" id="tip12"><div class="tip-top"><div style="flex:1"><h3>הנקודות העיקריות מסרטון ביוטיוב</h3><div class="hook">סרטון של 40 דקות, ואתם צריכים 5 דקות ממנו.</div></div><span class="badge now">עובד כבר היום</span></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> הנקודות העיקריות, בלי לצפות בכל הסרטון.</p><ol><li>פותחים את הסרטון ביוטיוב. מתחת לסרטון, פותחים את התיאור ולוחצים על <b>Show transcript</b> (הצגת התמליל).</li><li>מסמנים את טקסט התמליל ומעתיקים.</li><li>מדביקים אותו ב-Claude, עם הפרומפט שלמטה.</li></ol><div class="copy"><div class="copy-bar"><span>מדביקים ב-Claude</span><button data-copy="tp12">העתקה</button></div><pre id="tp12" dir="rtl">הנה תמליל של סרטון. תן לי את 5 הנקודות העיקריות, את הרעיון האחד שהכי שימושי למצב שלי: [מתארים כאן את המצב], ואת חותמות הזמן שבהן מתחילה כל נקודה.
+
+התמליל: [מדביקים אותו כאן]</pre></div><p class="gtk"><b>טוב לדעת:</b> לא לכל סרטון יש תמליל. אם אין כפתור, אין לסרטון תמליל.</p></div></article>
+<article class="tip" data-g="media" id="tip13"><div class="tip-top"><div style="flex:1"><h3>מראים ל-Claude את המסך</h3><div class="hook">הודעת שגיאה, גרף, הגדרה מוזרה. קשה לתאר את זה במילים.</div></div><span class="badge now">עובד כבר היום</span></div><div class="tip-body"><p class="get"><b>מה מקבלים:</b> Claude רואה מה שאתם רואים, ומסביר.</p><ol><li><b>Windows:</b> לוחצים על מקש Windows + Shift + S וגוררים מעל החלק שצריך. <b>Mac:</b> לוחצים Cmd + Ctrl + Shift + 4 וגוררים.</li><li>לוחצים בתוך תיבת ההודעה של Claude ומדביקים: Ctrl + V ב-Windows, או Cmd + V ב-<bdi dir="ltr">Mac</bdi>.</li><li>שואלים את השאלה.</li></ol><p class="gtk"><b>טוב לדעת:</b> תמונה צורכת יותר ממכסת השימוש מאשר טקסט. חותכים אותה צמוד, ומשאירים בחוץ כל דבר פרטי.</p></div></article>
+
+<footer><span>נבנה על ידי <bdi>@itsarisouss</bdi>, עם <bdi dir="ltr">Claude</bdi>. תפריטים וקיצורי מקשים יכולים להשתנות. אם משהו זז, מדביקים צילום מסך ב-Claude ושואלים לאן הוא עבר.</span></footer>
+</div>
+
+<script>
+(function(){
+var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+$$('.tip').forEach(function(t){t.querySelector('.tip-top').addEventListener('click',function(){var o=t.classList.contains('open');$$('.tip.open').forEach(function(x){x.classList.remove('open')});if(!o)t.classList.add('open')})});
+$$('#chips button').forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.f;$$('#chips button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  $$('[data-g]').forEach(function(el){el.hidden=!(f==='all'||el.dataset.g===f)})})});
+$$('[data-copy]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();
+  var el=document.getElementById(b.getAttribute('data-copy')),txt=el.textContent,o=b.getAttribute('data-label')||b.textContent;b.setAttribute('data-label',o);
+  function done(){b.textContent='הועתק. עכשיו מדביקים.';b.classList.add('ok');clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=o;b.classList.remove('ok')},2200)}
+  function execCopy(){var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0';document.body.appendChild(ta);ta.focus();ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){ok=false}document.body.removeChild(ta);return ok}
+  function manual(){var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='הטקסט מסומן. לוחצים Ctrl+C או Cmd+C';clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=o},4500)}
+  if(execCopy()){done();return}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,manual)}else{manual()}}catch(e){manual()}
+})});
+})();
+</script>
+</body></html>

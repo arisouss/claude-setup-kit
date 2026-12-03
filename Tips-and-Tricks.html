@@ -207,6 +207,9 @@ code{font-family:var(--mono);font-size:.9em;background:var(--code);padding:2px 7
 <style>/* kit: white text on the red buttons */.playbig,.ctrl .pp,.ls .ls-c.hl{color:#fff!important}</style>
 <meta name="description" content="Small tips and tricks that make Claude more useful every day, with prompts you can copy. Free, for beginners.">
 <link rel="canonical" href="https://arisouss.github.io/claude-setup-kit/Tips-and-Tricks.html">
+<link rel="alternate" hreflang="en" href="https://arisouss.github.io/claude-setup-kit/Tips-and-Tricks.html">
+<link rel="alternate" hreflang="he" href="https://arisouss.github.io/claude-setup-kit/he/Tips-and-Tricks.html">
+<link rel="alternate" hreflang="x-default" href="https://arisouss.github.io/claude-setup-kit/Tips-and-Tricks.html">
 <script type="application/ld+json" id="kit-data">{"@context": "https://schema.org", "name": "Small moves that save you hours.", "description": "Small tips and tricks that make Claude more useful every day, with prompts you can copy. Free, for beginners.", "url": "https://arisouss.github.io/claude-setup-kit/Tips-and-Tricks.html", "inLanguage": "en", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Ari", "url": "https://arisouss.github.io/"}, "publisher": {"@type": "Person", "name": "Ari", "url": "https://arisouss.github.io/"}, "isPartOf": {"@type": "WebSite", "name": "Claude Setup Kit", "url": "https://arisouss.github.io/claude-setup-kit/"}, "@type": "LearningResource", "learningResourceType": "lesson", "educationalLevel": "beginner", "hasPart": [{"@type": "LearningResource", "name": "Save your limit"}, {"@type": "LearningResource", "name": "Get better answers"}, {"@type": "LearningResource", "name": "Video, voice and screens"}]}</script>
 <style id="look">
 /* the look: warm paper, white cards, one red accent used very little */
@@ -256,8 +259,36 @@ html[data-look] .win-bar{background:#f7f4ee}
 html[data-look] .bub.ai{background:#f1ede4}
 html[data-look] .tree{background:#faf8f3}
 </style>
+<style id="lang-css">
+/* language toggle: one pill, the current language in black, the other plain */
+.langsw{display:inline-flex;flex:none;gap:2px;border:1px solid #cfc8b8;border-radius:999px;padding:3px;margin:8px 0;margin-inline-start:8px;
+  background:#fff;position:sticky;inset-inline-end:0;z-index:2;box-shadow:0 0 0 6px var(--paper,#f4f1ea)}
+.langsw a,.langsw span{font:700 .8rem/1 "Heebo","Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif;padding:6px 12px;border-radius:999px;
+  color:var(--mut,#8c8576);text-decoration:none;white-space:nowrap;letter-spacing:0}
+.langsw a:hover{color:var(--ink,#2e2b25);background:#f1ede4}
+.langsw [aria-current]{background:var(--ink,#2e2b25);color:#fff}
+@media (min-width:900px){.sitenav-in{max-width:1180px}.sitenav a.tabl{padding-left:10px;padding-right:10px}}
+.langsw a:focus-visible{outline:2px solid var(--acc,#e5262b);outline-offset:1px}
+</style>
 </head><body>
-<nav class="sitenav" aria-label="Kit pages"><div class="sitenav-in"><a class="tabl homel" href="https://arisouss.github.io/">&larr; Home</a><a class="brand" href="Claude-Cowork-Setup.html">Claude Setup Kit <span>@itsarisouss</span></a><a class="tabl" href="Claude-Cowork-Setup.html">1 Setup</a><a class="tabl" href="AI-Bootcamp.html">2 The basics</a><a class="tabl cur" href="Tips-and-Tricks.html">3 Tips</a><a class="tabl" href="AI-Bootcamp-Advanced.html">4 Skills and agents</a><a class="tabl" href="Claude-Code.html">5 Claude Code</a><a class="tabl dlall" href="claude-setup-kit.zip" download>Download the kit</a></div></nav>
+<nav class="sitenav" aria-label="Kit pages"><div class="sitenav-in"><a class="tabl homel" href="https://arisouss.github.io/">&larr; Home</a><a class="brand" href="Claude-Cowork-Setup.html">Claude Setup Kit <span>@itsarisouss</span></a><a class="tabl" href="Claude-Cowork-Setup.html">1 Setup</a><a class="tabl" href="AI-Bootcamp.html">2 The basics</a><a class="tabl cur" href="Tips-and-Tricks.html">3 Tips</a><a class="tabl" href="AI-Bootcamp-Advanced.html">4 Skills and agents</a><a class="tabl" href="Claude-Code.html">5 Claude Code</a><a class="tabl dlall" href="claude-setup-kit.zip" download>Download the kit</a><div class="langsw" role="group" aria-label="Language"><span aria-current="true" lang="en" title="English">EN</span><a href="he/Tips-and-Tricks.html" hreflang="he" lang="he">עברית</a></div></div></nav>
+<script id="lang-js">/* language toggle: keep the reader on the same part, lesson or tip, and remember the choice */
+(function(){var KEEP=/^#(p[1-4]|l[0-9]+|c[0-9]+|tip[0-9]+|setup|prompts|skills|help)$/,arrive=location.hash;
+/* the part, lesson or tip the reader is in: the last one whose top has passed the top bar, else the first one on screen */
+function spot(){var at=null,first=null;document.querySelectorAll('.part[id],.lesson[id],.tip[id]').forEach(function(e){if(e.offsetParent===null)return;var r=e.getBoundingClientRect();
+  if(r.top<=140&&r.bottom>140)at=e.id;if(!first&&r.bottom>90&&r.top<innerHeight*.6)first=e.id});return at||first}
+function tab(){var t=document.querySelector('.tabs [aria-selected="true"]');return t&&t.dataset.go!=='setup'?t.dataset.go:null}
+document.querySelectorAll('.langsw a[hreflang]').forEach(function(a){a.addEventListener('click',function(){
+  try{localStorage.setItem('kit-lang',a.getAttribute('hreflang'))}catch(e){}
+  var s=tab()||spot(),h=s?'#'+s:location.hash;a.href=a.getAttribute('href').split('#')[0]+(h||'')})});
+/* arriving from the toggle: the page scripts may change the address, so scroll there once the page is ready */
+if(KEEP.test(arrive)&&!/^#(setup|prompts|skills|help)$/.test(arrive)){var done=0;
+  function go(){var e=document.querySelector(arrive);if(!e)return;
+    if(!done){done=1;if(e.classList.contains('tip'))e.classList.add('open');var t=e.querySelector('.lesson-top');if(t&&!e.classList.contains('open'))t.click()}
+    e.scrollIntoView({block:'start',behavior:'instant'})}
+  /* once the page scripts have run, and again when the web font has loaded and the page has its final height */
+  setTimeout(go,60);addEventListener('load',function(){setTimeout(go,120)})}
+})();</script>
 <div class="top"><div class="top-in">
   <div class="logo"><i></i><span>Tips and tricks</span></div>
   <div class="links"><a href="Claude-Cowork-Setup.html">Setup page</a><a href="AI-Bootcamp.html">The basics</a><a href="AI-Bootcamp-Advanced.html">Level 2</a></div>

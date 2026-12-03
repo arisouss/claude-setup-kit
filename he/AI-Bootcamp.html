@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-look="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>היסודות: איך Claude עובד</title>
+<script>document.documentElement.className='js'</script>
+<style>
+/* Same calm look as the setup page. One accent. The animation is the star. */
+:root{--paper:#e9e4d8;--card:#f6f2e9;--bd:#d8d2c4;--ink:#141413;--text:#3d3a34;--mut:#77736a;--acc:#e5262b;--acc-ink:#b3151a;--tint:#f6e7e4;--ok:#2f7d32;--oktint:#e3eddc;--okbd:#c3d6ba;--bad:#b3401f;--badtint:#f4e1d9;--code:#e6e1d4;
+--font:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--mono:Consolas,"Cascadia Mono","SF Mono",Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--text);font:18px/1.7 var(--font);-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:0 24px}
+h1,h2,h3{color:var(--ink);margin:0;letter-spacing:-.02em}
+p{margin:0 0 16px}b{color:var(--ink)}
+[hidden]{display:none!important}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(233,228,216,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.top-in{max-width:980px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px}
+.logo{font-weight:800;font-size:.95rem;color:var(--ink);display:flex;align-items:center;gap:9px;white-space:nowrap}
+.logo i{width:20px;height:20px;border-radius:6px;background:var(--acc);display:block}
+.top a{margin-left:auto;font:600 .9rem var(--font);color:var(--text);text-decoration:none;border:1px solid #bdb9ae;border-radius:999px;padding:7px 16px}
+.top a:hover{color:var(--ink);border-color:var(--ink)}
+.prog{font:600 .82rem var(--font);color:var(--mut);white-space:nowrap}
+
+header.hero{padding:84px 0 20px}
+.kicker{font:700 .78rem var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--acc-ink);margin-bottom:18px}
+h1{font-size:clamp(2.3rem,5.6vw,3.4rem);line-height:1.08;font-weight:800;letter-spacing:-.03em}
+h1 em{font-style:normal;background:linear-gradient(transparent 64%,var(--acc) 64%,var(--acc) 94%,transparent 94%)}
+.lede{font-size:1.2rem;line-height:1.6;max-width:36em;margin:22px 0 0}
+
+/* lessons */
+.lesson{scroll-margin-top:76px;background:var(--card);border:1px solid var(--bd);border-radius:18px;margin-top:22px;box-shadow:0 2px 12px rgba(20,20,19,.04)}
+.lesson-top{display:flex;align-items:center;gap:16px;padding:22px 26px;cursor:pointer}
+.lesson .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--acc);color:var(--ink);font-weight:800;display:grid;place-items:center}
+.lesson h2{font-size:1.3rem;font-weight:700;line-height:1.25}
+.lesson .tease{font-size:.98rem;color:var(--mut);margin-top:2px}
+.lesson .state{margin-left:auto;flex:none;font:700 .72rem var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);background:var(--code);border-radius:999px;padding:5px 12px}
+.lesson.done .state{background:var(--oktint);color:var(--ok)}
+.lesson.soon{background:transparent;box-shadow:none}
+.lesson.soon .lesson-top{cursor:default}
+.lesson.soon .n{background:var(--code);color:var(--mut)}
+.lesson.soon h2{color:var(--mut)}
+.lesson.open{border:2px solid var(--ink)}
+.lesson-body{display:none;padding:4px 26px 30px}
+.lesson.open .lesson-body{display:block}
+.label{font:700 .76rem var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--acc-ink);margin:38px 0 12px}
+
+/* the little film */
+.film{border:1px solid #cfc9ba;border-radius:16px;overflow:hidden;background:#efeadf}
+.stage{position:relative;aspect-ratio:16/10;container-type:inline-size;overflow:hidden;cursor:pointer;background:#f3efe5;user-select:none}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s;padding:5cqw 6cqw 17cqw}
+.scene.on{opacity:1;visibility:visible}
+.capline{position:absolute;left:6cqw;right:6cqw;bottom:4cqw;font-size:3.5cqw;line-height:1.3;font-weight:700;color:var(--ink);min-height:9cqw;display:flex;align-items:flex-end}
+.capline span{background:rgba(243,239,229,.9);padding:.4cqw 0}
+.tagline{font:700 1.7cqw var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--acc-ink);margin-bottom:2.5cqw}
+.a{opacity:0;transform:translateY(2cqw);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.9,.2,1)}
+.a.in{opacity:1;transform:none}
+.a.pop{transform:scale(.6)}.a.pop.in{transform:none;transition:opacity .3s,transform .45s cubic-bezier(.3,1.7,.5,1)}
+.bubble{display:inline-block;max-width:78%;padding:1.6cqw 2.4cqw;border-radius:2cqw;font-size:2.7cqw;line-height:1.35;margin-bottom:1.8cqw}
+.bubble.me{background:var(--ink);color:#fff;float:right;clear:both;border-bottom-right-radius:.5cqw}
+.bubble.ai{background:#fff;color:var(--ink);border:1px solid var(--bd);float:left;clear:both;border-bottom-left-radius:.5cqw;min-width:40%}
+.clear{clear:both}
+.bigq{position:absolute;left:50%;top:57%;translate:-50% -50%;background:var(--acc);color:var(--ink);font-weight:800;font-size:4.6cqw;padding:2cqw 4cqw;border-radius:2.4cqw;white-space:nowrap;box-shadow:0 1.5cqw 4cqw rgba(20,20,19,.18);rotate:-2deg}
+.search{display:flex;align-items:center;gap:1.6cqw;border:.3cqw solid #b9b5aa;border-radius:6cqw;padding:1.4cqw 3cqw;font-size:2.7cqw;color:var(--mut);background:#fff;width:70%}
+.search i{width:2.4cqw;height:2.4cqw;border:.4cqw solid var(--mut);border-radius:50%;display:block;flex:none}
+.quote{position:relative;margin-top:3cqw;background:#fff;border:1px solid var(--bd);border-radius:2cqw;padding:2.6cqw 3cqw;width:78%}
+.quote q{display:block;font-size:3.6cqw;font-weight:700;color:var(--ink);line-height:1.25;quotes:"\201C" "\201D"}
+.quote small{display:block;margin-top:1cqw;font-size:2.2cqw;color:var(--mut)}
+.stamp{position:absolute;right:-12cqw;bottom:-4cqw;border:.6cqw solid var(--bad);color:var(--bad);font-weight:900;font-size:3.4cqw;letter-spacing:.14em;padding:.8cqw 2cqw;border-radius:1.2cqw;background:rgba(246,242,233,.95);rotate:8deg;white-space:nowrap}
+.sentence{font-size:5.4cqw;font-weight:800;color:var(--ink);line-height:1.2}
+.blank{display:inline-block;min-width:16cqw;border-bottom:.7cqw solid var(--ink);text-align:center;color:transparent;transition:color .3s,border-color .3s}
+.blank.in{color:var(--acc-ink);border-color:var(--acc-ink);opacity:1;transform:none}
+.bars{margin-top:3.4cqw;display:grid;gap:1.6cqw;width:86%}
+.bar{display:grid;grid-template-columns:11cqw 1fr 9cqw;align-items:center;gap:2cqw;font-size:2.8cqw;font-weight:700;color:var(--ink)}
+.bar i{display:block;height:3.4cqw;border-radius:2cqw;background:#ddd7c9;overflow:hidden}
+.bar i b{display:block;height:100%;width:0;background:var(--ink);border-radius:2cqw;transition:width .9s cubic-bezier(.2,.9,.2,1)}
+.bar.win i b{background:var(--acc)}
+.bar.in i b{width:var(--w)}
+.bar span:last-child{text-align:right;color:var(--mut);font-weight:600}
+.words{font-size:4.6cqw;font-weight:800;color:var(--ink);line-height:1.5;display:flex;flex-wrap:wrap;gap:1cqw 1.6cqw}
+.words span{background:#fff;border:1px solid var(--bd);border-radius:1.4cqw;padding:.2cqw 1.8cqw}
+.words span.new.in{background:var(--acc);border-color:var(--acc)}
+.counter{margin-top:4cqw;font-size:3cqw;font-weight:700;color:var(--mut)}
+.counter b{font-size:5.4cqw;color:var(--ink);font-variant-numeric:tabular-nums}
+.venn{position:relative;height:30cqw;width:74cqw;margin:1cqw auto 0}
+.venn div{position:absolute;top:0;width:44cqw;height:30cqw;border-radius:50%;display:grid;place-items:center;font-size:2.8cqw;font-weight:800;color:var(--ink);text-align:center;line-height:1.2}
+.venn .l{left:0;background:rgba(50,200,255,.45);padding-right:16cqw}
+.venn .r{right:0;background:rgba(47,125,50,.28);padding-left:16cqw}
+.venn .mid{left:50%;translate:-50% 0;width:20cqw;background:none;font-size:2.2cqw;font-weight:700;color:var(--text)}
+.venn .gap{left:-1cqw;top:auto;bottom:-3cqw;width:auto;height:auto;border-radius:1.4cqw;background:var(--badtint);border:.3cqw solid var(--bad);color:var(--bad);font-size:2.4cqw;padding:.8cqw 2cqw;white-space:nowrap}
+.three3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw;margin-top:1cqw}
+.three3 div{background:#fff;border:1px solid var(--bd);border-radius:2.2cqw;padding:2.6cqw 2.2cqw}
+.three3 i{width:5.4cqw;height:5.4cqw;border-radius:50%;background:var(--acc);color:var(--ink);font:800 2.8cqw var(--font);display:grid;place-items:center;margin-bottom:1.6cqw}
+.three3 b{display:block;font-size:2.9cqw;line-height:1.2}
+.three3 small{display:block;font-size:2.1cqw;color:var(--mut);margin-top:.8cqw;line-height:1.3}
+.doors{display:flex;gap:4cqw;justify-content:center;margin-top:2cqw}
+.door{width:17cqw;height:25cqw;border:.5cqw solid var(--ink);border-radius:1.6cqw 1.6cqw 0 0;background:#fff;position:relative;display:grid;place-items:end center;padding-bottom:2cqw;font-size:2.8cqw;font-weight:800;color:var(--ink)}
+.door::after{content:"";position:absolute;right:2cqw;top:50%;width:1.6cqw;height:1.6cqw;border-radius:50%;background:var(--ink)}
+.door.hl{background:var(--acc)}
+.note{position:absolute;right:3cqw;top:3cqw;font-size:1.7cqw;color:var(--mut)}
+
+.poster,.endcard{position:absolute;inset:0;display:grid;place-items:center;background:rgba(243,239,229,.9);text-align:center;z-index:3}
+.poster[hidden],.endcard[hidden]{display:none}
+.playbig{display:inline-flex;align-items:center;gap:1.6cqw;background:var(--ink);color:#fff;border:0;border-radius:99cqw;font:700 3cqw var(--font);padding:2.2cqw 4.4cqw;cursor:pointer}
+.playbig::before{content:"";border-left:2.2cqw solid #fff;border-top:1.4cqw solid transparent;border-bottom:1.4cqw solid transparent}
+.poster p,.endcard p{font-size:2.3cqw;color:var(--mut);margin:2cqw 0 0}
+.endcard b{display:block;font-size:4cqw;margin-bottom:2.4cqw}
+.ctrl{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#e4dfd2;border-top:1px solid #d3cdbf}
+.ctrl button{font:700 .86rem var(--font);background:var(--card);color:var(--ink);border:1px solid #bdb9ae;border-radius:9px;padding:8px 14px;cursor:pointer;min-height:38px;white-space:nowrap}
+.ctrl button:hover{border-color:var(--ink)}
+.ctrl .pp{background:var(--ink);color:#fff;border-color:var(--ink);min-width:86px}
+.segs{flex:1;display:flex;gap:4px}
+.segs i{flex:1;height:6px;border-radius:3px;background:#cfc9ba;overflow:hidden;display:block}
+.segs i b{display:block;height:100%;width:0;background:var(--ink)}
+
+/* bottom line, game, try */
+.bl{background:var(--tint);border:1px solid #f1cdc8;border-radius:14px;padding:22px 24px}
+.bl ul{margin:0;padding-left:22px}.bl li{margin:8px 0;color:var(--ink)}
+.game{border:1px solid var(--bd);border-radius:14px;padding:24px;background:#efeadf}
+.game .q{font-size:1.5rem;font-weight:800;color:var(--ink);line-height:1.3;margin-bottom:18px}
+.game .q u{text-decoration:none;display:inline-block;min-width:110px;border-bottom:4px solid var(--ink)}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{font:700 1rem var(--font);background:var(--card);color:var(--ink);border:2px solid #bdb9ae;border-radius:12px;padding:12px 20px;cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--ink)}
+.opts button.pick{border-color:var(--ink);background:var(--ink);color:#fff}
+.opts button small{font-weight:600;opacity:.75;margin-left:8px}
+.fb{margin-top:18px;font-size:1rem;color:var(--text);min-height:1.7em}
+.fb b{color:var(--ink)}
+.game .nextq{margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 1rem var(--font);border:0;border-radius:12px;padding:13px 22px;cursor:pointer;background:var(--ink);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #bdb9ae}
+.copy{margin:8px 0 0;border:1px solid #cfcbc0;border-radius:14px;overflow:hidden;background:#efeadf}
+.copy-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 18px;background:#e4dfd2;border-bottom:1px solid #d3cdbf;font:600 .86rem var(--font)}
+.copy button{font:700 .9rem var(--font);background:var(--ink);color:#fff;border:0;border-radius:9px;padding:10px 20px;cursor:pointer;min-height:40px}
+.copy button.ok{background:var(--ok)}
+.copy pre{margin:0;padding:18px;font:14px/1.65 var(--mono);white-space:pre-wrap;word-break:break-word;color:#2b2823}
+.finishrow{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:34px;padding-top:26px;border-top:1px solid var(--bd)}
+.finishrow span{color:var(--mut);font-size:.98rem}
+footer{margin:100px 0 70px;padding-top:28px;border-top:1px solid var(--bd);color:var(--mut);font-size:.92rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc-ink);outline-offset:3px}
+@media (max-width:560px){.lesson-top{padding:18px}.lesson-body{padding:4px 16px 24px}.lesson .state{display:none}.ctrl .hideS{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media print{.top,.ctrl,.poster,.endcard,footer{display:none!important}body{background:#fff}.lesson-body{display:block}}
+
+/* extra scene pieces for lessons 2 to 10 */
+.three3 div.hl{background:var(--acc);border-color:var(--acc)}.three3 div.hl i{background:#fff}.three3 div.hl small{color:var(--ink)}
+.flow{display:flex;align-items:center;justify-content:center;gap:1.8cqw;margin-top:5cqw}
+.fbox{background:#fff;border:1px solid var(--bd);border-radius:2cqw;padding:2.4cqw 2.4cqw;font-size:2.7cqw;font-weight:800;color:var(--ink);text-align:center;line-height:1.2;max-width:24cqw}
+.fbox small{display:block;font-weight:600;color:var(--mut);font-size:2cqw;margin-top:.6cqw}
+.fbox.hl{background:var(--acc);border-color:var(--acc)}.fbox.hl small{color:var(--ink)}
+.arr{font-size:4cqw;font-weight:800;color:var(--ink)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
+.col{background:#fff;border:1px solid var(--bd);border-radius:2.2cqw;padding:2.4cqw 2.6cqw}
+.col h4{margin:0 0 1.6cqw;font-size:3cqw;color:var(--ink)}
+.col p{font-size:2.5cqw;line-height:1.3;margin:0 0 1.2cqw;color:var(--text);font-weight:600}
+.col.good{background:var(--oktint);border-color:var(--okbd)}
+.bigtext{font-size:5.6cqw;font-weight:800;color:var(--ink);line-height:1.2;margin-top:4cqw}
+.bigtext em{font-style:normal;background:linear-gradient(transparent 62%,var(--acc) 62%,var(--acc) 94%,transparent 94%)}
+.smalltext{font-size:2.8cqw;color:var(--mut);margin-top:2.4cqw;font-weight:600}
+.bartitle{font-size:3.4cqw;font-weight:800;color:var(--ink);margin-bottom:1cqw}
+.bars.wide{width:100%;margin-top:2.4cqw}.bars.wide .bar{grid-template-columns:34cqw 1fr 1cqw;font-size:2.5cqw}
+.sizes{display:flex;align-items:flex-end;justify-content:center;gap:6cqw;margin-top:1cqw}
+.sz{text-align:center;font-size:2.8cqw;font-weight:800;color:var(--ink)}
+.sz i{display:block;border-radius:50%;background:#fff;border:.5cqw solid var(--ink);margin:0 auto 1.6cqw}
+.sz.s i{width:9cqw;height:9cqw}.sz.m i{width:15cqw;height:15cqw}.sz.l i{width:22cqw;height:22cqw}
+.sz.hl i{background:var(--acc)}.sz small{display:block;color:var(--mut);font-weight:600;font-size:2.1cqw}
+.pile{display:grid;gap:1.1cqw;width:64%}
+.pile div{background:#fff;border:1px solid var(--bd);border-radius:1.3cqw;padding:.9cqw 2.2cqw;font-size:2.4cqw;font-weight:700;color:var(--ink)}
+.pile div.hl{background:var(--acc);border-color:var(--acc);margin-top:1cqw;font-size:2.7cqw}
+.opts button.right{border-color:var(--ok);background:var(--oktint);color:var(--ok)}
+.monobox{font:2.7cqw/1.7 var(--mono);background:#fff;border:1px solid var(--bd);border-radius:2cqw;padding:2.2cqw 3.2cqw;color:var(--ink);width:72%}
+.col.bad{background:var(--badtint);border-color:#e3bfb2}
+
+/* 2 Dec release: top bar fits a 390 px phone */
+@media (max-width:560px){.top-in{gap:8px;padding:10px 12px}.top .logo span{display:none}.top .prog{font-size:.75rem}.top a{padding:5px 9px;font-size:.78rem}.top a[style]{margin-left:0!important}.top .links{gap:6px}}
+/* ===== lesson look sample (2 Dec): dark card, caps kicker, big caps headline, one plain line ===== */
+.film.ls{container-type:inline-size;border-color:#262626;background:#0b0b0b}
+.ls .stage{background:radial-gradient(120% 95% at 50% 0%,#262626 0%,#141414 55%,#0a0a0a 100%);color:#fff}
+.ls .scene{display:flex;flex-direction:column;padding:5cqw 6cqw 4.5cqw;transition:opacity .45s ease,visibility 0s linear .45s}
+.ls .scene.on{transition:opacity .2s ease,visibility 0s}
+.ls-txt{flex:none;height:20cqw}
+.ls-k{font:700 1.75cqw/1.3 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.ls-h{margin-top:1.2cqw;font:800 5.6cqw/1.06 var(--font);letter-spacing:-.01em;text-transform:uppercase;color:#fff}
+.ls-h em{font-style:normal;color:var(--acc)}
+.ls-p{margin-top:1.5cqw;font:500 2.7cqw/1.35 var(--font);color:#d0d0d0}
+.ls-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.ls-w>i{display:inline-block;font-style:normal}
+.ls .ls-w>i.a{opacity:1;transform:translateY(110%);transition:none}
+.ls .ls-w>i.a.in{transform:none;transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+.ls .scene:not(.on) .ls-w>i.a.in{transform:translateY(-110%);transition:transform .4s cubic-bezier(.6,0,.8,.4)}
+.ls .ls-t.a{transform:translateY(1.6cqw);filter:blur(.5cqw);transition:none}
+.ls .ls-t.a.in{opacity:1;transform:none;filter:none;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.9,.2,1),filter .5s ease}
+.ls .scene:not(.on) .ls-t.a.in{opacity:0;transform:translateY(-1.6cqw);filter:blur(.5cqw);transition:opacity .35s,transform .4s,filter .35s}
+.ls-vis{flex:1;min-height:0;position:relative;margin-top:2cqw}
+/* poster, end card, controls */
+.ls .poster,.ls .endcard{background:rgba(8,8,8,.88)}
+.ls-post{width:100%;padding:0 8cqw;text-align:left}
+.ls-post .ls-h{font-size:7cqw;margin:1.2cqw 0 3.6cqw}
+.ls .playbig{background:var(--acc);color:var(--ink)}
+.ls .playbig::before{border-left-color:var(--ink)}
+.ls .poster p,.ls .endcard p{color:#9a9a9a}
+.ls .ctrl{background:#121212;border-top:1px solid #262626}
+.ls .ctrl button{background:#1d1d1d;color:#fff;border-color:#3a3a3a}
+.ls .ctrl button:hover{border-color:#fff}
+.ls .ctrl .pp{background:var(--acc);color:var(--ink);border-color:var(--acc)}
+.ls .segs i{background:#333}
+.ls .segs i b{background:var(--acc)}
+.ls button:focus-visible{outline-color:var(--acc)}
+/* 7A: the dial */
+.ls-row{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6cqw}
+.ls-dialw{width:44cqw;flex:none}
+.ls-dial{display:block;width:100%;height:auto;overflow:visible}
+.ls-trk{fill:none;stroke:#2e2e2e;stroke-width:14;stroke-linecap:round}
+.ls-fill{fill:none;stroke:var(--acc);stroke-width:14;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:var(--f0)}
+.ls .ls-fill.a{opacity:1;transform:none;transition:none}
+.ls .ls-fill.a.in{stroke-dashoffset:var(--f1);transition:stroke-dashoffset var(--d,2.4s) cubic-bezier(.5,0,.2,1)}
+.ls-ndl{transform-box:view-box;transform-origin:100px 104px;transform:rotate(var(--r0))}
+.ls-ndl line{stroke:#fff;stroke-width:6;stroke-linecap:round}
+.ls-ndl circle{fill:#fff}
+.ls .ls-ndl.a{opacity:1;transform:rotate(var(--r0));transition:none}
+.ls .ls-ndl.a.in{transform:rotate(var(--r1));transition:transform var(--d,2.4s) cubic-bezier(.5,0,.2,1)}
+.ls-dial text{font:700 8.5px var(--font);letter-spacing:.12em;fill:#8a8a8a}
+.ls-dial text.ls-mid{fill:#fff}
+.ls .ls-dial text.a{opacity:1;transform:none;transition:fill .4s}
+.ls .ls-dial text.a.in{fill:var(--acc)}
+.ls-dot{fill:#0a0a0a;stroke:#fff;stroke-width:3}
+.ls .ls-dot.a{transform-box:fill-box;transform-origin:center}
+.ls-ans{flex:none;width:30cqw;background:#161616;border:1px solid #2c2c2c;border-radius:1cqw;padding:2.2cqw 2.4cqw 2cqw;position:relative}
+.ls-ans h5{margin:0 0 1.6cqw;font:700 1.6cqw var(--font);letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a}
+.ls-ln{height:1.6cqw;border-radius:.8cqw;background:#ececec;margin:0 0 1.1cqw}
+.ls-ln.t{background:#3a3a3a}
+.ls .ls-ln.a{opacity:1;transform:scaleX(0);transform-origin:0 50%;transition:none}
+.ls .ls-ln.a.in{transform:none;transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+.ls-time{display:flex;align-items:center;gap:1.2cqw;margin-top:2cqw;font:700 1.6cqw var(--font);color:#8a8a8a;letter-spacing:.12em;text-transform:uppercase}
+.ls-time i{flex:1;height:1.2cqw;border-radius:1cqw;background:#2a2a2a;overflow:hidden;display:block}
+.ls-time b{display:block;height:100%;width:var(--t0);background:#8a8a8a}
+.ls .ls-time.a{opacity:1;transform:none;transition:none}
+.ls .ls-time.a.in b{width:var(--t1);transition:width var(--d,2.4s) cubic-bezier(.5,0,.2,1)}
+.ls-q{position:absolute;right:-2cqw;top:-2cqw;width:5cqw;height:5cqw;border-radius:50%;background:var(--acc);color:var(--ink);font:800 3cqw var(--font);display:grid;place-items:center}
+/* 7B: the real screen, redrawn and zoomed */
+.ls-scr{position:absolute;inset:0;background:#f3f3f1;border-radius:1.2cqw;overflow:hidden;display:flex;align-items:center;box-shadow:0 0 0 1px #2a2a2a,0 2cqw 5cqw rgba(0,0,0,.45)}
+.ls-cv{position:relative;flex:none;width:88cqw;height:31cqw;transform-origin:0 0}
+.ls .ls-cv.a{opacity:1;transform:none;transition:none}
+.ls .ls-cv.a.in,.ls .ls-cv.z{transform:translate(-54.6cqw,-14.25cqw) scale(1.7)}
+.ls .ls-cv.a.in{transition:transform 1.4s cubic-bezier(.6,0,.2,1)}
+.ls-box{position:absolute;left:4cqw;top:4cqw;width:80cqw;height:24cqw;background:#fff;border:.25cqw solid #d9d9d6;border-radius:2.6cqw;box-shadow:0 1cqw 3cqw rgba(0,0,0,.08);color:var(--ink)}
+.ls-ph{position:absolute;left:3cqw;top:3cqw;font-size:2.6cqw;line-height:1.3;color:#8d8d8a;transition:opacity .6s}
+.ls .ls-cv.a.in .ls-ph,.ls .ls-cv.z .ls-ph{opacity:0}
+.ls-ic{position:absolute;top:17cqw;width:5cqw;height:5cqw;border-radius:1.4cqw;display:grid;place-items:center;color:#3d3d3a}
+.ls-ic svg{width:2.8cqw;height:2.8cqw}
+.ls-plus{left:2.5cqw;border:.25cqw solid #d9d9d6}
+.ls-mic{left:67cqw}
+.ls-send{left:73.5cqw;background:var(--ink);color:#fff}
+.ls-chip{position:absolute;left:41.5cqw;top:17cqw;width:25cqw;height:5cqw;border-radius:1.4cqw;display:flex;align-items:center;justify-content:center;gap:.7cqw;font:600 2.2cqw var(--font);color:var(--ink);white-space:nowrap}
+.ls-chip span{color:#77736a;font-weight:500}
+.ls-chip span.ls-m{color:var(--ink);font-weight:600}
+.ls-chip svg{width:2cqw;height:2cqw;color:#77736a}
+.ls-ring{position:absolute;inset:-.5cqw;border-radius:1.8cqw;box-shadow:0 0 0 .5cqw var(--acc),0 0 2.4cqw .8cqw rgba(50,200,255,.6);background:rgba(50,200,255,.12)}
+.ls-menu{position:absolute;left:45cqw;top:9cqw;width:26cqw;background:#fff;border:.2cqw solid #d9d9d6;border-radius:1.6cqw;box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.18);padding:.6cqw;transform-origin:50% 100%;color:var(--ink)}
+.ls-it{display:flex;align-items:center;justify-content:space-between;height:4cqw;padding:0 1.2cqw;border-radius:1cqw;font-size:1.9cqw;line-height:1;position:relative}
+.ls-it svg{width:1.9cqw;height:1.9cqw;display:block}
+.ls-sep{height:.15cqw;background:#e6e6e3;margin:.5cqw .6cqw}
+.ls-hl{position:absolute;inset:0;border-radius:1cqw;background:#fbeceb;box-shadow:inset 0 0 0 .25cqw var(--acc);z-index:0}
+.ls-it>*:not(.ls-hl){position:relative;z-index:1}
+.ls-val{font-weight:800;font-size:1.7cqw;color:#77736a;padding:.3cqw 1.2cqw;border-radius:9cqw}
+.ls-val.on{background:var(--acc);color:var(--ink)}
+.ls-cur{position:absolute;left:0;top:0;width:3.2cqw;height:3.2cqw;z-index:4;transform:translate(var(--x0),var(--y0));pointer-events:none}
+.ls-cur svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 .6cqw #e5262b) drop-shadow(0 0 .2cqw #e5262b)}
+.ls-cur::before{content:"";position:absolute;left:-1.5cqw;top:-1.5cqw;width:3cqw;height:3cqw;border-radius:50%;background:rgba(50,200,255,.35);animation:ef-glow 1.4s ease-in-out infinite}
+.ls .ls-cur.a{opacity:1;transition:none;transform:translate(var(--x0),var(--y0))}
+.ls .ls-cur.a.in{transform:translate(var(--x1),var(--y1));transition:transform var(--d,1.1s) cubic-bezier(.5,0,.2,1)}
+.ls-clk{position:absolute;width:5cqw;height:5cqw;margin:-2.5cqw 0 0 -2.5cqw;border-radius:50%;border:.4cqw solid var(--acc);z-index:3;pointer-events:none}
+.ls .ls-clk.a{opacity:0;transform:scale(.3);transition:none}
+.ls .ls-clk.a.in{animation:ef-rip .7s ease-out forwards}
+/* 10: the code card */
+.ls-files{position:absolute;inset:0;display:flex;align-items:center;gap:3cqw}
+.ls-file{display:flex;align-items:center;gap:1.4cqw;background:#161616;border:1px solid #2e2e2e;border-radius:1cqw;padding:2cqw 2.6cqw;font:600 2.6cqw var(--mono);color:#fff}
+.ls-file b{color:var(--acc);font-weight:600}
+.ls-file svg{width:3cqw;height:3cqw;color:#8a8a8a;flex:none}
+.ls-code{position:absolute;left:0;right:0;top:50%;translate:0 -50%;background:#1b1b1b;border:1px solid #2c2c2c;border-radius:1cqw;padding:0 1.2cqw 1.2cqw}
+.ls-tab{font:500 1.8cqw/1 var(--font);color:#9a9a9a;padding:1.6cqw 1.4cqw 1.4cqw}
+.ls-body{position:relative;background:#0f0f0f;border-radius:.8cqw;padding:2.2cqw 2.8cqw;font:500 2.6cqw/1.8 var(--mono);letter-spacing:.04em;color:#ededed;overflow:hidden}
+.ls-l{position:relative;white-space:pre;min-height:1.8em}
+.ls-mk{color:var(--acc);font-weight:700}
+.ls .ls-mk.a{transform:none;transition:opacity .15s}
+.ls-car{display:inline-block;width:.5em;height:1.05em;vertical-align:-.15em;background:var(--acc);margin-left:.08em;animation:ls-blink 1s steps(1) infinite}
+.ls .ls-car.a{transform:none;transition:none}
+.ls-l:has(+ .ls-l .ls-mk.in) .ls-car{display:none}
+.ls-tag{position:absolute;right:0;top:50%;translate:0 -50%;font:800 1.5cqw/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:var(--acc);border-radius:.5cqw;padding:.6cqw 1cqw}
+.ls-add{color:var(--acc)}
+.ls-scan{position:absolute;left:0;right:0;top:-40%;height:40%;background:linear-gradient(transparent,rgba(50,200,255,.22),transparent);pointer-events:none}
+.ls .ls-scan.a{opacity:1;transform:none;transition:none}
+.ls .ls-scan.a.in{animation:ls-scan 1.5s cubic-bezier(.5,0,.5,1) forwards}
+@keyframes ls-blink{50%{opacity:0}}
+@keyframes ls-scan{from{top:-40%}to{top:100%}}
+/* narrow screens: taller card, bigger type */
+@container (max-width:560px){
+  .ls .stage{aspect-ratio:4/5}
+  .ls .scene{padding:6cqw 6cqw 6cqw}
+  .ls-txt{height:42cqw}
+  .ls-k{font-size:3.3cqw}
+  .ls-h{font-size:8.8cqw;margin-top:2cqw}
+  .ls-p{font-size:4.6cqw;margin-top:2.4cqw}
+  .ls-vis{margin-top:3cqw}
+  .ls-post .ls-h{font-size:10cqw}
+  .ls .playbig{font-size:4.4cqw}
+  .ls .poster p,.ls .endcard p{font-size:3.6cqw}
+  .ls-row{gap:4cqw}
+  .ls-dialw{width:46cqw}
+  .ls-ans{width:38cqw;padding:3cqw 3cqw 2.6cqw}
+  .ls-ans h5{font-size:2.6cqw;margin-bottom:2.4cqw}
+  .ls-ln{height:2.4cqw;margin-bottom:1.7cqw}
+  .ls-time{font-size:2.6cqw;margin-top:2.6cqw}
+  .ls-time i{height:1.8cqw}
+  .ls-q{width:7cqw;height:7cqw;font-size:4.2cqw}
+  .ls-dial text{font-size:10px}
+  .ls-files{flex-direction:column;align-items:flex-start;justify-content:center;gap:3.4cqw}
+  .ls-file{font-size:4.6cqw;padding:3cqw 4cqw;gap:2.4cqw}
+  .ls-file svg{width:5cqw;height:5cqw}
+  .ls-code{padding:0 2cqw 2cqw}
+  .ls-tab{font-size:3.4cqw;padding:2.6cqw 2cqw 2.2cqw}
+  .ls-body{font-size:3.9cqw;letter-spacing:0;padding:3.4cqw 3.2cqw}
+  .ls-tag{font-size:2.5cqw;padding:.9cqw 1.4cqw}
+}
+/* ===== lesson kit (2 Dec rollout): reusable moving pictures for the dark lesson look ===== */
+@keyframes ls-glow{0%,100%{transform:scale(.8);opacity:.9}50%{transform:scale(1.25);opacity:.35}}
+@keyframes ls-rip{0%{opacity:.95;transform:scale(.3)}100%{opacity:0;transform:scale(1.5)}}
+.ls-txt{height:21cqw}
+.ls-l{white-space:pre-wrap}
+.ls-cur::before{animation-name:ls-glow}
+.ls .ls-clk.a.in{animation-name:ls-rip}
+.ls-ctr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.ls-note{position:absolute;right:0;top:-1.5cqw;font:600 1.5cqw var(--font);letter-spacing:.12em;text-transform:uppercase;color:#6f6f6f}
+/* chips */
+.ls-chips{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:2cqw}
+.ls-c{position:relative;display:inline-flex;align-items:center;gap:1cqw;font:700 3cqw/1.2 var(--font);color:#fff;background:#161616;border:1px solid #333;border-radius:1cqw;padding:1.5cqw 2.6cqw;white-space:nowrap}
+.ls-c.hl{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+.ls-c.dim{color:#8a8a8a}
+.ls-c.x::after{content:"";position:absolute;left:6%;right:6%;top:50%;height:.4cqw;background:#ff6b4a;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s ease .6s}
+.ls-c.x.in::after{transform:none}
+.ls .ls-c.x:not(.in)::after{transition:none}
+.ls-c.mono{font-family:var(--mono);font-weight:600}
+.ls-to{font:800 4cqw var(--font);color:#5a5a5a}
+/* split word into tokens */
+.ls-split{display:flex;gap:0;transition:gap .8s cubic-bezier(.2,.9,.2,1)}
+.ls-split.in{gap:1.6cqw}
+.ls .ls-split.a{opacity:1;transform:none}
+.ls-split span{font:700 4.6cqw/1 var(--mono);color:#fff;background:#161616;border:1px solid #333;padding:1.6cqw 1.4cqw;transition:background .5s,color .5s,border-radius .5s}
+.ls-split.in span:nth-child(odd){background:var(--acc);color:var(--ink);border-color:var(--acc)}
+.ls-split.in span{border-radius:1cqw}
+/* tiles */
+.ls-tiles{position:absolute;inset:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2cqw;align-content:center}
+.ls-tile{background:#161616;border:1px solid #2c2c2c;border-radius:1cqw;padding:2.4cqw 2.2cqw;min-width:0}
+.ls-tile i{width:4.6cqw;height:4.6cqw;border-radius:50%;background:var(--acc);color:var(--ink);font:800 2.4cqw var(--font);display:grid;place-items:center;font-style:normal;margin-bottom:1.6cqw}
+.ls-tile i.no{background:#2a2a2a;color:#ff6b4a}
+.ls-tile i.q{background:#2a2a2a;color:#fff}
+.ls-tile b{display:block;font-size:2.6cqw;line-height:1.2;color:#fff}
+.ls-tile small{display:block;margin-top:.8cqw;font-size:1.9cqw;line-height:1.3;color:#9a9a9a}
+.ls-tile.hl{border-color:var(--acc);box-shadow:0 0 0 .2cqw var(--acc),0 0 3cqw rgba(50,200,255,.25)}
+/* flow */
+.ls-flow{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:1.2cqw}
+.ls-node{flex:1 1 0;max-width:27cqw;background:#161616;border:1px solid #2c2c2c;border-radius:1cqw;padding:2.2cqw 1.8cqw;text-align:center}
+.ls-node b{display:block;font-size:2.5cqw;line-height:1.2;color:#fff}
+.ls-node small{display:block;margin-top:.7cqw;font-size:1.8cqw;line-height:1.3;color:#9a9a9a}
+.ls-node.hl{border-color:var(--acc);box-shadow:0 0 0 .2cqw var(--acc),0 0 3cqw rgba(50,200,255,.25)}
+.ls-arr{flex:none;width:5cqw;display:grid;place-items:center}
+.ls-arr i{display:block;position:relative;width:4.2cqw;height:.45cqw;background:var(--acc)}
+.ls-arr i::after{content:"";position:absolute;right:-.4cqw;top:50%;translate:0 -50%;border-left:1.4cqw solid var(--acc);border-top:1cqw solid transparent;border-bottom:1cqw solid transparent}
+.ls .ls-arr.a{transform:scaleX(.2);transform-origin:0 50%}
+.ls .ls-arr.a.in{transform:none}
+/* compare */
+.ls-cmp{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:3cqw;align-content:center}
+.ls-col{background:#161616;border:1px solid #2c2c2c;border-radius:1cqw;padding:2.4cqw 2.6cqw}
+.ls-col.hl{border-color:var(--acc);box-shadow:0 0 0 .2cqw var(--acc),0 0 3cqw rgba(50,200,255,.2)}
+.ls-col h4{margin:0 0 1.6cqw;font:800 2.8cqw/1.2 var(--font);color:#fff;text-transform:uppercase;letter-spacing:.02em}
+.ls-col p{display:flex;align-items:center;gap:1.2cqw;margin:0 0 1cqw;font-size:2.4cqw;line-height:1.3;color:#d6d6d6;font-weight:600}
+.ls-col p i{flex:none;width:3cqw;height:3cqw;border-radius:50%;display:grid;place-items:center;font:800 1.7cqw var(--font);font-style:normal}
+.ls-col p i.ok{background:var(--acc);color:var(--ink)}
+.ls-col p i.no{background:#2a2a2a;color:#ff6b4a}
+.ls-col p i.dot{background:#2a2a2a;color:#9a9a9a}
+/* bars */
+.ls-bars{position:absolute;inset:0;display:grid;gap:2.2cqw;align-content:center}
+.ls-bars h6{margin:0 0 .4cqw;font:700 2.6cqw var(--mono);color:#fff}
+.ls-bar{display:grid;grid-template-columns:30cqw 1fr;align-items:center;gap:2cqw;font:700 2.4cqw/1.2 var(--font);color:#d6d6d6}
+.ls-bar i{display:block;height:3.2cqw;border-radius:1.6cqw;background:#222;overflow:hidden}
+.ls-bar i b{display:block;height:100%;width:0;background:#8a8a8a;border-radius:1.6cqw;transition:width 1s cubic-bezier(.2,.9,.2,1)}
+.ls-bar.hl i b{background:var(--acc)}
+.ls-bar.hl{color:#fff}
+.ls .ls-bar.a{transform:none}
+.ls .ls-bar.a.in i b{width:var(--w)}
+.ls .ls-bar.a:not(.in) i b{transition:none}
+/* sizes */
+.ls-sizes{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:5cqw;padding-bottom:1cqw}
+.ls-sz{text-align:center;font:800 2.5cqw/1.2 var(--font);color:#fff}
+.ls-sz i{display:block;margin:0 auto 1.4cqw;border-radius:50%;background:#1c1c1c;border:.45cqw solid #fff;width:var(--s);height:var(--s);transition:background .4s,border-color .4s,box-shadow .4s}
+.ls-sz small{display:block;font-weight:600;font-size:1.8cqw;color:#9a9a9a;margin-top:.4cqw}
+.ls-sz.hl i{background:var(--acc);border-color:var(--acc);box-shadow:0 0 3cqw rgba(50,200,255,.35)}
+/* overlap circles */
+.ls-ov{position:absolute;inset:0}
+.ls-ov div{position:absolute;top:50%;width:30cqw;height:30cqw;margin-top:-15cqw;border-radius:50%;display:flex;align-items:center;font:800 2.5cqw/1.2 var(--font);color:#fff;text-transform:uppercase;letter-spacing:.04em;transition:transform 1.4s cubic-bezier(.5,0,.2,1)}
+.ls-ov .l{left:calc(50% - 26cqw);background:rgba(50,200,255,.32);border:.3cqw solid var(--acc);padding-left:3.4cqw;transform:translateX(-6cqw)}
+.ls-ov .r{left:calc(50% - 4cqw);background:rgba(255,255,255,.08);border:.3cqw solid #cfcfcf;justify-content:flex-end;padding-right:4cqw;transform:translateX(6cqw)}
+.ls .ls-ov div.a{opacity:1}
+.ls .ls-ov div.a.in{transform:none}
+.ls .ls-ov div.a:not(.in){transition:none}
+.ls-ov span.ls-c{position:absolute;left:50%;bottom:0;translate:-50% 0;font-size:2.1cqw;padding:1cqw 1.8cqw}
+/* chat */
+.ls-chat{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:1.8cqw}
+.ls-b{max-width:72%;padding:1.8cqw 2.4cqw;border-radius:1.6cqw;font-size:2.5cqw;line-height:1.4;color:#fff}
+.ls-b.me{align-self:flex-end;background:#2a2a2a;border-bottom-right-radius:.4cqw}
+.ls-b.ai{align-self:flex-start;background:#161616;border:1px solid #2c2c2c;border-bottom-left-radius:.4cqw;min-width:30%}
+.ls-b.ai::before{content:"Claude";display:block;font:800 1.5cqw var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:.6cqw}
+/* note card (a document with lines) */
+.ls-doc{position:relative;width:46cqw;background:#161616;border:1px solid #2c2c2c;border-radius:1cqw;padding:2.4cqw 2.6cqw 2.2cqw}
+.ls-doc h5{margin:0 0 1.8cqw;font:700 2cqw var(--mono);color:#fff}
+.ls-btn{display:inline-block;margin:0 0 1.8cqw;font:800 1.9cqw var(--font);letter-spacing:.08em;text-transform:uppercase;color:#fff;border:1px solid #444;border-radius:.8cqw;padding:1cqw 1.8cqw;position:relative;transition:background .3s,color .3s,border-color .3s}
+.ls .ls-btn.a{opacity:1;transform:none}
+.ls-btn.in{background:var(--acc);color:var(--ink);border-color:var(--acc)}
+.ls-btn.in::after,.ls-pill.in::after{opacity:0;content:"";position:absolute;left:50%;top:50%;width:7cqw;height:7cqw;margin:-3.5cqw 0 0 -3.5cqw;border-radius:50%;border:.4cqw solid var(--acc);animation:ls-rip .7s ease-out forwards;pointer-events:none}
+.ls-q.ok{font-size:2.6cqw}
+.ls-alert{display:flex;align-items:center;gap:2.6cqw;background:#161616;border:1px solid #2c2c2c;border-radius:1cqw;padding:3cqw 3.6cqw;font:700 3cqw/1.3 var(--font);color:#fff;max-width:70cqw}
+.ls-alert i{flex:none;width:6cqw;height:6cqw;border-radius:50%;background:#ff6b4a;color:#0a0a0a;display:grid;place-items:center;font:900 3.6cqw var(--font);font-style:normal}
+/* click path */
+.ls-path{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:1.6cqw 1.2cqw}
+.ls-pill{position:relative;font:700 2.6cqw/1.2 var(--font);color:#fff;background:#161616;border:1px solid #3a3a3a;border-radius:1cqw;padding:1.6cqw 2.4cqw;white-space:nowrap;transition:background .3s,color .3s,border-color .3s,box-shadow .3s}
+.ls .ls-pill.a{opacity:1;transform:none}
+.ls-pill.in{background:var(--acc);color:var(--ink);border-color:var(--acc);box-shadow:0 0 3cqw rgba(50,200,255,.35)}
+.ls-sep2{font:800 3cqw var(--font);color:#5a5a5a}
+/* many small squares, a few light up */
+.ls-many{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,4.4cqw);grid-auto-rows:4.4cqw;gap:1.4cqw;justify-content:center;align-content:center}
+.ls-many i{display:block;border-radius:.8cqw;background:#1d1d1d;border:1px solid #2c2c2c;transition:background .35s,border-color .35s,box-shadow .35s}
+.ls .ls-many i.a{opacity:1;transform:none}
+.ls-many i.in{background:var(--acc);border-color:var(--acc);box-shadow:0 0 2cqw rgba(50,200,255,.4)}
+/* chat history that gets reread */
+.ls-stack{position:relative;width:56cqw;margin:0 auto;display:flex;flex-direction:column;gap:1.1cqw;padding:2cqw;background:#121212;border:1px solid #2c2c2c;border-radius:1cqw;overflow:hidden}
+.ls-sb{height:2.6cqw;border-radius:1.3cqw;background:#3a3a3a}
+.ls-sb.me{align-self:flex-end;background:#5a5a5a}
+.ls .ls-sb.a{transform:scaleX(.2);transform-origin:0 50%}
+.ls .ls-sb.me.a{transform-origin:100% 50%}
+.ls .ls-sb.a.in{transform:none}
+.ls-stack .ls-scan{height:30%}
+.ls .ls-stack .ls-scan.a.in{animation:ls-scan 1.3s cubic-bezier(.5,0,.5,1) 3}
+/* screen beat inside a longer lesson: canvas starts unzoomed */
+.ls-tag.plain{background:#2a2a2a;color:#fff}
+/* narrow screens */
+@container (max-width:560px){
+  .ls-txt{height:44cqw}
+  .ls-c{font-size:4.6cqw;padding:2.2cqw 3.6cqw}
+  .ls-to{font-size:6cqw}
+  .ls-split span{font-size:6.4cqw;padding:2.4cqw 1.8cqw}
+  .ls-tiles{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr;gap:2.6cqw}
+  .ls-tile{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:3.4cqw;padding:3cqw 3.4cqw}
+  .ls-tile i{grid-row:span 2;width:7.4cqw;height:7.4cqw;font-size:3.8cqw;margin:0}
+  .ls-tile b{font-size:4.4cqw}
+  .ls-tile small{font-size:3.3cqw;margin-top:.4cqw}
+  .ls-flow{flex-direction:column;gap:1.6cqw}
+  .ls-node{flex:none;width:76cqw;max-width:none;padding:2.8cqw 3cqw}
+  .ls-node b{font-size:4.3cqw}
+  .ls-node small{font-size:3.2cqw}
+  .ls-arr{width:auto;height:4.6cqw}
+  .ls-arr i{width:4.6cqw;transform:rotate(90deg)}
+  .ls .ls-arr.a{transform:scaleY(.2);transform-origin:50% 0}
+  .ls .ls-arr.a.in{transform:none}
+  .ls-cmp{gap:3cqw}
+  .ls-col{padding:3.2cqw 3cqw}
+  .ls-col h4{font-size:4.2cqw;margin-bottom:2.6cqw}
+  .ls-col p{font-size:3.7cqw;gap:2cqw;margin-bottom:2cqw}
+  .ls-col p i{width:5cqw;height:5cqw;font-size:2.8cqw}
+  .ls-bars{gap:3.6cqw}
+  .ls-bars h6{font-size:4.2cqw}
+  .ls-bar{grid-template-columns:1fr;gap:1.4cqw;font-size:4cqw}
+  .ls-bar i{height:4.6cqw}
+  .ls-note{font-size:2.6cqw;top:-3cqw}
+  .ls-sizes{gap:4cqw}
+  .ls-sz{font-size:4cqw}
+  .ls-sz small{font-size:3cqw}
+  .ls-ov div{width:46cqw;height:46cqw;margin-top:-23cqw;font-size:3.8cqw}
+  .ls-ov .l{left:calc(50% - 42cqw);padding-left:5cqw}
+  .ls-ov .r{left:calc(50% - 4cqw);padding-right:5cqw}
+  .ls-ov span.ls-c{font-size:3.6cqw;bottom:-1cqw}
+  .ls-b{max-width:86%;font-size:4.1cqw;padding:2.8cqw 3.4cqw;border-radius:2.6cqw}
+  .ls-b.ai::before{font-size:2.6cqw}
+  .ls-chat{gap:3cqw}
+  .ls-doc{width:80cqw;padding:3.6cqw}
+  .ls-doc h5{font-size:3.6cqw}
+  .ls-btn{font-size:3.4cqw;padding:1.8cqw 3cqw}
+  .ls-alert{font-size:5cqw;gap:4cqw;padding:5cqw;max-width:none}
+  .ls-alert i{width:10cqw;height:10cqw;font-size:6cqw}
+  .ls-pill{font-size:4.4cqw;padding:2.4cqw 3.4cqw}
+  .ls-sep2{font-size:5cqw}
+  .ls-path{gap:2.4cqw 2cqw}
+  .ls-many{grid-template-columns:repeat(8,7cqw);grid-auto-rows:7cqw;gap:2cqw}
+  .ls-stack{width:80cqw;gap:2cqw;padding:3.4cqw}
+  .ls-sb{height:4.2cqw}
+  .ls-body.tight{font-size:3.3cqw;line-height:1.55}
+}
+.ls-body.tight{font-size:2.2cqw;line-height:1.55;padding-top:1.6cqw;padding-bottom:1.6cqw}
+.ls-body.tight .ls-l{min-height:1.55em}
+.ls .ls-cur.ls-c2.a:not(.in){opacity:0}
+.ls .ls-cur.ls-c1:has(~ .ls-c2.in){opacity:0}
+.ls-pg{display:inline-flex;align-items:center;gap:1.2cqw}
+@container (max-width:560px){.ls-pg{gap:2cqw}}
+@container (max-width:560px){.ls-body.tight{font-size:3.3cqw;line-height:1.5;padding:2.6cqw 3cqw}}
+
+</style><style>
+.sitenav{background:#141413;color:#fff}
+.sitenav-in{max-width:980px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}
+.sitenav .brand{font:800 .9rem var(--font);white-space:nowrap;margin-right:14px;padding:14px 0;color:#fff;text-decoration:none}
+.sitenav .brand span{color:#ff6b61}
+.sitenav a.tabl{font:600 .88rem var(--font);color:#c9c7c1;text-decoration:none;white-space:nowrap;padding:14px 12px;border-bottom:3px solid transparent}
+.sitenav a.tabl:hover{color:#fff}
+.sitenav a.tabl.cur{color:#fff;border-bottom-color:#e5262b}
+.sitenav a.dlall{margin-left:auto;color:#fff}
+.top .links,.top-in>a{display:none!important}
+@media print{.sitenav{display:none}}
+</style>
+<style>/* kit: white text on the red buttons */.playbig,.ctrl .pp,.ls .ls-c.hl{color:#fff!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style id="he-rtl">
+/* Hebrew: Heebo for Hebrew and Latin, right-to-left fixes for every rule that used left/right */
+html[dir=rtl]{--font:"Heebo","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+html[dir=rtl] body{font-family:var(--font)}
+html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{letter-spacing:0}
+html[dir=rtl] .kicker,html[dir=rtl] .eyebrow,html[dir=rtl] .label,html[dir=rtl] .state,html[dir=rtl] .ls-k,html[dir=rtl] .tag,html[dir=rtl] .time,html[dir=rtl] .group{letter-spacing:0}
+html[dir=rtl] h1{line-height:1.12}
+/* code, keys, URLs, file names: always left-to-right, inside the Hebrew line */
+html[dir=rtl] code,html[dir=rtl] kbd,html[dir=rtl] .kc,html[dir=rtl] bdi{direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] pre{unicode-bidi:plaintext;text-align:start}
+/* Hebrew copy boxes: every line right to left (Latin names are isolated by bidi_fix) */
+html[dir=rtl] pre[dir=rtl]{unicode-bidi:isolate;text-align:right}
+html[dir=rtl] bdi[dir=ltr]{unicode-bidi:isolate}
+html[dir=rtl] .mx,html[dir=rtl] .mq{direction:ltr}
+html[dir=rtl] .mx-pt b{font-family:var(--font)}
+/* lines and indents that sat on the left now sit on the right */
+html[dir=rtl] .why{border-left:0;padding-left:0;border-right:3px solid var(--accbd,#f1cdc8);padding-right:14px}
+html[dir=rtl] .gtk{border-left:0;padding-left:0;border-right:3px solid var(--acc);padding-right:14px}
+html[dir=rtl] .u2-note{border-left:1px solid var(--bd);border-right:6px solid var(--acc)}
+html[dir=rtl] ol,html[dir=rtl] ul{padding-left:0;padding-right:24px}
+html[dir=rtl] .tree small{margin-left:0;margin-right:12px}
+html[dir=rtl] .win-bar span{margin-left:0;margin-right:8px}
+html[dir=rtl] .sitenav .brand{margin-right:0;margin-left:14px}
+html[dir=rtl] .pg-panel{right:auto;left:0}
+html[dir=rtl] .lesson .state{margin-left:0;margin-right:auto}
+html[dir=rtl] .top a{margin-left:0!important;margin-right:auto}
+html[dir=rtl] .top a+a{margin-right:8px}
+html[dir=rtl] .top .links{margin-left:0;margin-right:auto}
+html[dir=rtl] .top .links a{margin:0;margin-inline-start:14px}
+html[dir=rtl] .opts button small{margin-left:0;margin-right:8px}
+html[dir=rtl] .bar span:last-child{text-align:left}
+html[dir=rtl] .ls-post{text-align:right}
+html[dir=rtl] .tag::before{content:"צעד "}
+html[dir=rtl] .side{left:auto;right:18px}
+/* arrows point the reading way */
+html[dir=rtl] svg:has(path[d="M5 12h14M13 6l6 6-6 6"]){transform:scaleX(-1)}
+/* lesson film: chat tails, the strike line, the typing caret, the note, the arrows */
+html[dir=rtl] .ls-b.me{border-bottom-right-radius:1.6cqw;border-bottom-left-radius:.4cqw}
+html[dir=rtl] .ls-b.ai{border-bottom-left-radius:1.6cqw;border-bottom-right-radius:.4cqw}
+html[dir=rtl] .ls-c.x::after{transform-origin:100% 50%}
+html[dir=rtl] .ls-car{margin-left:0;margin-right:.08em}
+html[dir=rtl] .ls-note{right:auto;left:0}
+html[dir=rtl] .ls-arr{scale:-1 1}
+html[dir=rtl] .ls-body{font-family:var(--font);letter-spacing:0;word-spacing:0}
+html[dir=rtl] .copy pre{font-family:var(--font);font-size:.98rem;line-height:1.7;letter-spacing:0}
+html[dir=rtl] .ls-tab{direction:ltr;text-align:right}
+@media (max-width:560px){
+  html[dir=rtl] .ls-b.me{border-bottom-right-radius:2.6cqw}
+  html[dir=rtl] .ls-b.ai{border-bottom-left-radius:2.6cqw}
+}
+</style>
+<meta name="description" content="שיעורים קצרים וחינמיים על היסודות של Claude: איך הוא עובד, איך נותנים לו קבצים, איזה מודל לבחור ואיך לבקש נכון.">
+<link rel="canonical" href="https://arisouss.github.io/claude-setup-kit/he/AI-Bootcamp.html">
+<link rel="alternate" hreflang="en" href="https://arisouss.github.io/claude-setup-kit/AI-Bootcamp.html">
+<link rel="alternate" hreflang="he" href="https://arisouss.github.io/claude-setup-kit/he/AI-Bootcamp.html">
+<link rel="alternate" hreflang="x-default" href="https://arisouss.github.io/claude-setup-kit/AI-Bootcamp.html">
+<script type="application/ld+json" id="kit-data">{"@context": "https://schema.org", "name": "איך הדבר הזה עובד באמת.", "description": "שיעורים קצרים וחינמיים על היסודות של Claude: איך הוא עובד, איך נותנים לו קבצים, איזה מודל לבחור ואיך לבקש נכון.", "url": "https://arisouss.github.io/claude-setup-kit/he/AI-Bootcamp.html", "inLanguage": "he", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Ari", "url": "https://arisouss.github.io/"}, "publisher": {"@type": "Person", "name": "Ari", "url": "https://arisouss.github.io/"}, "isPartOf": {"@type": "WebSite", "name": "ערכת ההתקנה של Claude", "url": "https://arisouss.github.io/claude-setup-kit/he/Claude-Cowork-Setup.html"}, "translationOfWork": {"@id": "https://arisouss.github.io/claude-setup-kit/AI-Bootcamp.html"}, "@type": "LearningResource", "learningResourceType": "lesson", "educationalLevel": "beginner", "hasPart": [{"@type": "LearningResource", "name": "מה זה בעצם Claude?"}, {"@type": "LearningResource", "name": "מה זה פרומפט?"}, {"@type": "LearningResource", "name": "Claude אחד: מדבר וגם עובד"}, {"@type": "LearningResource", "name": "האפליקציה או הדפדפן?"}, {"@type": "LearningResource", "name": "מודלים קטנים, בינוניים וגדולים"}, {"@type": "LearningResource", "name": "כפתור המאמץ"}, {"@type": "LearningResource", "name": "מה זה טוקן?"}, {"@type": "LearningResource", "name": "מכסת השימוש"}, {"@type": "LearningResource", "name": "מה זה קובץ md?"}, {"@type": "LearningResource", "name": "איך Claude זוכר"}, {"@type": "LearningResource", "name": "מחברים (Connectors)"}, {"@type": "LearningResource", "name": "איזה AI מתי"}]}</script>
+<style id="look">
+/* the look: warm paper, white cards, one red accent used very little */
+html[data-look]{--acc:#e5262b;--acc-ink:#b3151a;--tint:#fbeceb;--wash:#f8e9da;--accbd:#f1cdc8;
+  --paper:#f4f1ea;--card:#ffffff;--bd:#e8e2d5;--ink:#2e2b25;--text:#4a463e;--mut:#8c8576;--code:#f1ede4;
+  --lift:0 1px 2px rgba(40,30,10,.05),0 10px 24px rgba(40,30,10,.07)}
+html[data-look] body{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32  0 0 0 0 .27  0 0 0 0 .2  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,var(--wash) 0,var(--paper) 100%);
+  background-repeat:repeat,no-repeat;background-size:180px 180px,100% 640px}
+
+/* top bars: light */
+html[data-look] .sitenav{background:transparent;color:var(--ink)}
+html[data-look] .sitenav .brand{color:var(--ink)}
+html[data-look] .sitenav .brand span{color:var(--acc-ink)}
+html[data-look] .sitenav a.tabl{color:var(--mut)}
+html[data-look] .sitenav a.tabl:hover{color:var(--ink)}
+html[data-look] .sitenav a.tabl.cur{color:var(--ink);border-bottom-color:var(--acc)}
+html[data-look] .sitenav a.homel{color:var(--ink);padding-left:0;margin-right:6px}
+html[data-look] .sitenav a.dlall{color:var(--ink);border:1px solid #cfc8b8;border-radius:999px;padding:7px 16px;margin:8px 0 8px auto;background:rgba(255,255,255,.6)}
+html[data-look] .top{background:rgba(255,255,255,.78);border-bottom-color:var(--bd)}
+html[data-look] .tabs{background:rgba(255,255,255,.7)}
+html[data-look] .seg{background:#e3ddcf}
+
+/* headline and the one red button */
+html[data-look] .kicker{color:var(--mut)}
+html[data-look] h1 em{background:none;color:var(--acc)}
+html[data-look] .hero .btn{background:var(--acc);box-shadow:0 3px 0 var(--acc-ink);border-radius:14px;padding:15px 26px}
+html[data-look] .hero .btn:hover{background:var(--acc-ink)}
+html[data-look] .btn:hover{background:#1d1b17}
+
+/* cards: white, thin warm line, soft shadow underneath */
+html[data-look] .step,html[data-look] .card,html[data-look] .idea div,html[data-look] .three div,html[data-look] .fix div,html[data-look] .lesson,html[data-look] .tip{border-radius:20px;box-shadow:var(--lift)}
+html[data-look] .idea .n,html[data-look] .three .n{background:#f1ede4;color:var(--ink);box-shadow:none;border-radius:50%;padding:0}
+html[data-look] .lesson .n{background:var(--tint);color:var(--acc-ink)}
+html[data-look] .lesson.soon .n{background:var(--code);color:var(--mut)}
+html[data-look] .part-head{background:#fff;border-color:var(--bd)!important;box-shadow:var(--lift);border-radius:24px}
+html[data-look] .part-head .num{background:var(--tint);color:var(--acc-ink)}
+html[data-look] .eyebrow{color:var(--mut)}
+html[data-look] .why{border-left-color:var(--accbd)}
+html[data-look] .dl{background:#fff;border-color:var(--bd)!important;box-shadow:var(--lift);border-radius:20px}
+html[data-look] .dl .ico{background:var(--tint)}
+html[data-look] .dl .ico svg{stroke:var(--acc-ink)}
+html[data-look] .bl,html[data-look] .get,html[data-look] .finish{border-color:var(--accbd)!important}
+html[data-look] .field.hl{box-shadow:0 0 0 3px var(--tint)}
+html[data-look] .copy{background:#faf8f3;border-color:var(--bd)}
+html[data-look] .copy-bar{background:#f3efe6;border-bottom-color:var(--bd)}
+html[data-look] .win-bar{background:#f7f4ee}
+html[data-look] .bub.ai{background:#f1ede4}
+html[data-look] .tree{background:#faf8f3}
+
+/* Hebrew: the light top bar and the maker's picture, mirrored */
+html[data-look][dir=rtl] .sitenav a.homel{padding-left:12px;padding-right:0;margin-right:0;margin-left:6px}
+html[data-look][dir=rtl] .sitenav a.dlall{margin:8px auto 8px 0}
+html[data-look][dir=rtl] .why{border-right-color:var(--accbd)}
+html[data-look][dir=rtl] .maker{right:auto;left:-14px}
+html[data-look][dir=rtl] .maker::after{right:auto;left:9px}
+@media (max-width:900px){html[data-look][dir=rtl] .maker{right:auto;left:10px}}
+</style>
+<style id="lang-css">
+/* language toggle: one pill, the current language in black, the other plain */
+.langsw{display:inline-flex;flex:none;gap:2px;border:1px solid #cfc8b8;border-radius:999px;padding:3px;margin:8px 0;margin-inline-start:8px;
+  background:#fff;position:sticky;inset-inline-end:0;z-index:2;box-shadow:0 0 0 6px var(--paper,#f4f1ea)}
+.langsw a,.langsw span{font:700 .8rem/1 "Heebo","Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif;padding:6px 12px;border-radius:999px;
+  color:var(--mut,#8c8576);text-decoration:none;white-space:nowrap;letter-spacing:0}
+.langsw a:hover{color:var(--ink,#2e2b25);background:#f1ede4}
+.langsw [aria-current]{background:var(--ink,#2e2b25);color:#fff}
+@media (min-width:900px){.sitenav-in{max-width:1180px}.sitenav a.tabl{padding-left:10px;padding-right:10px}}
+.langsw a:focus-visible{outline:2px solid var(--acc,#e5262b);outline-offset:1px}
+</style>
+</head><body>
+<nav class="sitenav" aria-label="עמודי הערכה"><div class="sitenav-in"><a class="tabl homel" href="https://arisouss.github.io/">&rarr; דף הבית</a><a class="brand" href="Claude-Cowork-Setup.html">ערכת Claude <span><bdi>@itsarisouss</bdi></span></a><a class="tabl" href="Claude-Cowork-Setup.html">1 הגדרה</a><a class="tabl cur" href="AI-Bootcamp.html">2 היסודות</a><a class="tabl" href="Tips-and-Tricks.html">3 טיפים</a><a class="tabl" href="AI-Bootcamp-Advanced.html">4 סקילים וסוכנים</a><a class="tabl" href="Claude-Code.html">5 Claude Code</a><a class="tabl dlall" href="../claude-setup-kit.zip" download title="הקבצים בערכה באנגלית">הורדת הערכה</a><div class="langsw" role="group" aria-label="שפה"><a href="../AI-Bootcamp.html" hreflang="en" lang="en" title="English">EN</a><span aria-current="true" lang="he">עברית</span></div></div></nav>
+<script id="lang-js">/* language toggle: keep the reader on the same part, lesson or tip, and remember the choice */
+(function(){var KEEP=/^#(p[1-4]|l[0-9]+|c[0-9]+|tip[0-9]+|setup|prompts|skills|help)$/,arrive=location.hash;
+/* the part, lesson or tip the reader is in: the last one whose top has passed the top bar, else the first one on screen */
+function spot(){var at=null,first=null;document.querySelectorAll('.part[id],.lesson[id],.tip[id]').forEach(function(e){if(e.offsetParent===null)return;var r=e.getBoundingClientRect();
+  if(r.top<=140&&r.bottom>140)at=e.id;if(!first&&r.bottom>90&&r.top<innerHeight*.6)first=e.id});return at||first}
+function tab(){var t=document.querySelector('.tabs [aria-selected="true"]');return t&&t.dataset.go!=='setup'?t.dataset.go:null}
+document.querySelectorAll('.langsw a[hreflang]').forEach(function(a){a.addEventListener('click',function(){
+  try{localStorage.setItem('kit-lang',a.getAttribute('hreflang'))}catch(e){}
+  var s=tab()||spot(),h=s?'#'+s:location.hash;a.href=a.getAttribute('href').split('#')[0]+(h||'')})});
+/* arriving from the toggle: the page scripts may change the address, so scroll there once the page is ready */
+if(KEEP.test(arrive)&&!/^#(setup|prompts|skills|help)$/.test(arrive)){var done=0;
+  function go(){var e=document.querySelector(arrive);if(!e)return;
+    if(!done){done=1;if(e.classList.contains('tip'))e.classList.add('open');var t=e.querySelector('.lesson-top');if(t&&!e.classList.contains('open'))t.click()}
+    e.scrollIntoView({block:'start',behavior:'instant'})}
+  /* once the page scripts have run, and again when the web font has loaded and the page has its final height */
+  setTimeout(go,60);addEventListener('load',function(){setTimeout(go,120)})}
+})();</script>
+
+<div class="top"><div class="top-in">
+  <div class="logo"><i></i><span>היסודות</span></div>
+  <span class="prog" id="prog">0 מתוך 12 שיעורים</span>
+  <a href="Claude-Cowork-Setup.html">עמוד ההגדרה</a><a href="Tips-and-Tricks.html">טיפים</a><a href="AI-Bootcamp-Advanced.html">שלב 2</a>
+</div></div>
+
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">ערכת ההתקנה של Claude · היסודות</div>
+  <h1>איך הדבר הזה <em>עובד באמת.</em></h1>
+  <p class="lede">שנים-עשר שיעורים קצרים. בכל אחד: אנימציה קצרה, בדיקה מהירה ודבר קטן אחד לנסות. בלי הרצאות. שיעור אחד עם הקפה של הבוקר.</p>
+</header>
+
+<section class="lesson" id="l1" data-id="l1" data-len="20 שניות">
+  <div class="lesson-top"><div class="n">1</div><div><h2>מה זה בעצם Claude?</h2><div class="tease">הוא עונה תוך שתי שניות. אז מאיפה מגיעה התשובה?</div></div><span class="state">20 שניות</span></div>
+  <div class="lesson-body">
+    <div class="film ls" id="film1">
+      <div class="stage" tabindex="0" aria-label="אנימציה של שיעור 1, 20 שניות: הוא לא חיפש את זה. הוא מנחש את המילה הבאה. נשמע נכון. לא תמיד נכון.. שלושת המהלכים שלכם. רווח מפעיל ועוצר."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 1/4 · מתחילים</div><div class="ls-h" data-at="0.3">הוא לא חיפש את זה</div></div><div class="ls-vis"><div class="ls-chat"><div class="ls-b me a" data-at="0.80">תן לי שם למאפייה שלי.</div><div class="ls-b ai a" data-at="1.70"><span data-type="הנה חמישה שמות חמים ופשוטים..." data-at="1.90" data-cps="34"></span></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 2/4 · הרעיון</div><div class="ls-h" data-at="0.3">הוא מנחש את המילה הבאה</div></div><div class="ls-vis"><div class="ls-bars"><span class="ls-note">המחשה</span><h6 class="a" data-at="0.50">שבת ...</h6><div class="ls-bar a hl" data-at="0.90" style="--w:86%"><span>שלום</span><i><b></b></i></div><div class="ls-bar a" data-at="1.40" style="--w:30%"><span>בבוקר</span><i><b></b></i></div><div class="ls-bar a" data-at="1.90" style="--w:3%"><span>הר געש</span><i><b></b></i></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 3/4 · איך זה עובד</div><div class="ls-h" data-at="0.3">נשמע נכון. לא תמיד נכון.</div></div><div class="ls-vis"><div class="ls-ov"><div class="l a" data-at="0.6">נשמע נכון</div><div class="r a" data-at="0.6">באמת נכון</div><span class="ls-c a pop" data-at="2.4">לרוב אותו דבר</span></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 4/4 · התור שלכם</div><div class="ls-h" data-at="0.3">שלושת המהלכים שלכם</div></div><div class="ls-vis"><div class="ls-tiles"><div class="ls-tile a" data-at="0.90"><i>1</i><b>העובדות שלכם</b></div><div class="ls-tile a" data-at="1.35"><i>2</i><b>דוגמה</b></div><div class="ls-tile a" data-at="1.80"><i>3</i><b>בדיקה</b></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">שיעור 1 · 20 שניות</div><div class="ls-h">מה זה בעצם Claude?</div><button class="playbig" type="button">הפעלת שיעור 1</button><p>לא צריך סאונד.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">זה הרעיון.</div><button class="playbig again" type="button">לצפות שוב</button><p>עכשיו גוללים למטה ומנסים בעצמכם.</p></div></div></div>
+      <div class="ctrl"><button class="pp" type="button">הפעלה</button><button class="back hideS" type="button">אחורה</button><div class="segs"></div><button class="next" type="button">קדימה</button></div>
+    </div>
+    <div class="label">בשורה התחתונה</div>
+    <div class="bl"><ul><li><b>Claude לא מחפש דברים. הוא כותב את המילה הבאה הכי סבירה, שוב ושוב.</b></li><li>בגלל זה הוא כותב כל כך טוב, ובגלל זה הוא יכול לטעות ועדיין להישמע בטוח.</li><li>התפקיד שלכם: לתת לו את העובדות שלכם, להראות לו דוגמה ולבקש ממנו לבדוק את העבודה שלו.</li></ul></div>
+    <div class="label">נסו בעצמכם: אתם המודל</div>
+    <div class="game" id="game1" data-game="l1"></div>
+    <div class="label">דבר אחד לנסות ב-Claude היום</div>
+    <p>מדביקים את זה בכל שיחה. קוראים מה הוא אומר על עצמו.</p>
+    <div class="copy"><div class="copy-bar"><span>שואלים את Claude איך הוא עובד</span><button data-copy="l1p">העתקה</button></div><pre id="l1p" dir="rtl">תסביר ב-3 משפטים קצרים איך אתה מגיע לתשובה. אחר כך תן לי 2 סוגים של שאלות שבהן כדאי לי תמיד לבדוק שוב את מה שאתה אומר.</pre></div>
+    <div class="finishrow"><button class="btn" type="button" data-done="l1">הבנתי. סימון שיעור 1 כבוצע</button></div>
+  </div>
+</section>
+
+<section class="lesson" id="l2" data-id="l2" data-len="20 שניות">
+  <div class="lesson-top"><div class="n">2</div><div><h2>מה זה פרומפט?</h2><div class="tease">כמה מילים נכנסות, תשובה סתמית יוצאת. וזו לא אשמתו של <bdi dir="ltr">Claude</bdi>.</div></div><span class="state">20 שניות</span></div>
+  <div class="lesson-body">
+    <div class="film ls" id="film2">
+      <div class="stage" tabindex="0" aria-label="אנימציה של שיעור 2, 20 שניות: כמה מילים נכנסות. פרומפט הוא תדריך. ארבעה חלקים בתדריך. המבחן של העוזר החדש. רווח מפעיל ועוצר."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 1/4 · מתחילים</div><div class="ls-h" data-at="0.3">כמה מילים נכנסות</div><div class="ls-p ls-t a" data-at="0.9">ויוצא פוסט סתמי.</div></div><div class="ls-vis"><div class="ls-chat"><div class="ls-b me a" data-at="0.80">תכתוב פוסט על החנות שלי</div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 2/4 · הרעיון</div><div class="ls-h" data-at="0.3">פרומפט הוא תדריך</div><div class="ls-p ls-t a" data-at="0.9">לא חיפוש בגוגל.</div></div><div class="ls-vis"><div class="ls-chips"><span class="ls-c a pop x" data-at="0.90">חיפוש</span><span class="ls-to a" data-at="1.80">&larr;</span><span class="ls-c a pop hl" data-at="2.70">תדריך</span></div></div></div><div class="scene" data-dur="6"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 3/4 · איך זה עובד</div><div class="ls-h" data-at="0.3">ארבעה חלקים בתדריך</div></div><div class="ls-vis"><div class="ls-code"><div class="ls-tab">brief.txt</div><div class="ls-body"><div class="ls-l"><span class="ls-mk a" data-at="0.80">למי:</span><span data-type=" אנשים שאוהבים קפה" data-at="0.92" data-cps="30"></span><span class="ls-car a" data-at="0.80"></span></div><div class="ls-l"><span class="ls-mk a" data-at="1.80">מה:</span><span data-type=" פוסט אחד קצר" data-at="1.92" data-cps="30"></span><span class="ls-car a" data-at="1.80"></span></div><div class="ls-l"><span class="ls-mk a" data-at="2.80">למה:</span><span data-type=" שיבואו בשבת" data-at="2.92" data-cps="30"></span><span class="ls-car a" data-at="2.80"></span></div><div class="ls-l"><span class="ls-mk a" data-at="3.80">כמו:</span><span data-type=" הדוגמה הזאת" data-at="3.92" data-cps="30"></span><span class="ls-car a" data-at="3.80"></span></div></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 4/4 · התור שלכם</div><div class="ls-h" data-at="0.3">המבחן של העוזר החדש</div></div><div class="ls-vis"><div class="ls-tiles"><div class="ls-tile a" data-at="0.90"><i>1</i><b>עוזר חדש היה מבין?</b></div><div class="ls-tile a" data-at="1.35"><i>2</i><b>אם לא, מוסיפים מה שחסר</b></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">שיעור 2 · 20 שניות</div><div class="ls-h">מה זה פרומפט?</div><button class="playbig" type="button">הפעלת שיעור 2</button><p>לא צריך סאונד.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">זה הרעיון.</div><button class="playbig again" type="button">לצפות שוב</button><p>עכשיו גוללים למטה ומנסים בעצמכם.</p></div></div></div>
+      <div class="ctrl"><button class="pp" type="button">הפעלה</button><button class="back hideS" type="button">אחורה</button><div class="segs"></div><button class="next" type="button">קדימה</button></div>
+    </div>
+    <div class="label">בשורה התחתונה</div>
+    <div class="bl"><ul><li><b>פרומפט הוא תדריך, לא חיפוש. כותבים למי זה, מה רוצים, למה, ומראים דוגמה.</b></li><li>אומרים מה כן לעשות, לא רק ממה להימנע.</li><li>מבחן מהיר: עוזר חכם וחדש, ביום הראשון שלו, היה מבין את ההודעה?</li></ul></div>
+    <div class="label">נסו בעצמכם: איזה פרומפט טוב יותר?</div>
+    <div class="game" id="game2" data-game="l2"></div>
+    <div class="label">דבר אחד לנסות ב-Claude היום</div>
+    <p>קחו פרומפט שכתבתם השבוע. הדביקו את הטקסט הזה, ואת הפרומפט שלכם מתחתיו.</p>
+    <div class="copy"><div class="copy-bar"><span>משפרים פרומפט</span><button data-copy="l2p">העתקה</button></div><pre id="l2p" dir="rtl">הנה פרומפט שכתבתי. כתוב אותו מחדש כך שיהיה ברור למי הוא מיועד, מה אני רוצה, למה, ואיך נראית תוצאה טובה. אחר כך כתוב לי מה מכל אלה היה חסר בגרסה שלי.
+
+הפרומפט שלי: [מדביקים אותו כאן]</pre></div>
+    <div class="finishrow"><button class="btn" type="button" data-done="l2">הבנתי. סימון שיעור 2 כבוצע</button></div>
+  </div>
+</section>
+
+<section class="lesson" id="l3" data-id="l3" data-len="20 שניות">
+  <div class="lesson-top"><div class="n">3</div><div><h2>Claude אחד: מדבר וגם עובד</h2><div class="tease">הוא עונה על שאלות. הוא גם עושה עבודה אמיתית על הקבצים שלכם.</div></div><span class="state">20 שניות</span></div>
+  <div class="lesson-body">
+    <div class="film ls" id="film3">
+      <div class="stage" tabindex="0" aria-label="אנימציה של שיעור 3, 20 שניות: הוא מדבר. הוא עובד. אותו Claude, שני סוגי עבודה. מבקשים את התוצאה. רווח מפעיל ועוצר."><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 1/4 · מתחילים</div><div class="ls-h" data-at="0.3">הוא מדבר</div><div class="ls-p ls-t a" data-at="0.9">שאלות ותשובות.</div></div><div class="ls-vis"><div class="ls-chat"><div class="ls-b me a" data-at="0.80">איך כדאי לפתוח נאום?</div><div class="ls-b ai a" data-at="1.70"><span data-type="פתחו בסיפור קצר על..." data-at="1.90" data-cps="34"></span></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 2/4 · הרעיון</div><div class="ls-h" data-at="0.3">הוא עובד</div><div class="ls-p ls-t a" data-at="0.9">על קבצים בתיקייה שלכם.</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>פותח את הקובץ</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a" data-at="1.70"><b>כותב קובץ חדש</b></div><span class="ls-arr a" data-at="2.15"><i></i></span><div class="ls-node a hl" data-at="2.50"><b>שומר אותו</b></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 3/4 · איך זה עובד</div><div class="ls-h" data-at="0.3">אותו Claude, שני סוגי עבודה</div></div><div class="ls-vis"><div class="ls-cmp"><div class="ls-col a" data-at="0.90"><h4>שאלה מהירה</h4><p class="a" data-at="1.70"><i class="ok">&#10003;</i>פשוט שואלים</p><p class="a" data-at="2.40"><i class="no">&#10005;</i>לא צריך תיקייה</p></div><div class="ls-col a hl" data-at="1.20"><h4>עבודה על קבצים</h4><p class="a" data-at="2.00"><i class="ok">&#10003;</i>עובדים בפרויקט</p><p class="a" data-at="2.70"><i class="ok">&#10003;</i>מחברים את התיקייה</p></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 4/4 · התור שלכם</div><div class="ls-h" data-at="0.3">מבקשים את התוצאה</div><div class="ls-p ls-t a" data-at="0.9">לא את השלבים.</div></div><div class="ls-vis"><div class="ls-chips"><span class="ls-c a pop x" data-at="0.90">איך עושים את זה?</span><span class="ls-to a" data-at="1.80">&larr;</span><span class="ls-c a pop hl" data-at="2.70">תעשה את זה בשבילי</span></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">שיעור 3 · 20 שניות</div><div class="ls-h">Claude אחד: מדבר וגם עובד</div><button class="playbig" type="button">הפעלת שיעור 3</button><p>לא צריך סאונד.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">זה הרעיון.</div><button class="playbig again" type="button">לצפות שוב</button><p>עכשיו גוללים למטה ומנסים בעצמכם.</p></div></div></div>
+      <div class="ctrl"><button class="pp" type="button">הפעלה</button><button class="back hideS" type="button">אחורה</button><div class="segs"></div><button class="next" type="button">קדימה</button></div>
+    </div>
+    <div class="label">בשורה התחתונה</div>
+    <div class="bl"><ul><li><b>Claude יכול לענות על שאלות, והוא יכול גם לעשות את העבודה: לפתוח קבצים, לכתוב חדשים ולשמור אותם.</b></li><li>לעבודה על קבצים, עובדים בפרויקט שתיקיית Claude שלכם מחוברת אליו.</li><li>מבקשים את התוצאה הגמורה, לא הוראות איך לעשות את זה לבד.</li></ul></div>
+    <div class="label">נסו בעצמכם: לדבר או לעבוד?</div>
+    <div class="game" id="game3" data-game="l3"></div>
+    <div class="label">דבר אחד לנסות ב-Claude היום</div>
+    <p>פותחים את פרויקט ההגדרה. שמים מסמך כלשהו בתיקייה <bdi dir="ltr">00_Inbox</bdi>, ואז מדביקים את זה.</p>
+    <div class="copy"><div class="copy-bar"><span>נותנים ל-Claude לעשות את העבודה</span><button data-copy="l3p">העתקה</button></div><pre id="l3p" dir="rtl">קרא את הקובץ שנמצא ב-<bdi dir="ltr">00_Inbox</bdi>. כתוב לו סיכום של עמוד אחד, כקובץ חדש ב-<bdi dir="ltr">00_Inbox</bdi> בשם <bdi dir="ltr">summary.md</bdi>. תגיד לי כשהוא נשמר.</pre></div>
+    <div class="finishrow"><button class="btn" type="button" data-done="l3">הבנתי. סימון שיעור 3 כבוצע</button></div>
+  </div>
+</section>
+
+<section class="lesson" id="l4" data-id="l4" data-len="20 שניות">
+  <div class="lesson-top"><div class="n">4</div><div><h2>האפליקציה או הדפדפן?</h2><div class="tease">למה ההגדרה משתמשת באפליקציית Claude שבמחשב שלכם.</div></div><span class="state">20 שניות</span></div>
+  <div class="lesson-body">
+    <div class="film ls" id="film4">
+      <div class="stage" tabindex="0" aria-label="אנימציה של שיעור 4, 20 שניות: שתי דרכים להיכנס. רק אחת מגיעה לקבצים. משאירים את האפליקציה פתוחה. מה נותנים לו. רווח מפעיל ועוצר."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 1/4 · מתחילים</div><div class="ls-h" data-at="0.3">שתי דרכים להיכנס</div><div class="ls-p ls-t a" data-at="0.9">אותו <bdi dir="ltr">Claude</bdi>.</div></div><div class="ls-vis"><div class="ls-chips"><span class="ls-c a pop x" data-at="0.90"><bdi dir="ltr">claude.ai</bdi> בדפדפן</span><span class="ls-to a" data-at="1.80">&larr;</span><span class="ls-c a pop hl" data-at="2.70">אפליקציית Claude</span></div></div></div><div class="scene" data-dur="5.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 2/4 · הרעיון</div><div class="ls-h" data-at="0.3">רק אחת מגיעה לקבצים</div></div><div class="ls-vis"><div class="ls-cmp"><div class="ls-col a" data-at="0.90"><h4>דפדפן</h4><p class="a" data-at="1.70"><i class="ok">&#10003;</i>שאלות מהירות</p><p class="a" data-at="2.40"><i class="no">&#10005;</i>התיקייה שלכם</p></div><div class="ls-col a hl" data-at="1.20"><h4>אפליקציה למחשב</h4><p class="a" data-at="2.00"><i class="ok">&#10003;</i>שאלות מהירות</p><p class="a" data-at="2.70"><i class="ok">&#10003;</i>התיקייה שלכם</p></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 3/4 · איך זה עובד</div><div class="ls-h" data-at="0.3">משאירים את האפליקציה פתוחה</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>האפליקציה פתוחה</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a" data-at="1.70"><b>התיקייה זמינה</b></div><span class="ls-arr a" data-at="2.15"><i></i></span><div class="ls-node a hl" data-at="2.50"><b>העבודה נעשית</b></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 4/4 · התור שלכם</div><div class="ls-h" data-at="0.3">מה נותנים לו</div></div><div class="ls-vis"><div class="ls-cmp"><div class="ls-col a" data-at="0.90"><h4>בסדר</h4><p class="a" data-at="1.70"><i class="ok">&#10003;</i>הפתקים שלכם</p><p class="a" data-at="2.40"><i class="ok">&#10003;</i>עמודים ציבוריים</p></div><div class="ls-col a hl" data-at="1.20"><h4>לא נותנים</h4><p class="a" data-at="2.00"><i class="no">&#10005;</i>סיסמאות</p><p class="a" data-at="2.70"><i class="no">&#10005;</i>פרטי בנק</p></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">שיעור 4 · 20 שניות</div><div class="ls-h">האפליקציה או הדפדפן?</div><button class="playbig" type="button">הפעלת שיעור 4</button><p>לא צריך סאונד.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">זה הרעיון.</div><button class="playbig again" type="button">לצפות שוב</button><p>עכשיו גוללים למטה ומנסים בעצמכם.</p></div></div></div>
+      <div class="ctrl"><button class="pp" type="button">הפעלה</button><button class="back hideS" type="button">אחורה</button><div class="segs"></div><button class="next" type="button">קדימה</button></div>
+    </div>
+    <div class="label">בשורה התחתונה</div>
+    <div class="bl"><ul><li><b>הדפדפן והאפליקציה הם אותו <bdi dir="ltr">Claude</bdi>. רק האפליקציה למחשב יכולה לעבוד עם תיקייה במחשב שלכם.</b></li><li>התיקייה זמינה רק כשהאפליקציה פתוחה.</li><li>אף פעם לא נותנים ל-Claude סיסמאות או פרטי בנק.</li></ul></div>
+    <div class="label">נסו בעצמכם: אפליקציה או דפדפן?</div>
+    <div class="game" id="game4" data-game="l4"></div>
+    <div class="label">דבר אחד לנסות ב-Claude היום</div>
+    <p>באפליקציית Claude, פותחים את פרויקט ההגדרה ומדביקים את זה.</p>
+    <div class="copy"><div class="copy-bar"><span>בודקים את החיבור לתיקייה</span><button data-copy="l4p">העתקה</button></div><pre id="l4p" dir="rtl">איזו תיקייה במחשב שלי אתה רואה בפרויקט הזה? תכתוב את הקבצים והתיקיות ברמה העליונה. אל תשנה כלום.</pre></div>
+    <div class="finishrow"><button class="btn" type="button" data-done="l4">הבנתי. סימון שיעור 4 כבוצע</button></div>
+  </div>
+</section>
+
+<section class="lesson" id="l5" data-id="l5" data-len="20 שניות">
+  <div class="lesson-top"><div class="n">5</div><div><h2>מודלים קטנים, בינוניים וגדולים</h2><div class="tease">למה המודל הכי גדול הוא הרבה פעמים הבחירה הלא נכונה.</div></div><span class="state">20 שניות</span></div>
+  <div class="lesson-body">
+    <div class="film ls" id="film5">
+      <div class="stage" tabindex="0" aria-label="אנימציה של שיעור 5, 20 שניות: שלושה גדלים. גדול חושב עמוק יותר. גדול צורך יותר. בינוני לרוב הימים. רווח מפעיל ועוצר."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 1/4 · מתחילים</div><div class="ls-h" data-at="0.3">שלושה גדלים</div><div class="ls-p ls-t a" data-at="0.9">כמו קפה קטן, בינוני וגדול.</div></div><div class="ls-vis"><div class="ls-sizes"><div class="ls-sz a pop" data-at="0.90" style="--s:8cqw"><i></i>קטן</div><div class="ls-sz a pop" data-at="1.35" style="--s:13cqw"><i></i>בינוני</div><div class="ls-sz a pop" data-at="1.80" style="--s:19cqw"><i></i>גדול</div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 2/4 · הרעיון</div><div class="ls-h" data-at="0.3">גדול חושב עמוק יותר</div></div><div class="ls-vis"><div class="ls-bars"><span class="ls-note">המחשה</span><h6 class="a" data-at="0.50">כמה עמוק הוא חושב</h6><div class="ls-bar a hl" data-at="0.90" style="--w:92%"><span>גדול</span><i><b></b></i></div><div class="ls-bar a" data-at="1.40" style="--w:66%"><span>בינוני</span><i><b></b></i></div><div class="ls-bar a" data-at="1.90" style="--w:38%"><span>קטן</span><i><b></b></i></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 3/4 · איך זה עובד</div><div class="ls-h" data-at="0.3">גדול צורך יותר</div></div><div class="ls-vis"><div class="ls-bars"><span class="ls-note">המחשה</span><h6 class="a" data-at="0.50">כמה מהמכסה תשובה אחת צורכת</h6><div class="ls-bar a" data-at="0.90" style="--w:90%"><span>גדול</span><i><b></b></i></div><div class="ls-bar a hl" data-at="1.40" style="--w:45%"><span>בינוני</span><i><b></b></i></div><div class="ls-bar a" data-at="1.90" style="--w:15%"><span>קטן</span><i><b></b></i></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 4/4 · התור שלכם</div><div class="ls-h" data-at="0.3">בינוני לרוב הימים</div></div><div class="ls-vis"><div class="ls-tiles"><div class="ls-tile a" data-at="0.90"><i>1</i><b>קטן: מטלות מהירות</b></div><div class="ls-tile a" data-at="1.35"><i>2</i><b>בינוני: עבודה יומיומית</b></div><div class="ls-tile a" data-at="1.80"><i>3</i><b>גדול: בעיות קשות</b></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">שיעור 5 · 20 שניות</div><div class="ls-h">מודלים קטנים, בינוניים וגדולים</div><button class="playbig" type="button">הפעלת שיעור 5</button><p>לא צריך סאונד.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">זה הרעיון.</div><button class="playbig again" type="button">לצפות שוב</button><p>עכשיו גוללים למטה ומנסים בעצמכם.</p></div></div></div>
+      <div class="ctrl"><button class="pp" type="button">הפעלה</button><button class="back hideS" type="button">אחורה</button><div class="segs"></div><button class="next" type="button">קדימה</button></div>
+    </div>
+    <div class="label">בשורה התחתונה</div>
+    <div class="bl"><ul><li><b>Claude מגיע בכמה גדלים. היום העיקריים הם Haiku (קטן), Sonnet (בינוני) ו-Opus (גדול).</b></li><li>מודל גדול חושב עמוק יותר, אבל הוא איטי יותר וצורך יותר ממכסת השימוש.</li><li>מתחילים בבינוני. עוברים לגדול רק בבעיות קשות עם הרבה שלבים.</li></ul></div>
+    <div class="label">נסו בעצמכם: בוחרים גודל</div>
+    <div class="game" id="game5" data-game="l5"></div>
+    <div class="label">דבר אחד לנסות ב-Claude היום</div>
+    <p>שואלים את Claude איזה גודל מתאים למשימה שיש לכם השבוע.</p>
+    <div class="copy"><div class="copy-bar"><span>בוחרים את הגודל הנכון</span><button data-copy="l5p">העתקה</button></div><pre id="l5p" dir="rtl">זה מה שאני רוצה לעשות: [מתארים את המשימה]. כדאי לי להשתמש במודל קטן, בינוני או גדול של <bdi dir="ltr">Claude</bdi>, ולמה? תענה ב-3 שורות.</pre></div>
+    <div class="finishrow"><button class="btn" type="button" data-done="l5">הבנתי. סימון שיעור 5 כבוצע</button></div>
+  </div>
+</section>
+
+<section class="lesson" id="l6" data-id="l6" data-len="20 שניות">
+  <div class="lesson-top"><div class="n">6</div><div><h2>כפתור המאמץ</h2><div class="tease">יש כפתור שקובע כמה הוא מתאמץ לחשוב. רוב האנשים לא נוגעים בו אף פעם.</div></div><span class="state">20 שניות</span></div>
+  <div class="lesson-body">
+    <div class="film ls" id="film6">
+      <div class="stage" tabindex="0" aria-label="אנימציה של שיעור 6, 20 שניות: אותו מודל, יותר מחשבה. נמוך, בינוני, גבוה. איפה מוצאים אותו. תשובה דלה? מעלים. רווח מפעיל ועוצר."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 1/4 · מתחילים</div><div class="ls-h" data-at="0.3">אותו מודל, יותר מחשבה</div></div><div class="ls-vis"><div class="ls-chips"><span class="ls-c a pop x" data-at="0.90">תשובה מהירה</span><span class="ls-to a" data-at="1.80">&larr;</span><span class="ls-c a pop hl" data-at="2.70">תשובה יסודית</span></div></div></div><div class="scene" data-dur="5.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 2/4 · הרעיון</div><div class="ls-h" data-at="0.3">נמוך, בינוני, גבוה</div></div><div class="ls-vis"><div class="ls-bars"><span class="ls-note">המחשה</span><h6 class="a" data-at="0.50">מאמץ</h6><div class="ls-bar a" data-at="0.90" style="--w:90%"><span>גבוה: איטי ויסודי</span><i><b></b></i></div><div class="ls-bar a hl" data-at="1.40" style="--w:60%"><span>בינוני: ברירת המחדל לרוב העבודה</span><i><b></b></i></div><div class="ls-bar a" data-at="1.90" style="--w:25%"><span>נמוך: מהיר וקליל</span><i><b></b></i></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 3/4 · איך זה עובד</div><div class="ls-h" data-at="0.3">איפה מוצאים אותו</div></div><div class="ls-vis"><div class="ls-path a" data-at="0.5"><span class="ls-pg"><span class="ls-pill a" data-at="1.00">שם המודל</span></span><span class="ls-pg"><span class="ls-sep2">&rsaquo;</span><span class="ls-pill a" data-at="1.75">Effort</span></span><span class="ls-pg"><span class="ls-sep2">&rsaquo;</span><span class="ls-pill a" data-at="2.50">Medium</span></span></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 4/4 · התור שלכם</div><div class="ls-h" data-at="0.3">תשובה דלה? מעלים</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>תשובה דלה</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a" data-at="1.70"><b>מעלים את המאמץ</b></div><span class="ls-arr a" data-at="2.15"><i></i></span><div class="ls-node a hl" data-at="2.50"><b>שואלים שוב</b></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">שיעור 6 · 20 שניות</div><div class="ls-h">כפתור המאמץ</div><button class="playbig" type="button">הפעלת שיעור 6</button><p>לא צריך סאונד.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">זה הרעיון.</div><button class="playbig again" type="button">לצפות שוב</button><p>עכשיו גוללים למטה ומנסים בעצמכם.</p></div></div></div>
+      <div class="ctrl"><button class="pp" type="button">הפעלה</button><button class="back hideS" type="button">אחורה</button><div class="segs"></div><button class="next" type="button">קדימה</button></div>
+    </div>
+    <div class="label">בשורה התחתונה</div>
+    <div class="bl"><ul><li><b>המאמץ קובע כמה Claude חושב לפני שהוא עונה. זה לא אותו דבר כמו גודל המודל.</b></li><li>נמוך למשימות מהירות ופשוטות. בינוני לרוב העבודה. גבוה לשאלות קשות.</li><li>קיבלתם תשובה דלה לשאלה קשה? מעלים את המאמץ לפני שעוברים למודל גדול יותר.</li></ul></div>
+    <div class="label">נסו בעצמכם: מכוונים את הכפתור</div>
+    <div class="game" id="game6" data-game="l6"></div>
+    <div class="label">דבר אחד לנסות ב-Claude היום</div>
+    <p>לוחצים על שם המודל ליד כפתור השליחה ומחפשים את <b>Effort</b> (כמה מאמץ Claude משקיע בחשיבה). אחר כך שואלים שאלה קשה פעמיים: פעם ב-<b>Low</b> (נמוך) ופעם ב-<b>High</b> (גבוה).</p>
+    <div class="copy"><div class="copy-bar"><span>שאלה לבדיקת הכפתור</span><button data-copy="l6p">העתקה</button></div><pre id="l6p" dir="rtl">מה 3 הסיכונים שאני לא רואה בתוכנית הזאת, ומה היית עושה עם כל אחד מהם? התוכנית: [מתארים אותה ב-2 שורות]</pre></div>
+    <div class="finishrow"><button class="btn" type="button" data-done="l6">הבנתי. סימון שיעור 6 כבוצע</button></div>
+  </div>
+</section>
+
+<section class="lesson" id="l7" data-id="l7" data-len="20 שניות">
+  <div class="lesson-top"><div class="n">7</div><div><h2>מה זה טוקן?</h2><div class="tease">שלחתם חמש הודעות והגעתם למכסה. איך?</div></div><span class="state">20 שניות</span></div>
+  <div class="lesson-body">
+    <div class="film ls" id="film7">
+      <div class="stage" tabindex="0" aria-label="אנימציה של שיעור 7, 20 שניות: Claude קורא בחתיכות. הכול נספר. קבצים גדולים עולים יותר. שולחים רק מה שצריך. רווח מפעיל ועוצר."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 1/4 · מתחילים</div><div class="ls-h" data-at="0.3">Claude קורא בחתיכות</div><div class="ls-p ls-t a" data-at="0.9">חתיכות קטנות של מילים.</div></div><div class="ls-vis"><div class="ls-chips"><span class="ls-c a pop x" data-at="0.90">מילים</span><span class="ls-to a" data-at="1.80">&larr;</span><span class="ls-c a pop hl" data-at="2.70">טוקנים</span></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 2/4 · הרעיון</div><div class="ls-h" data-at="0.3">הכול נספר</div></div><div class="ls-vis"><div class="ls-tiles"><div class="ls-tile a" data-at="0.90"><i>1</i><b>מה ששולחים</b></div><div class="ls-tile a" data-at="1.35"><i>2</i><b>קבצים שהוא קורא</b></div><div class="ls-tile a" data-at="1.80"><i>3</i><b>מה שהוא כותב</b></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 3/4 · איך זה עובד</div><div class="ls-h" data-at="0.3">קבצים גדולים עולים יותר</div></div><div class="ls-vis"><div class="ls-bars"><span class="ls-note">המחשה</span><h6 class="a" data-at="0.50">טוקנים שנצרכו</h6><div class="ls-bar a hl" data-at="0.90" style="--w:90%"><span>PDF של 30 עמודים</span><i><b></b></i></div><div class="ls-bar a" data-at="1.40" style="--w:30%"><span>מייל ארוך</span><i><b></b></i></div><div class="ls-bar a" data-at="1.90" style="--w:4%"><span>שורה אחת</span><i><b></b></i></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 4/4 · התור שלכם</div><div class="ls-h" data-at="0.3">שולחים רק מה שצריך</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>כל הקובץ</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a" data-at="1.70"><b>החלק שחשוב</b></div><span class="ls-arr a" data-at="2.15"><i></i></span><div class="ls-node a hl" data-at="2.50"><b>מהיר וקל יותר</b></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">שיעור 7 · 20 שניות</div><div class="ls-h">מה זה טוקן?</div><button class="playbig" type="button">הפעלת שיעור 7</button><p>לא צריך סאונד.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">זה הרעיון.</div><button class="playbig again" type="button">לצפות שוב</button><p>עכשיו גוללים למטה ומנסים בעצמכם.</p></div></div></div>
+      <div class="ctrl"><button class="pp" type="button">הפעלה</button><button class="back hideS" type="button">אחורה</button><div class="segs"></div><button class="next" type="button">קדימה</button></div>
+    </div>
+    <div class="label">בשורה התחתונה</div>
+    <div class="bl"><ul><li><b>טוקן הוא חתיכה קטנה של מילה. Claude סופר הכול בטוקנים.</b></li><li>מה ששולחים, מה שהוא קורא ומה שהוא כותב: הכול נספר.</li><li>שולחים את החלק שחשוב, לא את כל הערימה.</li></ul></div>
+    <div class="label">נסו בעצמכם: מה עולה יותר?</div>
+    <div class="game" id="game7" data-game="l7"></div>
+    <div class="label">דבר אחד לנסות ב-Claude היום</div>
+    <p>לפני ששולחים קובץ גדול, שואלים את Claude את זה.</p>
+    <div class="copy"><div class="copy-bar"><span>שואלים לפני קריאה גדולה</span><button data-copy="l7p">העתקה</button></div><pre id="l7p" dir="rtl">אשמח לעזרה עם [המשימה]. לפני שאתה קורא משהו, תגיד לי אילו קבצים או אילו חלקים אתה באמת צריך, כדי שלא תקרא יותר ממה שצריך.</pre></div>
+    <div class="finishrow"><button class="btn" type="button" data-done="l7">הבנתי. סימון שיעור 7 כבוצע</button></div>
+  </div>
+</section>
+
+<section class="lesson" id="l8" data-id="l8" data-len="20 שניות">
+  <div class="lesson-top"><div class="n">8</div><div><h2>מכסת השימוש</h2><div class="tease">למה Claude פתאום אומר שהגעתם למכסה, ואיך לגרום לזה לקרות רק לעיתים רחוקות.</div></div><span class="state">20 שניות</span></div>
+  <div class="lesson-body">
+    <div class="film ls" id="film8">
+      <div class="stage" tabindex="0" aria-label="אנימציה של שיעור 8, 20 שניות: לכל מנוי יש מכסה. שיחות ארוכות נהיות כבדות. Claude קורא שוב את כל השיחה. שלושה הרגלים. רווח מפעיל ועוצר."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 1/4 · מתחילים</div><div class="ls-h" data-at="0.3">לכל מנוי יש מכסה</div><div class="ls-p ls-t a" data-at="0.9">היא מתמלאת שוב עם הזמן.</div></div><div class="ls-vis"><div class="ls-chips"><span class="ls-c a pop x" data-at="0.90">בלי הגבלה</span><span class="ls-to a" data-at="1.80">&larr;</span><span class="ls-c a pop hl" data-at="2.70">תקציב של טוקנים</span></div></div></div><div class="scene" data-dur="5.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 2/4 · הרעיון</div><div class="ls-h" data-at="0.3">שיחות ארוכות נהיות כבדות</div></div><div class="ls-vis"><div class="ls-bars"><span class="ls-note">המחשה</span><h6 class="a" data-at="0.50">המחיר של כל הודעה חדשה</h6><div class="ls-bar a hl" data-at="0.90" style="--w:90%"><span>הודעה 40</span><i><b></b></i></div><div class="ls-bar a" data-at="1.40" style="--w:35%"><span>הודעה 10</span><i><b></b></i></div><div class="ls-bar a" data-at="1.90" style="--w:8%"><span>הודעה 1</span><i><b></b></i></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 3/4 · איך זה עובד</div><div class="ls-h" data-at="0.3">Claude קורא שוב את כל השיחה</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>ההודעה החדשה</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a" data-at="1.70"><b>ועוד כל מה שלפניה</b></div><span class="ls-arr a" data-at="2.15"><i></i></span><div class="ls-node a hl" data-at="2.50"><b>נקרא שוב</b></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 4/4 · התור שלכם</div><div class="ls-h" data-at="0.3">שלושה הרגלים</div></div><div class="ls-vis"><div class="ls-tiles"><div class="ls-tile a" data-at="0.90"><i>1</i><b>משימה חדשה, שיחה חדשה</b></div><div class="ls-tile a" data-at="1.35"><i>2</i><b>מודל בגודל הנכון</b></div><div class="ls-tile a" data-at="1.80"><i>3</i><b>שולחים פחות</b></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">שיעור 8 · 20 שניות</div><div class="ls-h">מכסת השימוש</div><button class="playbig" type="button">הפעלת שיעור 8</button><p>לא צריך סאונד.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">זה הרעיון.</div><button class="playbig again" type="button">לצפות שוב</button><p>עכשיו גוללים למטה ומנסים בעצמכם.</p></div></div></div>
+      <div class="ctrl"><button class="pp" type="button">הפעלה</button><button class="back hideS" type="button">אחורה</button><div class="segs"></div><button class="next" type="button">קדימה</button></div>
+    </div>
+    <div class="label">בשורה התחתונה</div>
+    <div class="bl"><ul><li><b>לכל מנוי יש מכסה שמתמלאת שוב עם הזמן. מודלים גדולים ושיחות ארוכות צורכים אותה מהר יותר.</b></li><li>בכל הודעה, Claude קורא שוב את כל השיחה. שיחה ארוכה נהיית כבדה.</li><li>משימה חדשה, שיחה חדשה. מבקשים סיכום כדי להעביר הלאה את מה שחשוב.</li></ul></div>
+    <div class="label">נסו בעצמכם: חוסכים במכסה</div>
+    <div class="game" id="game8" data-game="l8"></div>
+    <div class="label">דבר אחד לנסות ב-Claude היום</div>
+    <p>כששיחה מתארכת, מדביקים את זה. אחר כך פותחים שיחה חדשה עם התשובה.</p>
+    <div class="copy"><div class="copy-bar"><span>מעבירים שיחה ארוכה לשיחה חדשה</span><button data-copy="l8p">העתקה</button></div><pre id="l8p" dir="rtl">סכם את מה שהחלטנו בשיחה הזאת ב-8 נקודות קצרות, כדי שאוכל להדביק את זה בשיחה חדשה ולהמשיך שם.</pre></div>
+    <div class="finishrow"><button class="btn" type="button" data-done="l8">הבנתי. סימון שיעור 8 כבוצע</button></div>
+  </div>
+</section>
+
+<section class="lesson" id="l9" data-id="l9" data-len="20 שניות">
+  <div class="lesson-top"><div class="n">9</div><div><h2>מה זה קובץ md?</h2><div class="tease">תיקיית Claude שלכם מלאה בהם. אף אחד לא הסביר לכם מה הם.</div></div><span class="state">20 שניות</span></div>
+  <div class="lesson-body">
+    <div class="film ls" id="film9">
+      <div class="stage" tabindex="0" aria-label="אנימציה של שיעור 9, 20 שניות: פתק של טקסט פשוט. כמה סימנים פשוטים. Claude קורא אותם מהר. כמעט לא פותחים אותם. רווח מפעיל ועוצר."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 1/4 · מתחילים</div><div class="ls-h" data-at="0.3">פתק של טקסט פשוט</div><div class="ls-p ls-t a" data-at="0.9">md זה קיצור של <bdi dir="ltr">Markdown</bdi>.</div></div><div class="ls-vis"><div class="ls-files"><div class="ls-file a pop" data-at="0.90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/></svg><span>CLAUDE<b>.md</b></span></div><div class="ls-file a pop" data-at="1.25"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/></svg><span>MEMORY<b>.md</b></span></div><div class="ls-file a pop" data-at="1.60"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/></svg><span>working-profile<b>.md</b></span></div></div></div></div><div class="scene" data-dur="5.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 2/4 · הרעיון</div><div class="ls-h" data-at="0.3">כמה סימנים פשוטים</div></div><div class="ls-vis"><div class="ls-code"><div class="ls-tab">notes.md</div><div class="ls-body"><div class="ls-l"><span class="ls-mk a" data-at="0.80">#</span><span data-type=" כותרת גדולה" data-at="0.92" data-cps="30"></span><span class="ls-car a" data-at="0.80"></span></div><div class="ls-l"><span class="ls-mk a" data-at="1.80">##</span><span data-type=" כותרת קטנה יותר" data-at="1.92" data-cps="30"></span><span class="ls-car a" data-at="1.80"></span></div><div class="ls-l"><span class="ls-mk a" data-at="2.80">-</span><span data-type=" פריט ברשימה" data-at="2.92" data-cps="30"></span><span class="ls-car a" data-at="2.80"></span></div></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 3/4 · איך זה עובד</div><div class="ls-h" data-at="0.3">Claude קורא אותם מהר</div></div><div class="ls-vis"><div class="ls-cmp"><div class="ls-col a" data-at="0.90"><h4>קובץ PDF</h4><p class="a" data-at="1.70"><i class="ok">&#10003;</i>מילים</p><p class="a" data-at="2.40"><i class="no">&#10005;</i>גם תמונות של העמודים</p></div><div class="ls-col a hl" data-at="1.20"><h4>קובץ md</h4><p class="a" data-at="2.00"><i class="ok">&#10003;</i>מילים</p><p class="a" data-at="2.70"><i class="ok">&#10003;</i>שום דבר מיותר</p></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 4/4 · התור שלכם</div><div class="ls-h" data-at="0.3">כמעט לא פותחים אותם</div></div><div class="ls-vis"><div class="ls-chips"><span class="ls-c a pop x" data-at="0.90">עורכים ידנית</span><span class="ls-to a" data-at="1.80">&larr;</span><span class="ls-c a pop hl" data-at="2.70">מבקשים מ-Claude</span></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">שיעור 9 · 20 שניות</div><div class="ls-h">מה זה קובץ md?</div><button class="playbig" type="button">הפעלת שיעור 9</button><p>לא צריך סאונד.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">זה הרעיון.</div><button class="playbig again" type="button">לצפות שוב</button><p>עכשיו גוללים למטה ומנסים בעצמכם.</p></div></div></div>
+      <div class="ctrl"><button class="pp" type="button">הפעלה</button><button class="back hideS" type="button">אחורה</button><div class="segs"></div><button class="next" type="button">קדימה</button></div>
+    </div>
+    <div class="label">בשורה התחתונה</div>
+    <div class="bl"><ul><li><b>קובץ md הוא פתק של טקסט פשוט, עם כמה סימנים פשוטים לכותרות ולרשימות.</b></li><li>Claude קורא אותם מהר ובזול. בגלל זה התיקייה שלכם בנויה מהם.</li><li>לא צריך לערוך אותם בעצמכם. מבקשים מ-Claude לשנות אותם בשבילכם.</li></ul></div>
+    <div class="label">נסו בעצמכם: קוראים את הסימנים</div>
+    <div class="game" id="game9" data-game="l9"></div>
+    <div class="label">דבר אחד לנסות ב-Claude היום</div>
+    <p>מדביקים את זה בפרויקט ההגדרה.</p>
+    <div class="copy"><div class="copy-bar"><span>מסתכלים על קובצי ה-md שלכם</span><button data-copy="l9p">העתקה</button></div><pre id="l9p" dir="rtl">פתח את <bdi dir="ltr">working-profile.md</bdi> ותראה לי מה כתוב בו, במילים פשוטות. אחר כך תסביר מה עושים בו הסימן # והסימן -.</pre></div>
+    <div class="finishrow"><button class="btn" type="button" data-done="l9">הבנתי. סימון שיעור 9 כבוצע</button></div>
+  </div>
+</section>
+
+<section class="lesson" id="l10" data-id="l10" data-len="20 שניות">
+  <div class="lesson-top"><div class="n">10</div><div><h2>איך Claude זוכר</h2><div class="tease">הוא שוכח כל שיחה. אז איך הוא מכיר אתכם בפעם הבאה?</div></div><span class="state">20 שניות</span></div>
+  <div class="lesson-body">
+    <div class="film ls" id="film10">
+      <div class="stage" tabindex="0" aria-label="אנימציה של שיעור 10, 20 שניות: כל שיחה מתחילה מאפס. התיקייה שלכם זוכרת. מלמדים פעם אחת. השליטה אצלכם. רווח מפעיל ועוצר."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 1/4 · מתחילים</div><div class="ls-h" data-at="0.3">כל שיחה מתחילה מאפס</div></div><div class="ls-vis"><div class="ls-chat"><div class="ls-b me a" data-at="0.80">כמו בפעם הקודמת, בבקשה.</div><div class="ls-b ai a" data-at="1.70"><span data-type="תוכלו להזכיר לי מה עשינו?" data-at="1.90" data-cps="34"></span></div></div></div></div><div class="scene" data-dur="5.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 2/4 · הרעיון</div><div class="ls-h" data-at="0.3">התיקייה שלכם זוכרת</div><div class="ls-p ls-t a" data-at="0.9">Claude קורא אותם קודם.</div></div><div class="ls-vis"><div class="ls-files"><div class="ls-file a pop" data-at="0.90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/></svg><span>working-profile<b>.md</b></span></div><div class="ls-file a pop" data-at="1.25"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/></svg><span>MEMORY<b>.md</b></span></div><div class="ls-file a pop" data-at="1.60"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/></svg><span>CLAUDE<b>.md</b></span></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 3/4 · איך זה עובד</div><div class="ls-h" data-at="0.3">מלמדים פעם אחת</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>תזכור את זה</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a" data-at="1.70"><b>שורה עם תאריך ב-<bdi dir="ltr">MEMORY.md</bdi></b></div><span class="ls-arr a" data-at="2.15"><i></i></span><div class="ls-node a hl" data-at="2.50"><b>ידוע בפעם הבאה</b></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 4/4 · התור שלכם</div><div class="ls-h" data-at="0.3">השליטה אצלכם</div></div><div class="ls-vis"><div class="ls-tiles"><div class="ls-tile a" data-at="0.90"><i>1</i><b>קוראים</b></div><div class="ls-tile a" data-at="1.35"><i>2</i><b>מתקנים</b></div><div class="ls-tile a" data-at="1.80"><i>3</i><b>מוחקים</b></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">שיעור 10 · 20 שניות</div><div class="ls-h">איך Claude זוכר</div><button class="playbig" type="button">הפעלת שיעור 10</button><p>לא צריך סאונד.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">זה הרעיון.</div><button class="playbig again" type="button">לצפות שוב</button><p>עכשיו גוללים למטה ומנסים בעצמכם.</p></div></div></div>
+      <div class="ctrl"><button class="pp" type="button">הפעלה</button><button class="back hideS" type="button">אחורה</button><div class="segs"></div><button class="next" type="button">קדימה</button></div>
+    </div>
+    <div class="label">בשורה התחתונה</div>
+    <div class="bl"><ul><li><b>Claude לא שומר את השיחות שלכם בראש. התיקייה שלכם היא הזיכרון שלו.</b></li><li>אומרים "תזכור את זה", ו-Claude כותב את זה ב-<bdi dir="ltr">MEMORY.md</bdi> לפעם הבאה.</li><li>זה הקובץ שלכם. אפשר לקרוא, לתקן או למחוק בו כל דבר.</li></ul></div>
+    <div class="label">נסו בעצמכם: מה נשאר?</div>
+    <div class="game" id="game10" data-game="l10"></div>
+    <div class="label">דבר אחד לנסות ב-Claude היום</div>
+    <p>מלמדים את Claude דבר אחד עליכם, ואז בודקים שזה נשמר.</p>
+    <div class="copy"><div class="copy-bar"><span>מלמדים את Claude דבר אחד</span><button data-copy="l10p">העתקה</button></div><pre id="l10p" dir="rtl">תזכור את זה: [דבר אחד על איך שנוח לי לעבוד]. תוסיף את זה ל-<bdi dir="ltr">MEMORY.md</bdi> עם התאריך של היום, ואז תראה לי את השורה שהוספת.</pre></div>
+    <div class="finishrow"><button class="btn" type="button" data-done="l10">הבנתי. סימון שיעור 10 כבוצע</button></div>
+  </div>
+</section>
+
+<section class="lesson" id="l11" data-id="l11" data-len="20 שניות">
+  <div class="lesson-top"><div class="n">11</div><div><h2>מחברים (Connectors)</h2><div class="tease">התקע שנותן ל-Claude להשתמש בכלים האחרים שלכם.</div></div><span class="state">20 שניות</span></div>
+  <div class="lesson-body">
+    <div class="film ls" id="film11">
+      <div class="stage" tabindex="0" aria-label="אנימציה של שיעור 11, 20 שניות: Claude בתוך קופסה. מחבר הוא תקע. קריאה בטוחה, שליחה בזהירות. אחד בכל פעם. רווח מפעיל ועוצר."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 1/4 · מתחילים</div><div class="ls-h" data-at="0.3">Claude בתוך קופסה</div></div><div class="ls-vis"><div class="ls-chips"><span class="ls-c a pop x" data-at="0.90">רק מה שמדביקים</span><span class="ls-to a" data-at="1.80">&larr;</span><span class="ls-c a pop hl" data-at="2.70">גם הכלים האחרים</span></div></div></div><div class="scene" data-dur="5.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 2/4 · הרעיון</div><div class="ls-h" data-at="0.3">מחבר הוא תקע</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>Claude</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a" data-at="1.70"><b>מחבר</b></div><span class="ls-arr a" data-at="2.15"><i></i></span><div class="ls-node a hl" data-at="2.50"><b>היומן או הקבצים</b></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 3/4 · איך זה עובד</div><div class="ls-h" data-at="0.3">קריאה בטוחה, שליחה בזהירות</div></div><div class="ls-vis"><div class="ls-cmp"><div class="ls-col a" data-at="0.90"><h4>קריאה</h4><p class="a" data-at="1.70"><i class="ok">&#10003;</i>לא משנה כלום</p></div><div class="ls-col a hl" data-at="1.20"><h4>שליחה או שינוי</h4><p class="a" data-at="2.00"><i class="no">&#10005;</i>אי אפשר לבטל</p><p class="a" data-at="2.70"><i class="ok">&#10003;</i>תמיד שואלים קודם</p></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 4/4 · התור שלכם</div><div class="ls-h" data-at="0.3">אחד בכל פעם</div></div><div class="ls-vis"><div class="ls-tiles"><div class="ls-tile a" data-at="0.90"><i>1</i><b>בוחרים כלי אחד</b></div><div class="ls-tile a" data-at="1.35"><i>2</i><b>קודם רק קריאה</b></div><div class="ls-tile a" data-at="1.80"><i>3</i><b>ואז מחליטים</b></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">שיעור 11 · 20 שניות</div><div class="ls-h">מחברים (Connectors)</div><button class="playbig" type="button">הפעלת שיעור 11</button><p>לא צריך סאונד.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">זה הרעיון.</div><button class="playbig again" type="button">לצפות שוב</button><p>עכשיו גוללים למטה ומנסים בעצמכם.</p></div></div></div>
+      <div class="ctrl"><button class="pp" type="button">הפעלה</button><button class="back hideS" type="button">אחורה</button><div class="segs"></div><button class="next" type="button">קדימה</button></div>
+    </div>
+    <div class="label">בשורה התחתונה</div>
+    <div class="bl"><ul><li><b>מחבר נותן ל-Claude להגיע לאפליקציה אחרת, כמו המייל, היומן או הקבצים שלכם בענן.</b></li><li>קריאה היא סיכון נמוך. שליחה, מחיקה או שינוי צריכים את האישור שלכם בכל פעם.</li><li>מתחילים בכלי אחד שמשתמשים בו כל יום, ומחברים רק מה שסומכים עליו.</li></ul></div>
+    <div class="label">נסו בעצמכם: מה צריך את האישור שלכם?</div>
+    <div class="game" id="game11" data-game="l11"></div>
+    <div class="label">דבר אחד לנסות ב-Claude היום</div>
+    <p>שואלים את Claude למה הוא יכול להתחבר, לפני שמחברים משהו.</p>
+    <div class="copy"><div class="copy-bar"><span>שואלים על מחברים</span><button data-copy="l11p">העתקה</button></div><pre id="l11p" dir="rtl">לאילו מהכלים שלי תוכל להתחבר, ומה זה יאפשר לך לעשות בשבילי? הכלים שלי: [כאן רושמים אותם]. תגיד לי מה תוכל לקרוא, ומה תוכל לשנות. אל תחבר שום דבר בינתיים.</pre></div>
+    <div class="finishrow"><button class="btn" type="button" data-done="l11">הבנתי. סימון שיעור 11 כבוצע</button></div>
+  </div>
+</section>
+
+<section class="lesson" id="l12" data-id="l12" data-len="20 שניות">
+  <div class="lesson-top"><div class="n">12</div><div><h2>איזה AI מתי</h2><div class="tease">Claude, ChatGPT, Gemini, <bdi dir="ltr">Copilot</bdi>. דרך פשוטה לבחור.</div></div><span class="state">20 שניות</span></div>
+  <div class="lesson-body">
+    <div class="film ls" id="film12">
+      <div class="stage" tabindex="0" aria-label="אנימציה של שיעור 12, 20 שניות: הם דומים יותר משהם שונים. הולכים לאיפה שהמידע נמצא. החוזקה של Claude. משתמשים ביותר מאחד. רווח מפעיל ועוצר."><div class="scene" data-dur="4.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 1/4 · מתחילים</div><div class="ls-h" data-at="0.3">הם דומים יותר משהם שונים</div></div><div class="ls-vis"><div class="ls-chips"><span class="ls-c a pop x" data-at="0.90">מי הכי טוב?</span><span class="ls-to a" data-at="1.80">&larr;</span><span class="ls-c a pop hl" data-at="2.70">מי רואה את החומר שלי?</span></div></div></div><div class="scene" data-dur="5.5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 2/4 · הרעיון</div><div class="ls-h" data-at="0.3">הולכים לאיפה שהמידע נמצא</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>איפה המידע?</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a hl" data-at="1.70"><b>ה-AI שרואה אותו</b></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 3/4 · איך זה עובד</div><div class="ls-h" data-at="0.3">החוזקה של Claude</div></div><div class="ls-vis"><div class="ls-tiles"><div class="ls-tile a" data-at="0.90"><i>1</i><b>התיקייה שלכם</b></div><div class="ls-tile a" data-at="1.35"><i>2</i><b>הסגנון שלכם</b></div><div class="ls-tile a" data-at="1.80"><i>3</i><b>עבודה ארוכה ויסודית</b></div></div></div></div><div class="scene" data-dur="5"><div class="ls-txt"><div class="ls-k ls-t a" data-at="0.15">חלק 4/4 · התור שלכם</div><div class="ls-h" data-at="0.3">משתמשים ביותר מאחד</div></div><div class="ls-vis"><div class="ls-flow"><div class="ls-node a" data-at="0.90"><b>AI אחד מוצא</b></div><span class="ls-arr a" data-at="1.35"><i></i></span><div class="ls-node a" data-at="1.70"><b>אתם בודקים</b></div><span class="ls-arr a" data-at="2.15"><i></i></span><div class="ls-node a hl" data-at="2.50"><b>Claude מעצב</b></div></div></div></div><div class="poster"><div class="ls-post"><div class="ls-k">שיעור 12 · 20 שניות</div><div class="ls-h">איזה AI מתי</div><button class="playbig" type="button">הפעלת שיעור 12</button><p>לא צריך סאונד.</p></div></div><div class="endcard" hidden><div class="ls-post"><div class="ls-h">זה הרעיון.</div><button class="playbig again" type="button">לצפות שוב</button><p>עכשיו גוללים למטה ומנסים בעצמכם.</p></div></div></div>
+      <div class="ctrl"><button class="pp" type="button">הפעלה</button><button class="back hideS" type="button">אחורה</button><div class="segs"></div><button class="next" type="button">קדימה</button></div>
+    </div>
+    <div class="label">בשורה התחתונה</div>
+    <div class="bl"><ul><li><b>כלי ה-AI הגדולים עושים דברים דומים. השאלה האמיתית היא מי מהם רואה את המידע שאתם צריכים.</b></li><li>Claude עם התיקייה שלכם חזק בעבודה שצריכה להכיר אתכם ואת הקבצים שלכם.</li><li>זה בסדר להשתמש ביותר מאחד. מביאים את העובדות ל-Claude, ונותנים לו לעצב את התוצאה.</li></ul></div>
+    <div class="label">נסו בעצמכם: בוחרים כלי</div>
+    <div class="game" id="game12" data-game="l12"></div>
+    <div class="label">דבר אחד לנסות ב-Claude היום</div>
+    <p>מבקשים מ-Claude לעזור לחלק את העבודה בין כלי ה-AI שלכם.</p>
+    <div class="copy"><div class="copy-bar"><span>מחלקים את העבודה</span><button data-copy="l12p">העתקה</button></div><pre id="l12p" dir="rtl">אלה כלי ה-<bdi dir="ltr">AI</bdi> שלי: [כאן רושמים אותם]. לכל אחד, תכתוב בשורה אחת לאיזו משימה הוא הכי מתאים בשבילי. אחר כך תגיד לי אילו משימות כדאי להביא אליך, עם התיקייה שלי.</pre></div>
+    <div class="finishrow"><button class="btn" type="button" data-done="l12">הבנתי. סימון שיעור 12 כבוצע</button></div>
+  </div>
+</section>
+
+<footer><span>נבנה על ידי <bdi>@itsarisouss</bdi>, עם <bdi dir="ltr">Claude</bdi>. הבא בתור: <a href="Tips-and-Tricks.html"><b>טיפים וטריקים</b></a>, ואחר כך <a href="AI-Bootcamp-Advanced.html"><b>סקילים וסוכנים</b></a>.</span><button class="btn ghost" id="reset" type="button" style="padding:9px 16px;font-size:.85rem">ניקוי ההתקדמות</button></footer>
+</div>
+
+<script>
+/* lesson look: split each big headline into words so they rise in one by one */
+(function(){
+  [].forEach.call(document.querySelectorAll('.ls .scene .ls-h[data-at]'),function(h){
+    var at=+h.getAttribute('data-at'),k=0,frag=document.createDocumentFragment();
+    [].slice.call(h.childNodes).forEach(function(n){
+      var parts=n.nodeType===3?n.textContent.split(/(\s+)/):[n];
+      parts.forEach(function(p){
+        if(typeof p==='string'){if(!p)return;if(/^\s+$/.test(p)){frag.appendChild(document.createTextNode(' '));return}}
+        var w=document.createElement('span'),i=document.createElement('i');
+        w.className='ls-w';i.className='a';i.setAttribute('data-at',(at+k*0.09).toFixed(2));k++;
+        if(typeof p==='string')i.textContent=p;else i.appendChild(p);
+        w.appendChild(i);frag.appendChild(w);
+      });
+    });
+    h.textContent='';h.appendChild(frag);h.removeAttribute('data-at');
+  });
+})();
+</script>
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- the film player ---------- */
+function Film(root){
+  var stage=$('.stage',root),scenes=$$('.scene',root),segs=$('.segs',root),pp=$('.pp',root),poster=$('.poster',root),endc=$('.endcard',root);
+  var idx=0,t=0,playing=false,last=0,raf=0;
+  scenes.forEach(function(){var i=document.createElement('i');i.appendChild(document.createElement('b'));segs.appendChild(i)});
+  var fills=$$('b',segs);
+  function dur(i){return +scenes[i].dataset.dur}
+  function draw(){
+    var s=scenes[idx];
+    $$('[data-at]',s).forEach(function(el){
+      var at=+el.dataset.at,on=t>=at;
+      if(el.classList.contains('a'))el.classList.toggle('in',on);
+      if(el.hasAttribute('data-type')){var txt=el.getAttribute('data-type');el.textContent=on?txt.slice(0,Math.floor((t-at)*(+el.dataset.cps||30))):''}
+      if(el.hasAttribute('data-count')){var k=on?Math.min(1,(t-at)/(+el.dataset.len||1.5)):0;k=1-Math.pow(1-k,3);el.textContent=Math.round(Math.pow(10,(+el.dataset.count)*k)).toLocaleString('en-US')}
+    });
+    fills.forEach(function(b,i){b.style.width=(i<idx?100:i>idx?0:Math.min(100,100*t/dur(idx)))+'%'});
+  }
+  function show(i,full){idx=i;scenes.forEach(function(s,j){s.classList.toggle('on',j===i)});t=full?dur(i):0;draw()}
+  function frame(now){if(!playing)return;t+=Math.min(.5,(now-last)/1000);last=now;
+    if(t>=dur(idx)){if(idx<scenes.length-1){show(idx+1)}else{t=dur(idx);draw();stop();endc.hidden=false;return}}
+    draw();raf=requestAnimationFrame(frame)}
+  function play(){poster.hidden=true;endc.hidden=true;if(reduce){show(idx,true);return}
+    if(idx===scenes.length-1&&t>=dur(idx))show(0);playing=true;pp.textContent='השהיה';last=performance.now();raf=requestAnimationFrame(frame)}
+  function stop(){playing=false;pp.textContent='הפעלה';cancelAnimationFrame(raf)}
+  function toggle(){playing?stop():play()}
+  function go(d){var i=Math.max(0,Math.min(scenes.length-1,idx+d));poster.hidden=true;endc.hidden=true;show(i,reduce||!playing&&false);if(reduce)show(i,true);else if(!playing)play()}
+  pp.addEventListener('click',toggle);
+  stage.addEventListener('click',function(e){if(e.target.closest('.again')){show(0);play();return}toggle()});
+  stage.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle()}if(e.key==='ArrowLeft')go(1);if(e.key==='ArrowRight')go(-1)});
+  $('.next',root).addEventListener('click',function(){go(1)});
+  $('.back',root).addEventListener('click',function(){go(-1)});
+  document.addEventListener('visibilitychange',function(){if(document.hidden&&playing)stop()});
+  show(0);
+  root._seek=function(i,full){poster.hidden=true;endc.hidden=true;stop();show(i,full)};
+}
+$$('.film').forEach(Film);
+
+/* ---------- the game ---------- */
+var ROUNDS=[];
+var GAMES={"l1": [{"q": "נתראה <u>&nbsp;</u>", "o": [["בקרוב", 44], ["אחר כך", 38], ["מחר", 15]], "fb": "<b>כל השלוש מתאימות.</b> אין תשובה נכונה אחת, יש רק תשובות סבירות. ככה Claude כותב כל כך מהר."}, {"q": "האוכל האהוב עליי הוא <u>&nbsp;</u>", "o": [["פיצה", 0], ["סושי", 0], ["פסטה", 0]], "fb": "<b>ניחשתם, וגם Claude היה מנחש.</b> הוא לא יכול לדעת מה האוכל האהוב עליכם אם לא תספרו לו. עובדות עליכם צריכות לבוא מכם."}, {"q": "עיר הבירה של אוסטרליה היא <u>&nbsp;</u>", "o": [["סידני", 0], ["קנברה", 0], ["מלבורן", 0]], "fb": "<b>התשובה היא קנברה.</b> סידני היא העיר המפורסמת, אז היא נשמעת נכונה. להישמע נכון ולהיות נכון זה לא אותו דבר. בפער הזה נולדות הטעויות."}], "l2": [{"q": "איזה פרומפט יביא פוסט טוב יותר?", "o": [["תכתוב פוסט על החנות שלי", 0], ["פוסט לאוהבי קפה, שיגרום להם לבוא בשבת, בסגנון של הדוגמה הזאת", 0]], "fb": "השני אומר מי הקורא, מה המטרה, ונותן דוגמה. ל-Claude יש עם מה לעבוד.", "right": 1}, {"q": "איזו הוראה טובה יותר?", "o": [["אל תהיה משעמם", 0], ["תפתח בבעיה אמיתית אחת שיש לקוראים שלי", 0]], "fb": "אומרים מה כן לעשות, לא רק ממה להימנע.", "right": 1}], "l3": [{"q": "רוצים סיכום של 12 קובצי PDF בתיקייה. מה עושים?", "o": [["מדביקים את כל ה-12 ידנית", 0], ["מבקשים מ-Claude, בפרויקט שהתיקייה הזאת מחוברת אליו", 0]], "fb": "Claude פותח את הקבצים בעצמו וכותב את הסיכום. אתם רק מבקשים.", "right": 1}, {"q": "רוצים רעיון מהיר לברכת יום הולדת. מה צריך?", "o": [["רק שיחה", 0], ["פרויקט עם תיקייה", 0]], "fb": "שאלה מהירה לא צריכה תיקייה. פשוט שואלים.", "right": 0}], "l4": [{"q": "רוצים תוכנית שבנויה מ-3 קבצים בתיקיית Claude שלכם. איפה?", "o": [["Claude בדפדפן", 0], ["אפליקציית Claude למחשב", 0]], "fb": "רק האפליקציה למחשב מגיעה לקבצים שבמחשב שלכם.", "right": 1}, {"q": "מה מאלה בסדר לתת ל-Claude?", "o": [["כתבה שפורסמה ברשת", 0], ["הסיסמה לבנק", 0], ["הפרטים הרפואיים של חבר", 0]], "fb": "חומר ציבורי זה בסדר. סיסמאות ופרטים פרטיים של אנשים אחרים נשארים בחוץ.", "right": 0}], "l5": [{"q": "להפוך 40 שמות קבצים מבולגנים לרשימה מסודרת. איזה גודל?", "o": [["קטן", 0], ["בינוני", 0], ["גדול", 0]], "fb": "מטלה פשוטה. מודל קטן עושה אותה מהר וצורך מעט מאוד.", "right": 0}, {"q": "לתכנן פרויקט של 3 חודשים עם הרבה חלקים זזים. איזה גודל?", "o": [["קטן", 0], ["בינוני", 0], ["גדול", 0]], "fb": "בעיה קשה עם הרבה חלקים. כאן מודל גדול שווה את המחיר.", "right": 2}], "l6": [{"q": "Claude נתן תשובה דלה לשאלה קשה. מה עושים קודם?", "o": [["מעלים את המאמץ ושואלים שוב", 0], ["מתחילים מחדש בשיחה חדשה", 0], ["מוותרים", 0]], "fb": "המאמץ הוא הכפתור הכי זול. מנסים אותו ראשון.", "right": 0}, {"q": "רוצים 20 רעיונות לכותרת, מהר. איזה מאמץ?", "o": [["נמוך", 0], ["בינוני", 0], ["גבוה", 0]], "fb": "משימה מהירה ופשוטה. נמוך מהיר וצורך מעט.", "right": 0}], "l7": [{"q": "מה צורך יותר טוקנים?", "o": [["שאלה של שורה אחת", 0], ["PDF של 30 עמודים", 0]], "fb": "Claude צריך לקרוא כל עמוד. קריאה עולה טוקנים.", "right": 1}, {"q": "גם התשובה של Claude עצמו צורכת טוקנים?", "o": [["כן", 0], ["לא", 0]], "fb": "גם קריאה וגם כתיבה נספרות. תשובה ארוכה עולה יותר מתשובה קצרה.", "right": 0}], "l8": [{"q": "סיימתם תוכנית לטיול. עכשיו צריך עזרה עם מייל. מה הכי טוב?", "o": [["פותחים שיחה חדשה", 0], ["ממשיכים באותה שיחה", 0]], "fb": "שיחה חדשה מתחילה קלה. בשיחה הישנה Claude היה צריך לקרוא קודם את כל תוכנית הטיול מחדש.", "right": 0}, {"q": "מה צורך יותר מהמכסה?", "o": [["עשר שיחות קצרות", 0], ["שיחה אחת ארוכה מאוד על המודל הכי גדול", 0]], "fb": "כל הודעה חדשה בשיחה ארוכה עולה יותר מזו שלפניה.", "right": 1}], "l9": [{"q": "בקובץ md, מה יוצר הסימן # בתחילת שורה?", "o": [["כותרת", 0], ["הערה", 0], ["קישור", 0]], "fb": "# אחד הוא כותרת גדולה. שניים הם כותרת קטנה יותר.", "right": 0}, {"q": "Claude צריך רק את המילים מדוח של 60 עמודים. מה הכי זול?", "o": [["מעלים את ה-PDF כמו שהוא", 0], ["מדביקים רק את הטקסט, או גרסת md", 0]], "fb": "טקסט לבד הוא הרבה פחות טוקנים מ-PDF שבו כל עמוד הוא גם תמונה.", "right": 1}], "l10": [{"q": "Claude טעה במשהו לגביכם. מה הכי טוב?", "o": [["מתקנים ואומרים: תזכור את זה", 0], ["פותחים חשבון חדש", 0], ["חיים עם זה", 0]], "fb": "שורה אחת מתקנת את זה לכל השיחות הבאות.", "right": 0}, {"q": "איפה Claude מסתכל קודם כדי להכיר אתכם?", "o": [["בקבצים שלכם בתיקיית Claude", 0], ["באפליקציות האחרות שלכם", 0]], "fb": "התיקייה היא המחברת שלו. בגלל זה ההגדרה בונה אותה.", "right": 0}], "l11": [{"q": "מה צריך את האישור שלכם בכל פעם?", "o": [["קריאת קובץ", 0], ["שליחת מייל", 0]], "fb": "קריאה לא משנה כלום. מייל שנשלח אי אפשר להחזיר.", "right": 1}, {"q": "Claude לא רואה קובץ שנמצא באפליקציה אחרת. מה הצעד הפשוט והבטוח?", "o": [["מורידים אותו ושמים אותו ב-00_Inbox", 0], ["נותנים ל-Claude את הסיסמה", 0]], "fb": "פשוט ובטוח. אף פעם לא משתפים סיסמה.", "right": 0}], "l12": [{"q": "צריך טיוטה ראשונה שבנויה משלושה קבצים בתיקייה שלכם.", "o": [["כל AI בדפדפן", 0], ["Claude עם התיקייה שלכם", 0]], "fb": "המידע נמצא בקבצים שלכם. פותחים את אפליקציית Claude עם התיקייה.", "right": 1}, {"q": "כלי AI חדש יוצא בחודש הבא. מה השאלה הראשונה?", "o": [["הוא הכי חדש?", 0], ["הוא רואה את המידע שדרוש לי?", 0]], "fb": "המשימה והמידע מחליטים. השם לא מחליט כלום.", "right": 1}]};
+function Game(root){var r=0,ROUNDS=GAMES[root.dataset.game];
+  function render(){var R=ROUNDS[r];
+    root.innerHTML='<div class="q">'+R.q+'</div><div class="opts">'+R.o.map(function(o,i){return '<button type="button" data-i="'+i+'">'+o[0]+'</button>'}).join('')+'</div><div class="fb"></div>';
+    $$('.opts button',root).forEach(function(b){b.addEventListener('click',function(){
+      $$('.opts button',root).forEach(function(x,i){x.disabled=true;if(R.o[i][1])x.innerHTML=R.o[i][0]+'<small>'+R.o[i][1]+'%</small>'});
+      b.classList.add('pick');var hasRight=typeof R.right==='number';if(hasRight)$$('.opts button',root)[R.right].classList.add('right');
+      $('.fb',root).innerHTML=(hasRight?(+b.dataset.i===R.right?'<b>נכון.</b> ':'<b>לא בדיוק.</b> '):'')+R.fb+(R.o[0][1]?' <span style="color:var(--mut)">(המספרים להמחשה.)</span>':'');
+      var n=document.createElement('button');n.type='button';n.className='btn nextq';
+      n.textContent=r<ROUNDS.length-1?'לשאלה הבאה':'עוד סיבוב';
+      n.addEventListener('click',function(){r=(r+1)%ROUNDS.length;render()});root.appendChild(n)})})}
+  render()}
+$$('.game').forEach(Game);
+
+/* ---------- lessons, progress, copy ---------- */
+var KEY='kit-basics-v2',saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
+var lessons=$$('.lesson[data-id]');
+function paint(){var c=0;lessons.forEach(function(l){var d=!!saved[l.dataset.id];if(d)c++;l.classList.toggle('done',d);$('.state',l).textContent=d?'בוצע':'דקה אחת';
+  var b=$('[data-done]',l);if(b)b.textContent=d?'בוצע. אפשר לצפות שוב מתי שרוצים':'הבנתי. סימון שיעור '+l.dataset.id.slice(1)+' כבוצע'});
+  $('#prog').textContent=c+' מתוך '+lessons.length+' שיעורים'}
+function openOnly(l,scroll){lessons.forEach(function(x){x.classList.toggle('open',x===l)});if(l&&scroll)l.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+lessons.forEach(function(l){$('.lesson-top',l).addEventListener('click',function(){if(l.classList.contains('open'))l.classList.remove('open');else openOnly(l,false)});
+  var b=$('[data-done]',l);if(b)b.addEventListener('click',function(){saved[l.dataset.id]=true;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}paint();var nx=lessons[lessons.indexOf(l)+1];if(nx)openOnly(nx,true)})});
+$('#reset').addEventListener('click',function(){saved={};try{localStorage.removeItem(KEY)}catch(e){}paint()});
+paint();openOnly(lessons.filter(function(l){return !saved[l.dataset.id]})[0]||lessons[0],false);
+$$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+  var el=document.getElementById(b.getAttribute('data-copy')),txt=el.textContent,o=b.getAttribute('data-label')||b.textContent;b.setAttribute('data-label',o);
+  function done(){b.textContent='הועתק. עכשיו מדביקים.';b.classList.add('ok');clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=o;b.classList.remove('ok')},2200)}
+  function execCopy(){var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0';document.body.appendChild(ta);ta.focus();ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){ok=false}document.body.removeChild(ta);return ok}
+  function manual(){var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='הטקסט מסומן. לוחצים Ctrl+C או Cmd+C';clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=o},4500)}
+  if(execCopy()){done();return}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,manual)}else{manual()}}catch(e){manual()}
+})});
+})();
+</script>
+</body></html>
